@@ -13,8 +13,9 @@ LGPL-3.0-only. The 40 [default definitions](src/main/resources/data/gtceu/gtceu/
 [GregTech Modern at 8036b845](https://github.com/ajtn123/GregTech-Modern/tree/8036b845c50a2b87a0247eb0dd012d9b70cfbc6e/src/generated/resources/data/gtceu/gtceu/ore_vein).
 Mineralogy maintains these under their original registry IDs.
 
-The 28 additional definitions, biome modifiers and matching translations in `data/gregtech_mineralogy` and
-`assets/gregtech_mineralogy` are by Mineralogy contributors. They refer to Minecraft, Terralith,
+The 28 additional definitions, biome modifiers and matching translations in `data/gregtech_mineralogy`,
+`gtoceum/stellaris/data/gregtech_mineralogy` and `assets/gregtech_mineralogy` are by Mineralogy contributors.
+They refer to Minecraft, Terralith,
 Masterful Botany, Stellaris and World of Silence by ID. The source mods supply their blocks, models and loot.
 
 ## GregTech Odyssey

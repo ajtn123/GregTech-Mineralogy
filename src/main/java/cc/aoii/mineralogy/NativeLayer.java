@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: LGPL-3.0-only
 package cc.aoii.mineralogy;
 
+import cc.aoii.mineralogy.gto.VeinPack;
 import com.gregtechceu.gtceu.api.data.worldgen.IWorldGenLayer;
 import com.gregtechceu.gtceu.api.data.worldgen.SimpleWorldGenLayer;
 import com.gregtechceu.gtceu.api.registry.GTRegistries;
@@ -27,7 +28,7 @@ final class NativeLayer extends SimpleWorldGenLayer {
         if (ModList.get().isLoaded("masterfulbotany")) {
             layers.register("alfheim", id -> new NativeLayer(id, dimension("masterfulbotany:alfheim")));
         }
-        if (ModList.get().isLoaded("stellaris")) {
+        if (VeinPack.STELLARIS.enabled()) {
             layers.register("titanium", id -> new NativeLayer(id, Level.OVERWORLD));
             layers.register("moon", id -> new NativeLayer(id, dimension("stellaris:moon")));
         }

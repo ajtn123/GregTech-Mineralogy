@@ -23,7 +23,11 @@ The default Maven directory is `../../local/maven`. The mod JAR goes to `build/l
 
 Mineralogy supplies [40 default definitions](src/main/resources/data/gtceu/gtceu/ore_vein) with their original `gtceu` IDs. The fork only mounts its standalone defaults when the provider does not supply a catalog. Edit the addon's copies to change the managed defaults.
 
-The other [28 veins](src/main/resources/data/gregtech_mineralogy/gtceu/ore_vein) use GregTech's layered generator. They place the original blocks directly to preserve their drops. Each vein's ID is `gregtech_mineralogy:<source namespace>/<placed feature path>`. The [biome modifiers](src/main/resources/data/gregtech_mineralogy/neoforge/biome_modifier) remove the corresponding placed features after biome additions.
+The [24 base conversions](src/main/resources/data/gregtech_mineralogy/gtceu/ore_vein) and
+[four Stellaris conversions](src/main/resources/gtoceum/stellaris/data/gregtech_mineralogy/gtceu/ore_vein/stellaris)
+use GregTech's layered generator. They place the original blocks directly to preserve their drops.
+Each vein's ID is `gregtech_mineralogy:<source namespace>/<placed feature path>`. Each catalog includes
+the biome modifiers that remove its original placements after biome additions.
 
 | Source | Weighted draws per eligible grid cell |
 | --- | --- |
@@ -42,12 +46,13 @@ These rules cover named placements. Mixed terrain, structures and crystal growth
 
 [OreMaterial](src/main/java/cc/aoii/mineralogy/gto/OreMaterial.java) defines 36 pack materials.
 Core supplies the registration order, its namespace, elements and flags. The four [built-in packs](src/main/resources/gtoceum)
-contain another 114 vein definitions. The full pack has 182 veins at default settings.
+contain 114 generated veins and the four Stellaris conversions. The full pack has 182 veins at default settings.
 
 The [Stellaris pack](src/main/resources/gtoceum/stellaris) requires GTOCEuM Core, Stellaris and
-[Far Orbits](https://github.com/ajtn123/Stellaris-Far-Orbits) together. It contains 8 Moon veins, 12 Mars
-veins and 85 Far Orbits veins, plus Solar Surface Tartarite, Saturn Ring meteorites and Moon Cheese recipes.
-The four converted Stellaris deposits in the base catalog still work with Stellaris alone.
+[Far Orbits](https://github.com/ajtn123/Stellaris-Far-Orbits) together. Its 109 veins cover the Overworld
+(1 titanium vein), the Moon (11), Mars (12) and Far Orbits worlds (85). The pack also includes Solar Surface
+Tartarite, Saturn Ring meteorites and Moon Cheese recipes. When the pack is disabled, Stellaris keeps its
+original four ore placements.
 
 GT8 builds Moon Cheese ore from Core's `moon_stone` prefix and the `gregtech_mineralogy:cheese` material.
 The edible item is its raw ore. Nine pieces form a storage block. Only the cheese dike accepts lunar sand
