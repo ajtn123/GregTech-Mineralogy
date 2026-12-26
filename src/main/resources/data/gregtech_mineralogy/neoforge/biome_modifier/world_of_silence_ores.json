@@ -1,0 +1,29 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "world_of_silence"
+    }
+  ],
+  "type": "gregtech_mineralogy:ore_placements",
+  "remove": [
+    "world_of_silence:ancientdebris",
+    "world_of_silence:diamond_ore_generation",
+    "world_of_silence:echo_slade_diamond_ore",
+    "world_of_silence:echo_slade_lapis_ore",
+    "world_of_silence:echo_slade_magnesite_ore",
+    "world_of_silence:echo_slade_resonant_quarz_ore",
+    "world_of_silence:echo_slade_sculk_ore",
+    "world_of_silence:echo_slade_silence_ore",
+    "world_of_silence:lapis_ore_generation",
+    "world_of_silence:magnesite_ore",
+    "world_of_silence:magnesite_ore_generation",
+    "world_of_silence:resonant_quarz_ore",
+    "world_of_silence:sculk_diamond_ore",
+    "world_of_silence:sculk_lapis_ore",
+    "world_of_silence:sculk_ore",
+    "world_of_silence:sculk_ore_generation",
+    "world_of_silence:silence_ore",
+    "world_of_silence:silence_ore_generation"
+  ]
+}

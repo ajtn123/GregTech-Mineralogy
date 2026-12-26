@@ -62,6 +62,11 @@ public final class MineralogyAddon extends OreGenerationProvider implements IGTA
     }
 
     @Override
+    public boolean suppliesDefaultVeins() {
+        return true;
+    }
+
+    @Override
     public boolean managesVanillaFeatures() {
         return true;
     }

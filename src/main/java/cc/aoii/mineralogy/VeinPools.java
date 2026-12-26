@@ -15,6 +15,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -63,8 +64,10 @@ public final class VeinPools {
             var key = pool(layer);
             byPool.computeIfAbsent(key, ignored -> new ArrayList<>()).add(candidate);
         }
-        // GT consumes a seed for the selected center between consecutive draws.
-        return layers.stream().map(VeinPools::pool).distinct()
+        // Draw the new pools last, regardless of mod registration order. Keep the random calls lazy
+        // because GT draws a center seed between selections.
+        return layers.stream().sorted(Comparator.comparing(NativeLayer.class::isInstance))
+                .map(VeinPools::pool).distinct()
                 .map(key -> GTUtil.getRandomItem(random, byPool.getOrDefault(key, List.of())))
                 .filter(Objects::nonNull)
                 .map(WeightedVein::vein);

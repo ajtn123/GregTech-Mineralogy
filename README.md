@@ -1,6 +1,6 @@
 # GregTech Mineralogy
 
-Mineralogy is a GregTech CEu addon for Minecraft 26.1.2 and NeoForge. It requires the [ore provider API](https://github.com/ajtn123/GregTech-Modern/commit/8036b845c50a2b87a0247eb0dd012d9b70cfbc6e) on the `26.1.2-gto` branch of GregTech Modern 8.0.0. GTOCEuM Core is optional.
+Mineralogy is a GregTech CEu addon for Minecraft 26.1.2 and NeoForge. It requires the [ore catalog API](https://github.com/ajtn123/GregTech-Modern/commit/72959b89094c1aa7af7193e7959fc0dec17bf8b0) on the `26.1.2-gto` branch of GregTech Modern 8.0.0. GTOCEuM Core is optional.
 
 ## Building
 
@@ -19,17 +19,22 @@ The default Maven directory is `../../local/maven`. The mod JAR goes to `build/l
 - Use `VeinPools.registerLayer` to register a single-dimension layer in the caller's namespace. Each applicable layer gets one draw from eligible positive-weight entries in the existing `gtceu:ore_vein` registry. `VeinPools.assign` can group layers into one draw without changing their individual host tests.
 - The `gregtech_mineralogy:dike` generator accepts GregTech's dike fields and uses the horizontal center recorded for prospecting and indicators. The original `gtceu:dike` remains available.
 
-## Other ore placements
+## Vein catalogs
 
-[The placement catalog](src/main/ore_placements.json) names each affected placed feature. [The Gradle task](gradle/placements.gradle) generates registered replacements and matching biome modifiers. Optional entries use NeoForge mod conditions.
+Mineralogy supplies [40 default definitions](src/main/resources/data/gtceu/gtceu/ore_vein) with their original `gtceu` IDs. The fork only mounts its standalone defaults when the provider does not supply a catalog. Edit the addon's copies to change the managed defaults.
 
-| Sources | Treatment |
+The other [28 veins](src/main/resources/data/gregtech_mineralogy/gtceu/ore_vein) use GregTech's layered generator. They place the original blocks directly to preserve their drops. Each vein's ID is `gregtech_mineralogy:<source namespace>/<placed feature path>`. The [biome modifiers](src/main/resources/data/gregtech_mineralogy/neoforge/biome_modifier) remove the corresponding placed features after biome additions.
+
+| Source | Weighted draws per eligible grid cell |
 | --- | --- |
-| 23 vanilla ore placements and extra coal in Terralith caves | Remove when GregTech's `removeVanillaOreGen` is enabled. GregTech's separate large vein switch continues to control copper and iron noise. |
-| Both vanilla ancient debris placements | When the same switch is enabled, replace each in its original biome slot while preserving its configured feature. |
-| Masterful Botany, Stellaris and World of Silence | Replace 26 placements in their existing slots. Each uses the original distribution filters and configured feature, including its ore blocks and their native drops. |
+| Minecraft | One Nether draw between the two ancient debris height distributions. |
+| Masterful Botany | One Alfheim draw among dragonstone, elementium and gold, with an extra gold candidate in Golden Fields. |
+| Stellaris | One Overworld titanium draw and one lunar draw among desh, iron and titanium. |
+| World of Silence | Three Otherside draws, with 7 echo slade, 8 sculkstone and 3 upper sculkstone candidates. |
 
-The `gregtech_mineralogy:ore_placements` biome modifier also accepts a pack's own `biomes`, `remove` list and `replacements` map. It does nothing where the original placement is absent. The distribution filter runs in the replacement's biome context, so the original feature does not run a second time.
+Each pool is drawn after the existing GT and pack layers. An original attempt count becomes a relative weight, defaulting to one. Heights, air exposure and the individual host tests still apply. Cluster sizes and densities are new tuning values for the GT grid. The number of blocks per chunk and exact positions change. Biome restrictions use GT's grid sample, so a cluster may cross a biome boundary.
+
+GregTech's `removeVanillaOreGen` setting controls the two Nether veins and the removal of both debris placements, 23 other vanilla ore placements and extra Terralith cave coal. Its separate large vein switch controls copper and iron noise. Optional mod entries require their source mods. Packs can use `gregtech_mineralogy:ore_placements` with a `remove` list and an optional `biomes` filter.
 
 These rules cover named placements. Mixed terrain, structures and crystal growth have separate generation paths. Existing chunks and player-placed blocks are left alone.
 

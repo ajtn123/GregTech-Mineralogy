@@ -1,0 +1,56 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "world_of_silence"
+    }
+  ],
+  "layer": "gregtech_mineralogy:echo_slade",
+  "dimension_filter": [
+    "world_of_silence:otherside"
+  ],
+  "biomes": "#world_of_silence:all_biomes",
+  "weight": 8,
+  "cluster_size": 26,
+  "density": 0.48,
+  "height_range": {
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {
+        "absolute": -64
+      },
+      "max_inclusive": {
+        "absolute": 0
+      }
+    }
+  },
+  "discard_chance_on_air_exposure": 0.0,
+  "generator": {
+    "type": "gtceu:layer",
+    "layer_patterns": [
+      [
+        {
+          "weight": 1,
+          "min_size": 1,
+          "max_size": 4,
+          "targets": [
+            [
+              {
+                "target": {
+                  "predicate_type": "minecraft:blockstate_match",
+                  "block_state": {
+                    "Name": "world_of_silence:echo_slade"
+                  }
+                },
+                "state": {
+                  "Name": "world_of_silence:echo_slade_magnesite_ore"
+                }
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  "indicators": []
+}

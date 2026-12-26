@@ -1,0 +1,15 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "stellaris"
+    }
+  ],
+  "type": "gregtech_mineralogy:ore_placements",
+  "remove": [
+    "stellaris:moon_desh_ore",
+    "stellaris:moon_stone_iron_ore",
+    "stellaris:moon_titanium_ore",
+    "stellaris:ore_titanium"
+  ]
+}

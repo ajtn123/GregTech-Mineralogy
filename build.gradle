@@ -32,8 +32,6 @@ neoForge {
     }
 }
 
-apply from: 'gradle/placements.gradle'
-
 tasks.named('processResources', ProcessResources) {
     def metadata = ['minecraft_version', 'neo_version', 'mod_version', 'gtceu_version']
             .collectEntries { [it, project.property(it)] }

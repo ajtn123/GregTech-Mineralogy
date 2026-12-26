@@ -1,0 +1,15 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "masterfulbotany"
+    }
+  ],
+  "type": "gregtech_mineralogy:ore_placements",
+  "remove": [
+    "masterfulbotany:dragonstone_ore",
+    "masterfulbotany:elementium_ore",
+    "masterfulbotany:extra_gold_ore",
+    "masterfulbotany:gold_ore"
+  ]
+}

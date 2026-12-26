@@ -1,0 +1,53 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "gregtech_mineralogy:replace_vanilla_ores"
+    }
+  ],
+  "layer": "gregtech_mineralogy:nether_debris",
+  "dimension_filter": [
+    "minecraft:the_nether"
+  ],
+  "biomes": "#minecraft:is_nether",
+  "weight": 1,
+  "cluster_size": 4,
+  "density": 0.24,
+  "height_range": {
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {
+        "above_bottom": 8
+      },
+      "max_inclusive": {
+        "below_top": 8
+      }
+    }
+  },
+  "discard_chance_on_air_exposure": 1.0,
+  "generator": {
+    "type": "gtceu:layer",
+    "layer_patterns": [
+      [
+        {
+          "weight": 1,
+          "min_size": 1,
+          "max_size": 4,
+          "targets": [
+            [
+              {
+                "target": {
+                  "predicate_type": "minecraft:tag_match",
+                  "tag": "minecraft:base_stone_nether"
+                },
+                "state": {
+                  "Name": "minecraft:ancient_debris"
+                }
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  "indicators": []
+}

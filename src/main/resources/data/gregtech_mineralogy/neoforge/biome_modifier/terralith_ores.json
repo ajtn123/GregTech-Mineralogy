@@ -1,0 +1,15 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "terralith"
+    },
+    {
+      "type": "gregtech_mineralogy:replace_vanilla_ores"
+    }
+  ],
+  "type": "gregtech_mineralogy:ore_placements",
+  "remove": [
+    "terralith:cave/fungal/ore_coal_extra"
+  ]
+}
