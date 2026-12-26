@@ -1,0 +1,10 @@
+local/
+
+**/.gradle/
+**/build/
+**/run/
+
+**/__pycache__/
+**/.cache/
+**/node_modules/
+**/.kotlin/

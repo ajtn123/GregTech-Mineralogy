@@ -1,0 +1,78 @@
+{
+  "minecraft": {
+    "follow_vanilla_config": true,
+    "remove": [
+      "ore_coal_lower",
+      "ore_coal_upper",
+      "ore_copper",
+      "ore_copper_large",
+      "ore_diamond",
+      "ore_diamond_buried",
+      "ore_diamond_large",
+      "ore_diamond_medium",
+      "ore_emerald",
+      "ore_gold",
+      "ore_gold_deltas",
+      "ore_gold_extra",
+      "ore_gold_lower",
+      "ore_gold_nether",
+      "ore_iron_middle",
+      "ore_iron_small",
+      "ore_iron_upper",
+      "ore_lapis",
+      "ore_lapis_buried",
+      "ore_quartz_deltas",
+      "ore_quartz_nether",
+      "ore_redstone",
+      "ore_redstone_lower"
+    ],
+    "deposits": {
+      "ore_ancient_debris_large": "minecraft:ore_ancient_debris_large",
+      "ore_debris_small": "minecraft:ore_ancient_debris_small"
+    }
+  },
+  "terralith": {
+    "follow_vanilla_config": true,
+    "remove": [
+      "cave/fungal/ore_coal_extra"
+    ]
+  },
+  "masterfulbotany": {
+    "deposits": {
+      "dragonstone_ore": "masterfulbotany:dragonstone_ore",
+      "elementium_ore": "masterfulbotany:elementium_ore",
+      "extra_gold_ore": "masterfulbotany:gold_ore",
+      "gold_ore": "masterfulbotany:gold_ore"
+    }
+  },
+  "world_of_silence": {
+    "deposits": {
+      "ancientdebris": "world_of_silence:ancientdebris",
+      "diamond_ore_generation": "world_of_silence:diamond_ore_generation",
+      "echo_slade_diamond_ore": "world_of_silence:echo_slade_diamond_ore",
+      "echo_slade_lapis_ore": "world_of_silence:echo_slade_lapis_ore",
+      "echo_slade_magnesite_ore": "world_of_silence:echo_slade_magnesite_ore",
+      "echo_slade_resonant_quarz_ore": "world_of_silence:echo_slade_resonant_quarz_ore",
+      "echo_slade_sculk_ore": "world_of_silence:echo_slade_sculk_ore",
+      "echo_slade_silence_ore": "world_of_silence:echo_slade_silence_ore",
+      "lapis_ore_generation": "world_of_silence:lapis_ore_generation",
+      "magnesite_ore": "world_of_silence:magnesite_ore",
+      "magnesite_ore_generation": "world_of_silence:magnesite_ore_generation",
+      "resonant_quarz_ore": "world_of_silence:resonant_quarz_ore",
+      "sculk_diamond_ore": "world_of_silence:sculk_diamond_ore",
+      "sculk_lapis_ore": "world_of_silence:sculk_lapis_ore",
+      "sculk_ore": "world_of_silence:sculk_ore",
+      "sculk_ore_generation": "world_of_silence:sculk_ore_generation",
+      "silence_ore": "world_of_silence:silence_ore",
+      "silence_ore_generation": "world_of_silence:silence_ore_generation"
+    }
+  },
+  "stellaris": {
+    "deposits": {
+      "moon_desh_ore": "stellaris:moon_desh_ore",
+      "moon_stone_iron_ore": "stellaris:moon_stone_iron_ore",
+      "moon_titanium_ore": "stellaris:moon_titanium_ore",
+      "ore_titanium": "stellaris:ore_titanium"
+    }
+  }
+}

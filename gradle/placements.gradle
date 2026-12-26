@@ -1,0 +1,45 @@
+// SPDX-License-Identifier: LGPL-3.0-only
+import groovy.json.JsonOutput
+import groovy.json.JsonSlurper
+import java.nio.file.Files
+
+// One catalog drives both sides of each swap. Each new ID has a registered placed feature so
+// Minecraft's biome filters and feature sorting see the same holder in every biome.
+def generateOrePlacements = tasks.register('generateOrePlacements') {
+    def catalog = layout.projectDirectory.file('src/main/ore_placements.json')
+    def generated = layout.buildDirectory.dir('generated/orePlacements')
+    inputs.file catalog
+    outputs.dir generated
+    doLast {
+        def files = [:]
+        new JsonSlurper().parse(catalog.asFile, 'UTF-8').each { namespace, rules ->
+            def conditions = namespace == 'minecraft' ? [:] :
+                    ['neoforge:conditions': [[type: 'neoforge:mod_loaded', modid: namespace]]]
+            def removed = rules.remove ?: []
+            def replacements = [:]
+            (rules.deposits ?: [:]).each { name, feature ->
+                if (name in removed) throw new GradleException("Conflicting rules for $namespace:$name")
+                def source = "$namespace:$name".toString()
+                def path = "$namespace/$name"
+                replacements[source] = "gregtech_mineralogy:$path"
+                files["worldgen/placed_feature/${path}.json"] = conditions + [
+                        feature: feature, placement: [[type: 'gregtech_mineralogy:ore_distribution', source: source]]]
+            }
+            files["neoforge/biome_modifier/${namespace}_ores.json"] = conditions + [
+                    type: 'gregtech_mineralogy:ore_placements', follow_vanilla_config: rules.follow_vanilla_config ?: false,
+                    remove: removed.collect { "$namespace:$it" }, replacements: replacements]
+        }
+        def root = generated.get().asFile.toPath().resolve('data/gregtech_mineralogy')
+        def written = files.collect { path, data ->
+            def target = root.resolve(path.toString()).normalize()
+            if (!target.startsWith(root)) throw new GradleException("Invalid placement path $path")
+            Files.createDirectories(target.parent)
+            Files.writeString(target, JsonOutput.prettyPrint(JsonOutput.toJson(data)) + '\n')
+        }.toSet()
+        generated.get().asFileTree.matching { include '**/*.json' }.each { file ->
+            if (!written.contains(file.toPath())) Files.delete(file.toPath())
+        }
+    }
+}
+
+sourceSets.main.resources.srcDir generateOrePlacements

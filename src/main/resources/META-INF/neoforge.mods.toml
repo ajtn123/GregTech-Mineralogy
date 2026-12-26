@@ -1,0 +1,35 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "LGPL-3.0-only"
+issueTrackerURL = "https://github.com/ajtn123/GregTech-Mineralogy/issues"
+
+[[mods]]
+modId = "gregtech_mineralogy"
+version = "${mod_version}"
+displayName = "GregTech Mineralogy"
+displayURL = "https://github.com/ajtn123/GregTech-Mineralogy"
+authors = "ajtn123"
+description = '''
+Ore blocks, host rocks and vein generation for the GTOCEuM fork of GregTech CEu.
+'''
+
+[[dependencies.gregtech_mineralogy]]
+modId = "minecraft"
+type = "required"
+versionRange = "[${minecraft_version}]"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.gregtech_mineralogy]]
+modId = "neoforge"
+type = "required"
+versionRange = "[${neo_version},26.2)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.gregtech_mineralogy]]
+modId = "gtceu"
+type = "required"
+versionRange = "[${gtceu_version},9)"
+ordering = "AFTER"
+side = "BOTH"

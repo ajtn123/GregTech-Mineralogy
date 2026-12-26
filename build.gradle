@@ -1,0 +1,50 @@
+// SPDX-License-Identifier: LGPL-3.0-only
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version "${moddev_version}"
+}
+
+group = 'cc.aoii'
+version = mod_version
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
+repositories {
+    // The ore generation API lives on the 26.1.2-gto branch of the GregTech fork.
+    exclusiveContent {
+        forRepository { maven { url = providers.gradleProperty('workspaceMaven').getOrElse('../../local/maven') } }
+        filter { includeModule 'com.gregtechceu.gtceu', "gtceu-${minecraft_version}" }
+    }
+    maven {
+        url = 'https://maven.gegy.dev/releases'
+        content { includeGroup 'com.tterrag.registrate' }
+    }
+    mavenCentral()
+}
+
+dependencies {
+    compileOnly "com.gregtechceu.gtceu:gtceu-${minecraft_version}:${gtceu_version}"
+}
+
+neoForge {
+    version = neo_version
+    mods {
+        gregtech_mineralogy { sourceSet sourceSets.main }
+    }
+}
+
+apply from: 'gradle/placements.gradle'
+
+tasks.named('processResources', ProcessResources) {
+    def metadata = ['minecraft_version', 'neo_version', 'mod_version', 'gtceu_version']
+            .collectEntries { [it, project.property(it)] }
+    inputs.properties metadata
+    filesMatching('META-INF/neoforge.mods.toml') { expand metadata }
+}
+
+tasks.named('jar', Jar) {
+    from('NOTICE.md') { into 'META-INF' }
+    into('META-INF/LICENSES') {
+        from('LICENSES')
+        from('LICENSE') { rename { 'LGPL-3.0.txt' } }
+    }
+}
