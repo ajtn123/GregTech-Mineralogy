@@ -77,6 +77,7 @@ def compileCatalog = tasks.register('compileMineralCatalog') {
         def config = json.parse(new File(source, 'hosts.json'))
         def packs = json.parse(routes).packs
         def hosts = new TreeMap()
+        def pockets = new TreeMap()
         def includeOre = { profile, host, material ->
             if (!config.managed.contains(host) || !minerals.containsKey(material))
                 throw new GradleException("Unknown ore pair $host / $material")
@@ -101,7 +102,19 @@ def compileCatalog = tasks.register('compileMineralCatalog') {
             def add = { host, material -> if (material instanceof String) includeOre(pack, host, material) }
             switch (gen.type) {
                 case 'gregtech_mineralogy:deposit':
+                    if (gen.pocket != null) {
+                        def p = gen.pocket
+                        if (!(p.one_in instanceof Integer) || p.one_in < 1 ||
+                                !(p.min_blocks instanceof Integer) || !(p.max_blocks instanceof Integer) ||
+                                p.min_blocks < 2 || p.max_blocks > 8 || p.min_blocks > p.max_blocks)
+                            throw new GradleException("Invalid pocket size or odds in $id")
+                        if (['main', 'band', 'trace'].any { zone -> gen[zone]?.any { it.block == p.block } })
+                            throw new GradleException("Pocket mineral also in ordinary palette in $id")
+                        pockets.computeIfAbsent(p.block) { [] }.add([profile: pack, vein: id.substring('veins/'.length()),
+                            oneIn: p.one_in, minBlocks: p.min_blocks, maxBlocks: p.max_blocks])
+                    }
                     gen.hosts.each { host ->
+                        if (gen.pocket) includeOre(pack, host, gen.pocket.block)
                         ['main', 'band', 'trace'].each { zone ->
                             gen[zone]?.each { ore -> add(host, ore.block) }
                         }
@@ -137,7 +150,7 @@ def compileCatalog = tasks.register('compileMineralCatalog') {
         families.each { id, members -> writeTags('families', id.split(':')[1], members) }
         expanded.each { name, members -> writeTags('groups', name, members) }
         writeJson('META-INF/mineralogy/catalog', [minerals: minerals, groups: expanded, families: families,
-                managed: config.managed, hosts: hosts])
+                managed: config.managed, hosts: hosts, pockets: pockets])
     }
 }
 

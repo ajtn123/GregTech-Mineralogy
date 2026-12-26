@@ -1,0 +1,50 @@
+{
+  "layer": "gtceu:stone",
+  "dimension_filter": ["minecraft:overworld"],
+  "biomes": "#minecraft:is_overworld",
+  "weight": 6,
+  "cluster_size": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 20,
+    "max_inclusive": 30
+  },
+  "density": 0.38,
+  "height_range": {
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {"absolute": 12},
+      "max_inclusive": {"absolute": 42}
+    }
+  },
+  "discard_chance_on_air_exposure": 0,
+  "generator": {
+    "type": "gregtech_mineralogy:deposit",
+    "hint": "mineralogy.hint.zinc",
+    "shape": "lens",
+    "hosts": ["stone"],
+    "main": [
+      {"block": "gregtech_mineralogy:franklinite", "weight": 32},
+      {"block": "gregtech_mineralogy:willemite", "weight": 30}
+    ],
+    "band": [
+      {"block": "gtceu:calcite", "weight": 24},
+      {"block": "gtceu:zincite", "weight": 14}
+    ],
+    "region": {
+      "y": 32,
+      "biomes": ["minecraft:dripstone_caves", "terralith:white_cliffs", "terralith:white_mesa"],
+      "only": true,
+      "amount": 6,
+      "from": "gregtech_mineralogy:overworld/zinc"
+    }
+  },
+  "indicators": [
+    {
+      "type": "gtceu:surface",
+      "block": "gtceu:zincite",
+      "density": 0.2,
+      "radius": 5,
+      "placement": "surface"
+    }
+  ]
+}

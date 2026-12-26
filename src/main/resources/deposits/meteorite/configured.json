@@ -7,9 +7,10 @@
       "max_inclusive": 8
     },
     "fringe": [
-      { "block": "gregtech_mineralogy:kamacite", "weight": 49 },
+      { "block": "gregtech_mineralogy:kamacite", "weight": 46 },
       { "block": "gregtech_mineralogy:taenite", "weight": 29 },
       { "block": "gregtech_mineralogy:troilite", "weight": 20 },
+      { "block": "gregtech_mineralogy:schreibersite", "weight": 3 },
       { "block": "gregtech_mineralogy:moissanite", "weight": 2 }
     ]
   }

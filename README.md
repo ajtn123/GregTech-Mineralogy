@@ -3,7 +3,7 @@
 Mineralogy supplies GregTech's ore catalog for Minecraft 26.1.2 and NeoForge. It requires GregTech Modern
 8.0.0 from the [26.1.2-gto branch](https://github.com/ajtn123/GregTech-Modern/tree/26.1.2-gto),
 including the [processing and world generation hooks](https://github.com/ajtn123/GregTech-Modern/commit/e4b18e437702e0169d8e2ad73d1a5d1a28042a4d).
-GTOCEuM Core is optional. The full pack includes 156 grid veins and four feature deposits across 20 worlds.
+GTOCEuM Core is optional. The full pack includes 157 grid veins and four feature deposits across 20 worlds.
 
 ## Building
 
@@ -23,7 +23,7 @@ rock has its own ID. A variety points to its immediate parent. Members of a grou
 groups using `#` before the group name. Selecting a parent also selects its descendants.
 
 [Specimens](src/main/java/cc/aoii/mineralogy/Specimens.java) supplies the colors, icons and item forms of
-205 additional materials. These include 167 species, 36 varieties, Amber as an organic specimen and
+213 additional materials. These include 173 species, 38 varieties, Amber as an organic specimen and
 Chert as a rock. Each has a deposit in the full pack. Iolite is the gem name for Cordierite.
 
 New varieties retain distinct ores, raw pieces, crushed forms, impure and pure dusts, gems and gem grades.
@@ -34,12 +34,15 @@ The 12 existing varieties such as Emerald and Ruby retain their own processing a
 - Use [MineralCatalog](src/main/java/cc/aoii/mineralogy/MineralCatalog.java) to look up an entry, family,
   group or specimen status. An empty group creates no placeholder material.
 - Use `#gregtech_mineralogy:families/beryl/gems` to accept Beryl and its varieties including Aquamarine,
-  Morganite and Emerald. `#gregtech_mineralogy:groups/feldspar/gems` accepts regular gems of that group.
+  Morganite, Red Beryl and Emerald. `#gregtech_mineralogy:groups/feldspar/gems` accepts regular gems of that group.
   Chipped, flawed, flawless and exquisite gems have separate tags. Exact tags such as `#c:gems/beryl`
   still identify the original material.
 - [Minerals](src/main/java/cc/aoii/mineralogy/Minerals.java) defines Wolframite and Phosphorite.
   They supply the industrial tungsten and phosphate routes. Lithium tungstate and tricalcium phosphate
-  keep their GT dust forms.
+  keep their GT dust forms. The same class registers Fluorite for the base Overworld and Core's
+  calcium fluoride recipes. Fluorite electrolysis uses 60 EU/t, matching Lepidolite.
+- Use GregTech's [Blacklight](src/main/java/cc/aoii/mineralogy/Blacklight.java) on exposed ore to test
+  for fluorescence. Willemite gives a green flash, Calcite orange-red and Fluorite violet.
 - Use `material.<namespace>.<name>.ore` for deposits named differently from their products, such as
   Halite, Sylvite, Niter and Limonite. The [translations](src/main/resources/assets/gregtech_mineralogy/lang)
   include English and Simplified Chinese.
@@ -81,12 +84,38 @@ Unlisted files go into the base addon.
   weighted minerals in `main`, `band` and `trace` order. [OreBody](src/main/java/cc/aoii/mineralogy/OreBody.java)
   supports `bed`, `fold`, `lens`, `fork`, `bar`, `pan`, `pods`, `pipe`, `arc` and `vug`.
   The longest span can range from 16 to 64 blocks. Actual yield depends on the surrounding terrain.
+  Use an optional `generator.hint` translation key for a field clue in the recipe viewer, as in
+  [Dreamwood Agates](src/main/resources/veins/alfheim/agate.json).
 - A [centered dike](src/main/resources/veins/ancient_world/ley.json) has vertical bands with individual
   height bounds. A secondary edge or fold can add minerals around those bands.
 - A [composite seam](src/main/resources/veins/moon/native.json) chooses a complete native profile,
   including its height distribution, size, density and target blocks. The lunar draw weights iron,
   titanium and desh at 16, 10 and 6.
 - [Naquadah in the End](src/main/resources/veins/end/naquadah.json) uses GT's centered cuboid option.
+
+### Collectible pockets
+
+A shaped deposit can declare one optional `generator.pocket`. The [Beryllium Root](src/main/resources/veins/nether/beryl.json)
+uses this definition for Red Beryl.
+
+```json
+{
+  "block": "gregtech_mineralogy:red_beryl",
+  "one_in": 64,
+  "min_blocks": 2,
+  "max_blocks": 4
+}
+```
+
+[GemPocket](src/main/java/cc/aoii/mineralogy/GemPocket.java) rolls once per planned vein on a separate
+random stream. On a hit it replaces a face-connected set of main or band samples. The requested size
+must fit within 2–8 blocks. If no such set fits, it skips the pocket. Ordinary host and exposure checks
+still apply. Changing the odds leaves the shape, trace samples and pool weights alone.
+
+The catalog compiler includes the pocket material in host registration and supplies the display hints.
+Keep it out of the ordinary mineral weights. The [Corundum Belt](src/main/resources/veins/overworld/sapphire.json)
+rolls for Taaffeite at 1 in 128 and [Mana Tourmalines](src/main/resources/veins/alfheim/mana.json)
+for Grandidierite at 1 in 256. All three currently target two to four blocks.
 
 ### Selection and biomes
 

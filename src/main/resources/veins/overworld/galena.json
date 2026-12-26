@@ -19,6 +19,7 @@
   "discard_chance_on_air_exposure": 0,
   "generator": {
     "type": "gregtech_mineralogy:deposit",
+    "hint": "mineralogy.hint.lead",
     "shape": "lens",
     "hosts": ["stone"],
     "main": [{"block": "gtceu:galena", "weight": 35}, {"block": "gtceu:lead", "weight": 35}],
@@ -27,7 +28,8 @@
       {"block": "gregtech_mineralogy:anglesite", "weight": 6},
       {"block": "gregtech_mineralogy:pyromorphite", "weight": 5},
       {"block": "gregtech_mineralogy:mimetite", "weight": 5},
-      {"block": "gtceu:calcite", "weight": 5}
+      {"block": "gtceu:calcite", "weight": 2},
+      {"block": "gregtech_mineralogy:fluorite", "weight": 3}
     ],
     "trace": [{"block": "gregtech_mineralogy:crocoite", "weight": 3}]
   },

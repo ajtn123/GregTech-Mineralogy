@@ -97,6 +97,9 @@ public final class MineralogyAddon extends OreGenerationProvider implements IGTA
     public List<Component> veinHints(GTOreDefinition vein) {
         var hints = new ArrayList<Component>();
         if (vein.veinGenerator() instanceof DepositGenerator deposit) {
+            deposit.hint().ifPresent(key -> hints.add(Component.translatable(key)));
+            deposit.pocket().ifPresent(p -> hints.add(Component.translatable("mineralogy.pocket",
+                    p.block().getLocalizedOreName(), p.oneIn(), p.minBlocks(), p.maxBlocks())));
             deposit.region().ifPresent(rule -> {
                 hints.add(Component.translatable(rule.only() ? "mineralogy.region.only" : "mineralogy.region.boost",
                         rule.y(), rule.amount()));

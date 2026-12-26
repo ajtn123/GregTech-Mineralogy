@@ -22,9 +22,12 @@ import java.util.Set;
 public final class MineralCatalog {
     public record Entry(String section, String kind, @Nullable String parent, String processing) {}
 
+    /** A possible collectible in the built-in catalog, separate from a guaranteed mineral band. */
+    public record Pocket(String profile, String vein, int oneIn, int minBlocks, int maxBlocks) {}
+
     private record Catalog(Map<String, Entry> minerals, Map<String, List<String>> groups,
                            Map<String, List<String>> families, Set<String> managed,
-                           Map<String, Map<String, Set<String>>> hosts) {}
+                           Map<String, Map<String, Set<String>>> hosts, Map<String, List<Pocket>> pockets) {}
 
     private static final Catalog DATA = read();
     private static final Set<String> SPECIMENS = new HashSet<>();
@@ -82,6 +85,15 @@ public final class MineralCatalog {
                 .filter(Objects::nonNull).toList();
     }
 
+    public static List<Pocket> pockets(Material material) {
+        var places = DATA.pockets.get(material.getResourceLocation().toString());
+        return places == null ? List.of() : places.stream().filter(p -> enabled(p.profile())).toList();
+    }
+
+    private static boolean enabled(String profile) {
+        return profile.equals("base") || VeinPack.valueOf(profile.toUpperCase(Locale.ROOT)).enabled();
+    }
+
     public static boolean manages(String host) {
         return DATA.managed.contains(host);
     }
@@ -90,7 +102,7 @@ public final class MineralCatalog {
     public static Set<String> ores(String host) {
         var result = new HashSet<String>();
         DATA.hosts.forEach((profile, hosts) -> {
-            if (profile.equals("base") || VeinPack.valueOf(profile.toUpperCase(Locale.ROOT)).enabled()) {
+            if (enabled(profile)) {
                 result.addAll(hosts.getOrDefault(host, Set.of()));
             }
         });

@@ -25,11 +25,19 @@ record Specimens(GTRegistrate owner) {
         owner.material(id, builder -> oreForms(builder.gem(), color, icon));
     }
 
+    private void gem(String id, int core, Holder<MaterialIconSet> icon, int rim) {
+        MineralCatalog.specimen(id);
+        owner.material(id, builder -> oreForms(builder.gem(), core, icon).secondaryColor(rim));
+    }
+
     void register() {
         // Native elements
         dust("kamacite", 0x989fa8, METALLIC);
         gem("moissanite", 0xdceff4, DIAMOND);
         dust("taenite", 0xc4c4b6, SHINY);
+
+        // Phosphides
+        dust("schreibersite", 0xc7aa7b, METALLIC);
 
         // Sulfides & sulfosalts
         dust("acanthite", 0x605d64, METALLIC);
@@ -68,6 +76,7 @@ record Specimens(GTRegistrate owner) {
         gem("corundum", 0x9ba8bd, GEM_VERTICAL);
         gem("cuprite", 0xb72735, RUBY);
         gem("diaspore", 0xd1d298, GEM_VERTICAL);
+        dust("franklinite", 0x3a2e39, METALLIC);
         dust("gibbsite", 0xe6e2d7, FINE);
         dust("hausmannite", 0x504744, METALLIC);
         dust("lepidocrocite", 0xa95332, ROUGH);
@@ -76,6 +85,7 @@ record Specimens(GTRegistrate owner) {
         dust("periclase", 0xc9d3b3, FINE);
         dust("perovskite", 0x705642, METALLIC);
         gem("spinel", 0xc9477b, DIAMOND);
+        gem("taaffeite", 0xc298ea, DIAMOND);
         dust("tenorite", 0x393738, DULL);
 
         // Silica & quartz
@@ -156,6 +166,7 @@ record Specimens(GTRegistrate owner) {
         gem("dumortierite", 0x4b609a, LAPIS);
         dust("fayalite", 0x806136, ROUGH);
         gem("forsterite", 0xacc86e, GEM_HORIZONTAL);
+        gem("grandidierite", 0x20bbae, GEM_VERTICAL);
         gem("sillimanite", 0xceb693, GEM_VERTICAL);
         dust("staurolite", 0x81513d, ROUGH);
         gem("titanite", 0xa19b3b, GEM_HORIZONTAL);
@@ -189,7 +200,9 @@ record Specimens(GTRegistrate owner) {
         dust("glaucophane", 0x55628a, ROUGH);
         dust("hedenbergite", 0x314c37, ROUGH);
         gem("jadeite", 0x40c17f, OPAL);
+        dust("magnesio_hornblende", 0x344b42, ROUGH);
         dust("pectolite", 0xdce9db, ROUGH);
+        dust("pigeonite", 0x887456, DULL);
         gem("rhodonite", 0xe2778a, OPAL);
         dust("riebeckite", 0x424962, DULL);
         gem("tremolite", 0xcaead4, GEM_VERTICAL);
@@ -256,7 +269,9 @@ record Specimens(GTRegistrate owner) {
         gem("aquamarine", 0x70d5f3, EMERALD);
         gem("heliodor", 0xffd158, EMERALD);
         gem("morganite", 0xf9bac2, EMERALD);
+        gem("red_beryl", 0xd82752, EMERALD);
         gem("rubellite", 0xd83e76, GEM_VERTICAL);
+        gem("watermelon_tourmaline", 0xff7099, DIAMOND, 0x63ff73);
         gem("bronzite", 0xa26f42, GEM_HORIZONTAL);
         gem("hiddenite", 0x9bea84, GEM_VERTICAL);
         gem("kunzite", 0xecb5f0, GEM_VERTICAL);

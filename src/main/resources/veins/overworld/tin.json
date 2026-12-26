@@ -23,7 +23,8 @@
     "hosts": ["stone"],
     "main": [{"block": "gtceu:cassiterite", "weight": 36}, {"block": "gtceu:tin", "weight": 32}],
     "band": [
-      {"block": "gregtech_mineralogy:quartz", "weight": 5},
+      {"block": "gregtech_mineralogy:quartz", "weight": 3},
+      {"block": "gregtech_mineralogy:rose_quartz", "weight": 2},
       {"block": "gregtech_mineralogy:orthoclase", "weight": 4},
       {"block": "gregtech_mineralogy:muscovite", "weight": 4},
       {"block": "gregtech_mineralogy:beryl", "weight": 2},

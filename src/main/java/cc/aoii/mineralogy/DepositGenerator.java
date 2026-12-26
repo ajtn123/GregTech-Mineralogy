@@ -4,6 +4,7 @@ package cc.aoii.mineralogy;
 import com.gregtechceu.gtceu.api.data.worldgen.GTOreDefinition;
 import com.gregtechceu.gtceu.api.data.worldgen.generator.VeinGenerator;
 import com.gregtechceu.gtceu.api.data.worldgen.ores.OreBlockPlacer;
+import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -34,27 +35,36 @@ final class DepositGenerator extends VeinGenerator {
             DepositOre.CODEC.listOf(1, 64).fieldOf("main").forGetter(g -> g.main),
             DepositOre.CODEC.listOf(0, 64).optionalFieldOf("band", List.of()).forGetter(g -> g.band),
             DepositOre.CODEC.listOf(0, 64).optionalFieldOf("trace", List.of()).forGetter(g -> g.trace),
-            Region.CODEC.optionalFieldOf("region").forGetter(DepositGenerator::region))
+            Region.CODEC.optionalFieldOf("region").forGetter(DepositGenerator::region),
+            GemPocket.CODEC.optionalFieldOf("pocket").forGetter(DepositGenerator::pocket),
+            Codec.STRING.optionalFieldOf("hint").forGetter(DepositGenerator::hint))
             .apply(instance, DepositGenerator::new));
     static final VeinGeneratorType<DepositGenerator> TYPE = new VeinGeneratorType<>(CODEC,
-            () -> new DepositGenerator(OreBody.Shape.LENS, List.of(), List.of(), List.of(), List.of(), Optional.empty()));
+            () -> new DepositGenerator(OreBody.Shape.LENS, List.of(), List.of(), List.of(), List.of(),
+                    Optional.empty(), Optional.empty(), Optional.empty()));
 
     private final OreBody.Shape shape;
     private final List<String> hosts;
     private final List<DepositOre> main, band, trace, palette;
     private final Optional<Region> region;
-    private final int total;
+    private final Optional<GemPocket> pocket;
+    private final Optional<String> hint;
+    private final int total, traceStart;
 
     private DepositGenerator(OreBody.Shape shape, List<String> hosts, List<DepositOre> main, List<DepositOre> band,
-                             List<DepositOre> trace, Optional<Region> region) {
+                             List<DepositOre> trace, Optional<Region> region, Optional<GemPocket> pocket,
+                             Optional<String> hint) {
         this.shape = shape;
         this.hosts = hosts;
         this.main = main;
         this.band = band;
         this.trace = trace;
         this.region = region;
+        this.pocket = pocket;
+        this.hint = hint;
         this.palette = Stream.of(main, band, trace).flatMap(List::stream).toList();
         this.total = palette.stream().mapToInt(DepositOre::weight).sum();
+        this.traceStart = total - trace.stream().mapToInt(DepositOre::weight).sum();
     }
 
     List<String> hosts() {
@@ -65,6 +75,15 @@ final class DepositGenerator extends VeinGenerator {
         return region;
     }
 
+    Optional<GemPocket> pocket() {
+        return pocket;
+    }
+
+    Optional<String> hint() {
+        return hint;
+    }
+
+    // The ordinary palette has weights. Collectible pockets have separate odds in the vein hints.
     @Override
     public List<VeinEntry> getAllEntries() {
         return palette.stream().flatMap(DepositOre::entries).toList();
@@ -78,7 +97,9 @@ final class DepositGenerator extends VeinGenerator {
         long seed = random.nextLong() ^ origin.asLong();
         var body = new OreBody(size, entry.density(), seed);
         var blocks = new Object2ObjectOpenHashMap<BlockPos, OreBlockPlacer>();
+        var site = pocket.isPresent() ? pocket.get().roll(seed) : null;
         body.generate(shape, total, (x, y, z, ticket) -> {
+            boolean eligible = site != null && ticket < traceStart;
             int height = origin.getY() + y;
             if (level.isOutsideBuildHeight(height)) return;
             for (var ore : palette) {
@@ -86,10 +107,17 @@ final class DepositGenerator extends VeinGenerator {
                 if (ticket >= 0) continue;
                 if (height < ore.minY() || height > ore.maxY()) return;
                 var pos = origin.offset(x, y, z);
+                if (eligible) site.candidates().add(pos);
                 blocks.put(pos, (access, section) -> ore.place(access, section, pos, entry, hosts, seed ^ pos.asLong()));
                 return;
             }
         });
+        if (site != null) {
+            var ore = new DepositOre(Either.right(pocket.orElseThrow().block()), 1, Integer.MIN_VALUE, Integer.MAX_VALUE);
+            for (var pos : site.positions()) {
+                blocks.replace(pos, (access, section) -> ore.place(access, section, pos, entry, hosts, seed ^ pos.asLong()));
+            }
+        }
         if (shape == OreBody.Shape.VUG && !blocks.isEmpty()) {
             int radius = body.cavityRadius();
             blocks.put(origin, (access, section) -> openPocket(access, origin, radius));

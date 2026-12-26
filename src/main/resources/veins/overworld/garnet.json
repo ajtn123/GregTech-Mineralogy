@@ -23,9 +23,10 @@
     "hosts": ["stone"],
     "main": [{"block": "gtceu:red_garnet", "weight": 35}, {"block": "gtceu:yellow_garnet", "weight": 35}],
     "band": [
-      {"block": "gregtech_mineralogy:diopside", "weight": 6},
+      {"block": "gregtech_mineralogy:diopside", "weight": 4},
       {"block": "gtceu:grossular", "weight": 6},
-      {"block": "gregtech_mineralogy:epidote", "weight": 6},
+      {"block": "gregtech_mineralogy:epidote", "weight": 4},
+      {"block": "gregtech_mineralogy:magnesio_hornblende", "weight": 4},
       {"block": "gtceu:amethyst", "weight": 6},
       {"block": "gtceu:opal", "weight": 6}
     ]

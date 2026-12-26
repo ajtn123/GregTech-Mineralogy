@@ -19,6 +19,7 @@
   "discard_chance_on_air_exposure": 0,
   "generator": {
     "type": "gregtech_mineralogy:deposit",
+    "hint": "mineralogy.hint.zinc",
     "shape": "lens",
     "hosts": ["stone"],
     "main": [

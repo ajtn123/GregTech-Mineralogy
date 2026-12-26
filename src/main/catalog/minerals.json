@@ -9,6 +9,9 @@
     ],
     "varieties": {"gregtech_mineralogy:carbonado": "gtceu:diamond"}
   },
+  "phosphides": {
+    "species": ["gregtech_mineralogy:schreibersite"]
+  },
   "sulfides_sulfosalts": {
     "species": [
       "gregtech_mineralogy:acanthite", "gregtech_mineralogy:alabandite", "gregtech_mineralogy:argentite",
@@ -33,12 +36,13 @@
       "gregtech_mineralogy:brookite", "gregtech_mineralogy:brucite", "gregtech_mineralogy:bunsenite",
       "gtceu:cassiterite", "gtceu:chromite", "gregtech_mineralogy:chrysoberyl",
       "gregtech_mineralogy:columbite_fe", "gregtech_mineralogy:corundum", "gregtech_mineralogy:cuprite",
-      "gregtech_mineralogy:diaspore", "gregtech_mineralogy:gibbsite", "gtceu:goethite",
+      "gregtech_mineralogy:diaspore", "gregtech_mineralogy:franklinite", "gregtech_mineralogy:gibbsite",
+      "gtceu:goethite",
       "gregtech_mineralogy:hausmannite", "gtceu:hematite", "gtceu:ice", "gtceu:ilmenite",
       "gregtech_mineralogy:lepidocrocite", "gregtech_mineralogy:litharge", "gtceu:magnetite", "gtceu:massicot",
       "gregtech_mineralogy:painite", "gregtech_mineralogy:periclase", "gregtech_mineralogy:perovskite",
-      "gtceu:pyrolusite", "gtceu:rutile", "gregtech_mineralogy:spinel", "gregtech_mineralogy:tenorite",
-      "gtceu:uraninite", "gtceu:zincite"
+      "gtceu:pyrolusite", "gtceu:rutile", "gregtech_mineralogy:spinel", "gregtech_mineralogy:taaffeite",
+      "gregtech_mineralogy:tenorite", "gtceu:uraninite", "gtceu:zincite"
     ],
     "groups": {
       "columbite": ["gregtech_mineralogy:columbite_fe"],
@@ -86,7 +90,7 @@
   "halides": {
     "species": [
       "gregtech_mineralogy:atacamite", "gregtech_mineralogy:carnallite", "gregtech_mineralogy:chlorargyrite",
-      "gtoceum_core:cryolite", "gtoceum_core:fluorite", "gtceu:salt", "gregtech_mineralogy:sal_ammoniac",
+      "gtoceum_core:cryolite", "gregtech_mineralogy:fluorite", "gtceu:salt", "gregtech_mineralogy:sal_ammoniac",
       "gtceu:rock_salt"
     ]
   },
@@ -162,7 +166,8 @@
     "species": [
       "gtceu:almandine", "gregtech_mineralogy:andalusite", "gtceu:andradite",
       "gregtech_mineralogy:dumortierite", "gregtech_mineralogy:fayalite", "gregtech_mineralogy:forsterite",
-      "gtceu:grossular", "gtceu:kyanite", "gtceu:pyrope", "gregtech_mineralogy:sillimanite",
+      "gregtech_mineralogy:grandidierite", "gtceu:grossular", "gtceu:kyanite", "gtceu:pyrope",
+      "gregtech_mineralogy:sillimanite",
       "gtceu:spessartine", "gregtech_mineralogy:staurolite", "gtoceum_core:thorite",
       "gregtech_mineralogy:titanite", "gtceu:topaz", "gtceu:uvarovite", "gregtech_mineralogy:willemite",
       "gtoceum_core:zircon"
@@ -207,7 +212,9 @@
       "gtceu:emerald": "gregtech_mineralogy:beryl",
       "gregtech_mineralogy:heliodor": "gregtech_mineralogy:beryl",
       "gregtech_mineralogy:morganite": "gregtech_mineralogy:beryl",
-      "gregtech_mineralogy:rubellite": "gregtech_mineralogy:elbaite"
+      "gregtech_mineralogy:red_beryl": "gregtech_mineralogy:beryl",
+      "gregtech_mineralogy:rubellite": "gregtech_mineralogy:elbaite",
+      "gregtech_mineralogy:watermelon_tourmaline": "gregtech_mineralogy:elbaite"
     }
   },
   "chain_silicates": {
@@ -215,7 +222,8 @@
       "gregtech_mineralogy:actinolite", "gregtech_mineralogy:aegirine", "gregtech_mineralogy:anthophyllite",
       "gregtech_mineralogy:augite", "gregtech_mineralogy:diopside", "gregtech_mineralogy:enstatite",
       "gtceu:ferrosilite", "gregtech_mineralogy:glaucophane", "gregtech_mineralogy:hedenbergite",
-      "gregtech_mineralogy:jadeite", "gregtech_mineralogy:pectolite", "gregtech_mineralogy:rhodonite",
+      "gregtech_mineralogy:jadeite", "gregtech_mineralogy:magnesio_hornblende", "gregtech_mineralogy:pectolite",
+      "gregtech_mineralogy:pigeonite", "gregtech_mineralogy:rhodonite",
       "gregtech_mineralogy:riebeckite", "gtceu:spodumene", "gregtech_mineralogy:tremolite",
       "gregtech_mineralogy:wollastonite"
     ],
@@ -224,11 +232,11 @@
         "#hornblende", "gregtech_mineralogy:actinolite", "gregtech_mineralogy:anthophyllite",
         "gregtech_mineralogy:glaucophane", "gregtech_mineralogy:riebeckite", "gregtech_mineralogy:tremolite"
       ],
-      "hornblende": [],
+      "hornblende": ["gregtech_mineralogy:magnesio_hornblende"],
       "pyroxene": [
         "gregtech_mineralogy:aegirine", "gregtech_mineralogy:augite", "gregtech_mineralogy:diopside",
         "gregtech_mineralogy:enstatite", "gtceu:ferrosilite", "gregtech_mineralogy:hedenbergite",
-        "gregtech_mineralogy:jadeite", "gtceu:spodumene"
+        "gregtech_mineralogy:jadeite", "gregtech_mineralogy:pigeonite", "gtceu:spodumene"
       ]
     },
     "varieties": {

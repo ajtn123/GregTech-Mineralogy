@@ -29,8 +29,9 @@
       {"block": "gregtech_mineralogy:labradorite", "weight": 5},
       {"block": "gregtech_mineralogy:chrysoprase", "weight": 5},
       {"block": "gtceu:magnetite", "weight": 4},
-      {"block": "gtceu:ilmenite", "weight": 4},
-      {"block": "gtoceum_core:zircon", "weight": 4}
+      {"block": "gtceu:ilmenite", "weight": 3},
+      {"block": "gtoceum_core:zircon", "weight": 3},
+      {"block": "gtceu:rutile", "weight": 2}
     ],
     "trace": [
       {"block": "gregtech_mineralogy:sunstone", "weight": 2},

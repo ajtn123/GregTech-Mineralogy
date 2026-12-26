@@ -26,11 +26,13 @@
       {"block": "gtoceum_core:sourcegem", "weight": 23}
     ],
     "band": [
-      {"block": "gregtech_mineralogy:elbaite", "weight": 7},
-      {"block": "gregtech_mineralogy:rubellite", "weight": 7},
+      {"block": "gregtech_mineralogy:elbaite", "weight": 5},
+      {"block": "gregtech_mineralogy:rubellite", "weight": 5},
+      {"block": "gregtech_mineralogy:watermelon_tourmaline", "weight": 4},
       {"block": "gregtech_mineralogy:muscovite", "weight": 7},
       {"block": "gtceu:mica", "weight": 6}
     ],
+    "pocket": {"block": "gregtech_mineralogy:grandidierite", "one_in": 256, "min_blocks": 2, "max_blocks": 4},
     "trace": [
       {"block": "gregtech_mineralogy:kunzite", "weight": 2},
       {"block": "gregtech_mineralogy:hiddenite", "weight": 1}

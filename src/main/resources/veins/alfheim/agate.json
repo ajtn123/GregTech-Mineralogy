@@ -18,6 +18,7 @@
   "discard_chance_on_air_exposure": 0,
   "generator": {
     "type": "gregtech_mineralogy:deposit",
+    "hint": "mineralogy.hint.dreamwood",
     "shape": "pods",
     "hosts": ["living_rock"],
     "main": [

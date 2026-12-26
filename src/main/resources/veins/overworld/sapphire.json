@@ -31,6 +31,7 @@
       {"block": "gtceu:pyrope", "weight": 12},
       {"block": "gregtech_mineralogy:corundum", "weight": 7}
     ],
+    "pocket": {"block": "gregtech_mineralogy:taaffeite", "one_in": 128, "min_blocks": 2, "max_blocks": 4},
     "trace": [{"block": "gtceu:kyanite", "weight": 2}],
     "region": {
       "y": 80,

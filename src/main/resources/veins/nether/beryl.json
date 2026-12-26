@@ -27,6 +27,7 @@
       {"block": "gtceu:mica", "weight": 9},
       {"block": "gtceu:tantalite", "weight": 9}
     ],
+    "pocket": {"block": "gregtech_mineralogy:red_beryl", "one_in": 64, "min_blocks": 2, "max_blocks": 4},
     "trace": [{"block": "gregtech_mineralogy:heliodor", "weight": 3}]
   },
   "indicators": [

@@ -24,8 +24,9 @@
     "band": [
       {"block": "gtceu:vanadium_magnetite", "weight": 5},
       {"block": "gregtech_mineralogy:fayalite", "weight": 5},
-      {"block": "gregtech_mineralogy:enstatite", "weight": 5},
-      {"block": "gregtech_mineralogy:augite", "weight": 4},
+      {"block": "gregtech_mineralogy:enstatite", "weight": 3},
+      {"block": "gregtech_mineralogy:augite", "weight": 3},
+      {"block": "gregtech_mineralogy:pigeonite", "weight": 3},
       {"block": "gregtech_mineralogy:troilite", "weight": 4},
       {"block": "gtceu:iron", "weight": 4}
     ],
