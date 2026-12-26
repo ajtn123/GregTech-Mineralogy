@@ -1,0 +1,42 @@
+{
+  "layer": "gtoceum_core:ceres",
+  "dimension_filter": ["stellaris_far_orbits:ceres"],
+  "weight": 23,
+  "cluster_size": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 40,
+    "max_inclusive": 52
+  },
+  "density": 0.26,
+  "height_range": {
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {"absolute": 16},
+      "max_inclusive": {"absolute": 44}
+    }
+  },
+  "discard_chance_on_air_exposure": 0,
+  "generator": {
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "pan",
+    "hosts": ["ceres_stone"],
+    "main": [{"block": "gtceu:borax", "weight": 35}, {"block": "gtceu:salt", "weight": 35}],
+    "band": [
+      {"block": "gregtech_mineralogy:thenardite", "weight": 6},
+      {"block": "gregtech_mineralogy:polyhalite", "weight": 6},
+      {"block": "gregtech_mineralogy:ulexite", "weight": 5},
+      {"block": "gregtech_mineralogy:dolomite", "weight": 5},
+      {"block": "gtceu:gypsum", "weight": 5}
+    ],
+    "trace": [{"block": "gregtech_mineralogy:kernite", "weight": 3}]
+  },
+  "indicators": [
+    {
+      "type": "gtceu:surface",
+      "block": "gtceu:borax",
+      "density": 0.2,
+      "radius": 5,
+      "placement": "above"
+    }
+  ]
+}

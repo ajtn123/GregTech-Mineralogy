@@ -1,0 +1,44 @@
+{
+  "layer": "gtoceum_core:pluto",
+  "dimension_filter": ["stellaris_far_orbits:pluto"],
+  "weight": 16,
+  "cluster_size": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 28,
+    "max_inclusive": 40
+  },
+  "density": 0.38,
+  "height_range": {
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {"absolute": 20},
+      "max_inclusive": {"absolute": 52}
+    }
+  },
+  "discard_chance_on_air_exposure": 0,
+  "generator": {
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "vug",
+    "hosts": ["pluto_stone"],
+    "main": [{"block": "gtceu:certus_quartz", "weight": 35}, {"block": "gtceu:quartzite", "weight": 35}],
+    "band": [
+      {"block": "gregtech_mineralogy:ametrine", "weight": 7},
+      {"block": "gregtech_mineralogy:milky_quartz", "weight": 7},
+      {"block": "gtceu:amethyst", "weight": 7},
+      {"block": "gtceu:opal", "weight": 6}
+    ],
+    "trace": [
+      {"block": "gregtech_mineralogy:sugilite", "weight": 2},
+      {"block": "gregtech_mineralogy:citrine", "weight": 1}
+    ]
+  },
+  "indicators": [
+    {
+      "type": "gtceu:surface",
+      "block": "gtceu:certus_quartz",
+      "density": 0.2,
+      "radius": 5,
+      "placement": "below"
+    }
+  ]
+}

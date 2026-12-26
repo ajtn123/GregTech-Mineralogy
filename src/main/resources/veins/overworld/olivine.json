@@ -1,0 +1,43 @@
+{
+  "layer": "gtceu:deepslate",
+  "dimension_filter": ["minecraft:overworld"],
+  "biomes": "#minecraft:is_overworld",
+  "weight": 25,
+  "cluster_size": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 28,
+    "max_inclusive": 40
+  },
+  "density": 0.34,
+  "height_range": {
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {"absolute": -34},
+      "max_inclusive": {"absolute": -10}
+    }
+  },
+  "discard_chance_on_air_exposure": 0,
+  "generator": {
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "fold",
+    "hosts": ["deepslate"],
+    "main": [{"block": "gtceu:olivine", "weight": 35}, {"block": "gtceu:magnesite", "weight": 35}],
+    "band": [
+      {"block": "gregtech_mineralogy:antigorite", "weight": 6},
+      {"block": "gregtech_mineralogy:chrysotile", "weight": 6},
+      {"block": "gregtech_mineralogy:lizardite", "weight": 5},
+      {"block": "gregtech_mineralogy:brucite", "weight": 5},
+      {"block": "gtceu:magnetite", "weight": 5}
+    ],
+    "trace": [{"block": "gregtech_mineralogy:nephrite", "weight": 3}]
+  },
+  "indicators": [
+    {
+      "type": "gtceu:surface",
+      "block": "gtceu:olivine",
+      "density": 0.2,
+      "radius": 5,
+      "placement": "surface"
+    }
+  ]
+}

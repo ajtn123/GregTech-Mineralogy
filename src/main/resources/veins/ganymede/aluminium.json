@@ -1,0 +1,41 @@
+{
+  "layer": "gtoceum_core:ganymede",
+  "dimension_filter": ["stellaris_far_orbits:ganymede"],
+  "weight": 12,
+  "cluster_size": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 28,
+    "max_inclusive": 40
+  },
+  "density": 0.3,
+  "height_range": {
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {"absolute": 18},
+      "max_inclusive": {"absolute": 55}
+    }
+  },
+  "discard_chance_on_air_exposure": 0,
+  "generator": {
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "bed",
+    "hosts": ["ganymede_stone"],
+    "main": [{"block": "gtceu:bauxite", "weight": 35}, {"block": "gtceu:kyanite", "weight": 35}],
+    "band": [
+      {"block": "gtceu:aluminium", "weight": 7},
+      {"block": "gregtech_mineralogy:labradorite", "weight": 7},
+      {"block": "gregtech_mineralogy:anorthite", "weight": 7},
+      {"block": "gtceu:mica", "weight": 6}
+    ],
+    "trace": [{"block": "gregtech_mineralogy:corundum", "weight": 3}]
+  },
+  "indicators": [
+    {
+      "type": "gtceu:surface",
+      "block": "gtceu:bauxite",
+      "density": 0.2,
+      "radius": 5,
+      "placement": "above"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "layer": "gtceu:stone",
+  "dimension_filter": ["minecraft:overworld"],
+  "biomes": "#minecraft:is_overworld",
+  "weight": 100,
+  "cluster_size": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 40,
+    "max_inclusive": 52
+  },
+  "density": 0.3,
+  "height_range": {
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {"absolute": 15},
+      "max_inclusive": {"absolute": 55}
+    }
+  },
+  "discard_chance_on_air_exposure": 0,
+  "generator": {
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "bed",
+    "hosts": ["stone"],
+    "main": [
+      {"block": "gtceu:granitic_mineral_sand", "weight": 28},
+      {"block": "gtceu:basaltic_mineral_sand", "weight": 28}
+    ],
+    "band": [
+      {"block": "gtceu:cassiterite_sand", "weight": 14},
+      {"block": "gtceu:garnet_sand", "weight": 12},
+      {"block": "gtceu:magnetite", "weight": 9},
+      {"block": "gtceu:fullers_earth", "weight": 8}
+    ],
+    "trace": [{"block": "gtceu:pyrope", "weight": 1}]
+  },
+  "indicators": [
+    {
+      "type": "gtceu:surface",
+      "block": "gtceu:granitic_mineral_sand",
+      "density": 0.2,
+      "radius": 5,
+      "placement": "surface"
+    }
+  ]
+}

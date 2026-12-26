@@ -1,0 +1,56 @@
+{
+  "layer": "gtceu:stone",
+  "dimension_filter": ["minecraft:overworld"],
+  "biomes": "#minecraft:is_overworld",
+  "weight": 35,
+  "cluster_size": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 28,
+    "max_inclusive": 40
+  },
+  "density": 0.32,
+  "height_range": {
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {"absolute": 20},
+      "max_inclusive": {"absolute": 54}
+    }
+  },
+  "discard_chance_on_air_exposure": 0,
+  "generator": {
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "lens",
+    "hosts": ["stone"],
+    "main": [
+      {"block": "gtceu:malachite", "weight": 35},
+      {"block": "gregtech_mineralogy:cuprite", "weight": 35}
+    ],
+    "band": [
+      {"block": "gregtech_mineralogy:azurite", "weight": 7},
+      {"block": "gregtech_mineralogy:chrysocolla", "weight": 7},
+      {"block": "gregtech_mineralogy:tenorite", "weight": 7},
+      {"block": "gtceu:copper", "weight": 6}
+    ],
+    "trace": [{"block": "gregtech_mineralogy:dioptase", "weight": 3}],
+    "region": {
+      "y": 80,
+      "biomes": [
+        "minecraft:badlands", "minecraft:eroded_badlands", "minecraft:wooded_badlands",
+        "terralith:savanna_badlands", "terralith:bryce_canyon", "terralith:warped_mesa",
+        "terralith:snowy_badlands"
+      ],
+      "only": true,
+      "amount": 35,
+      "from": "gregtech_mineralogy:overworld/copper"
+    }
+  },
+  "indicators": [
+    {
+      "type": "gtceu:surface",
+      "block": "gtceu:malachite",
+      "density": 0.2,
+      "radius": 5,
+      "placement": "surface"
+    }
+  ]
+}

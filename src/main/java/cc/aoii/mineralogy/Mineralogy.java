@@ -25,6 +25,8 @@ public final class Mineralogy {
 
         var generators = DeferredRegister.<VeinGeneratorType<?>>create(GTRegistries.Keys.VEIN_GENERATOR, ID);
         generators.register("dike", () -> CenteredDike.TYPE);
+        generators.register("deposit", () -> DepositGenerator.TYPE);
+        generators.register("seam", () -> SeamGenerator.TYPE);
         generators.register(bus);
 
         var modifiers = DeferredRegister.<MapCodec<? extends BiomeModifier>>create(

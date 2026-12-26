@@ -1,71 +1,43 @@
 {
+  "layer": "gtoceum_core:pluto",
+  "dimension_filter": ["stellaris_far_orbits:pluto"],
+  "weight": 23,
   "cluster_size": {
     "type": "minecraft:uniform",
-    "min_inclusive": 24,
-    "max_inclusive": 29
+    "min_inclusive": 40,
+    "max_inclusive": 52
   },
-  "density": 0.2,
-  "weight": 40,
-  "discard_chance_on_air_exposure": 0.0,
-  "layer": "gtoceum_core:pluto",
-  "dimension_filter": [
-    "stellaris_far_orbits:pluto"
-  ],
+  "density": 0.32,
   "height_range": {
     "height": {
       "type": "minecraft:uniform",
-      "min_inclusive": {
-        "absolute": -40
-      },
-      "max_inclusive": {
-        "absolute": 0
-      }
+      "min_inclusive": {"absolute": -44},
+      "max_inclusive": {"absolute": -10}
     }
   },
+  "discard_chance_on_air_exposure": 0,
   "generator": {
-    "type": "gtceu:layer",
-    "layer_patterns": [
-      [
-        {
-          "weight": 1,
-          "targets": [
-            "gtoceum_core:zircon"
-          ],
-          "min_size": 1,
-          "max_size": 4
-        },
-        {
-          "weight": 1,
-          "targets": [
-            "gtceu:tungsten"
-          ],
-          "min_size": 1,
-          "max_size": 2
-        },
-        {
-          "weight": 1,
-          "targets": [
-            "gtceu:pyrolusite"
-          ],
-          "min_size": 2,
-          "max_size": 4
-        },
-        {
-          "weight": 1,
-          "targets": [
-            "gtceu:tantalite"
-          ],
-          "min_size": 1,
-          "max_size": 2
-        }
-      ]
-    ]
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "lens",
+    "hosts": ["pluto_stone"],
+    "main": [
+      {"block": "gtoceum_core:zircon", "weight": 24},
+      {"block": "gtceu:tungsten", "weight": 23},
+      {"block": "gtceu:tantalite", "weight": 23}
+    ],
+    "band": [
+      {"block": "gtceu:pyrolusite", "weight": 7},
+      {"block": "gtceu:spessartine", "weight": 7},
+      {"block": "gregtech_mineralogy:baddeleyite", "weight": 7},
+      {"block": "gtceu:mica", "weight": 6}
+    ],
+    "trace": [{"block": "gregtech_mineralogy:ferberite", "weight": 3}]
   },
   "indicators": [
     {
       "type": "gtceu:surface",
-      "block": "gtceu:grossular",
-      "density": 0.15,
+      "block": "gtoceum_core:zircon",
+      "density": 0.2,
       "radius": 5,
       "placement": "above"
     }

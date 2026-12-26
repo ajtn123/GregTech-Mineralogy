@@ -1,0 +1,43 @@
+{
+  "layer": "gtoceum_core:mars",
+  "dimension_filter": ["stellaris:mars"],
+  "weight": 11,
+  "cluster_size": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 28,
+    "max_inclusive": 40
+  },
+  "density": 0.3,
+  "height_range": {
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {"absolute": 20},
+      "max_inclusive": {"absolute": 56}
+    }
+  },
+  "discard_chance_on_air_exposure": 0,
+  "generator": {
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "bed",
+    "hosts": ["mars_stone"],
+    "main": [
+      {"block": "gtceu:apatite", "weight": 35},
+      {"block": "gregtech_mineralogy:phosphorite", "weight": 35}
+    ],
+    "band": [
+      {"block": "gregtech_mineralogy:fluorapatite", "weight": 9},
+      {"block": "gtceu:hematite", "weight": 9},
+      {"block": "gtceu:vanadium_magnetite", "weight": 9}
+    ],
+    "trace": [{"block": "gregtech_mineralogy:turquoise", "weight": 3}]
+  },
+  "indicators": [
+    {
+      "type": "gtceu:surface",
+      "block": "gtceu:apatite",
+      "density": 0.2,
+      "radius": 5,
+      "placement": "above"
+    }
+  ]
+}

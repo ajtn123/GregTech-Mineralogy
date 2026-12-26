@@ -1,0 +1,57 @@
+{
+  "layer": "gtceu:stone",
+  "dimension_filter": ["minecraft:overworld"],
+  "biomes": "#minecraft:is_overworld",
+  "weight": 18,
+  "cluster_size": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 28,
+    "max_inclusive": 40
+  },
+  "density": 0.26,
+  "height_range": {
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {"absolute": 26},
+      "max_inclusive": {"absolute": 58}
+    }
+  },
+  "discard_chance_on_air_exposure": 0,
+  "generator": {
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "pan",
+    "hosts": ["stone"],
+    "main": [
+      {"block": "gtceu:bauxite", "weight": 35},
+      {"block": "gregtech_mineralogy:gibbsite", "weight": 35}
+    ],
+    "band": [
+      {"block": "gregtech_mineralogy:boehmite", "weight": 6},
+      {"block": "gregtech_mineralogy:diaspore", "weight": 6},
+      {"block": "gtceu:goethite", "weight": 5},
+      {"block": "gregtech_mineralogy:kaolinite", "weight": 5},
+      {"block": "gtceu:yellow_limonite", "weight": 5}
+    ],
+    "trace": [{"block": "gtceu:garnierite", "weight": 3}],
+    "region": {
+      "y": 80,
+      "biomes": [
+        "minecraft:jungle", "minecraft:sparse_jungle", "minecraft:bamboo_jungle", "terralith:cloud_forest",
+        "terralith:rocky_jungle", "terralith:jungle_mountains", "terralith:tropical_jungle",
+        "terralith:amethyst_rainforest"
+      ],
+      "only": true,
+      "amount": 18,
+      "from": "gregtech_mineralogy:overworld/shale"
+    }
+  },
+  "indicators": [
+    {
+      "type": "gtceu:surface",
+      "block": "gtceu:bauxite",
+      "density": 0.2,
+      "radius": 5,
+      "placement": "surface"
+    }
+  ]
+}

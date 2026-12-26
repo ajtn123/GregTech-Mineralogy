@@ -69,14 +69,19 @@ public final class OreHosts {
     /** Canonical host suppliers can be read once all block registry events have completed. */
     static void checkAliases() {
         deferred.forEach((id, host) -> putAlias(BuiltInRegistries.BLOCK.getValue(id).defaultBlockState(), host));
-        if (aliases.isEmpty()) return;
+        var states = new HashMap<>(aliases);
         TagPrefix.ORES.forEach((prefix, type) -> {
             var state = type.stoneType().get();
+            // A rock with an axis (basalt or deepslate) remains the same host in every orientation.
+            if (state.isAir()) return;
+            for (var variant : state.getBlock().getStateDefinition().getPossibleStates()) {
+                states.putIfAbsent(variant, prefix);
+            }
             if (aliases.containsKey(state)) {
                 throw new IllegalStateException("Ore host alias for " + state + " overlaps " + prefix.name);
             }
         });
-        resolved = Map.copyOf(aliases);
+        resolved = Map.copyOf(states);
     }
 
     static @Nullable TagPrefix extraHost(BlockState state) {
@@ -88,11 +93,23 @@ public final class OreHosts {
     record Catalog(Map<TagPrefix, Host> hosts, Set<Material> indicators) {}
 
     static Catalog freeze() {
-        frozen = true;
         var materials = new HashSet<Material>();
         for (var material : GTRegistries.MATERIALS) {
             if (material.hasProperty(PropertyKey.ORE)) materials.add(material);
         }
+        // Keep the generic stone form for established processing and machine recipes. Specimens
+        // only need the actual hosts of their deposits. Leave third-party host/material pairs alone.
+        for (var prefix : TagPrefix.ORES.keySet()) {
+            if (restricted.contains(prefix) || !MineralCatalog.manages(prefix.name)) continue;
+            var ids = MineralCatalog.ores(prefix.name);
+            boolean ownHost = prefix.id.getNamespace().equals(Mineralogy.ID);
+            for (var material : materials) {
+                if (!ownHost && MineralCatalog.entry(material) == null) continue;
+                if (prefix == TagPrefix.ore.value() && !MineralCatalog.isSpecimen(material)) continue;
+                if (!ids.contains(material.getResourceLocation().toString())) prefix.setIgnored(material);
+            }
+        }
+        frozen = true;
         var hosts = new HashMap<TagPrefix, Host>();
         for (var prefix : TagPrefix.ORES.keySet()) {
             var allowed = new HashSet<>(materials);

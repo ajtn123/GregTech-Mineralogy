@@ -1,0 +1,41 @@
+{
+  "layer": "gtceu:deepslate",
+  "dimension_filter": ["minecraft:overworld"],
+  "biomes": "#minecraft:is_overworld",
+  "weight": 60,
+  "cluster_size": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 40,
+    "max_inclusive": 52
+  },
+  "density": 0.55,
+  "height_range": {
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {"absolute": -58},
+      "max_inclusive": {"absolute": -12}
+    }
+  },
+  "discard_chance_on_air_exposure": 0,
+  "generator": {
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "fork",
+    "hosts": ["deepslate"],
+    "main": [{"block": "gtceu:redstone", "weight": 59}, {"block": "gtceu:cinnabar", "weight": 22}],
+    "band": [
+      {"block": "gtceu:realgar", "weight": 6},
+      {"block": "gregtech_mineralogy:quartz", "weight": 5},
+      {"block": "gtceu:pyrite", "weight": 5}
+    ],
+    "trace": [{"block": "gtceu:ruby", "weight": 3}]
+  },
+  "indicators": [
+    {
+      "type": "gtceu:surface",
+      "block": "gtceu:redstone",
+      "density": 0.2,
+      "radius": 5,
+      "placement": "surface"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "layer": "gtoceum_core:pluto",
+  "dimension_filter": ["stellaris_far_orbits:pluto"],
+  "weight": 19,
+  "cluster_size": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 40,
+    "max_inclusive": 52
+  },
+  "density": 0.32,
+  "height_range": {
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {"absolute": -16},
+      "max_inclusive": {"absolute": 26}
+    }
+  },
+  "discard_chance_on_air_exposure": 0,
+  "generator": {
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "lens",
+    "hosts": ["pluto_stone"],
+    "main": [
+      {"block": "gtceu:pitchblende", "weight": 18},
+      {"block": "gtceu:uraninite", "weight": 18},
+      {"block": "gtceu:apatite", "weight": 17},
+      {"block": "gregtech_mineralogy:phosphorite", "weight": 17}
+    ],
+    "band": [
+      {"block": "gregtech_mineralogy:autunite", "weight": 7},
+      {"block": "gregtech_mineralogy:chlorapatite", "weight": 7},
+      {"block": "gregtech_mineralogy:fluorapatite", "weight": 7},
+      {"block": "gtceu:pyrochlore", "weight": 6}
+    ],
+    "trace": [{"block": "gregtech_mineralogy:carnotite", "weight": 3}]
+  },
+  "indicators": [
+    {
+      "type": "gtceu:surface",
+      "block": "gtceu:pitchblende",
+      "density": 0.2,
+      "radius": 5,
+      "placement": "above"
+    }
+  ]
+}

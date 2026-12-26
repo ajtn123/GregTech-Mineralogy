@@ -1,0 +1,52 @@
+{
+  "layer": "gtceu:endstone",
+  "dimension_filter": ["minecraft:the_end"],
+  "biomes": "#minecraft:is_end",
+  "weight": 12,
+  "cluster_size": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 28,
+    "max_inclusive": 40
+  },
+  "density": 0.35,
+  "height_range": {
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {"absolute": 32},
+      "max_inclusive": {"absolute": 54}
+    }
+  },
+  "discard_chance_on_air_exposure": 0,
+  "generator": {
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "arc",
+    "hosts": ["endstone"],
+    "main": [
+      {"block": "gregtech_mineralogy:stishovite", "weight": 35},
+      {"block": "gtceu:magnetite", "weight": 35}
+    ],
+    "band": [
+      {"block": "gregtech_mineralogy:coesite", "weight": 7},
+      {"block": "gregtech_mineralogy:quartz", "weight": 7},
+      {"block": "gtceu:chromite", "weight": 7},
+      {"block": "gtceu:iron", "weight": 6}
+    ],
+    "trace": [{"block": "gregtech_mineralogy:carbonado", "weight": 3}],
+    "region": {
+      "y": 48,
+      "biomes": ["minecraft:end_highlands"],
+      "only": true,
+      "amount": 12,
+      "from": "gregtech_mineralogy:end/chromite"
+    }
+  },
+  "indicators": [
+    {
+      "type": "gtceu:surface",
+      "block": "gtceu:magnetite",
+      "density": 0.2,
+      "radius": 5,
+      "placement": "above"
+    }
+  ]
+}

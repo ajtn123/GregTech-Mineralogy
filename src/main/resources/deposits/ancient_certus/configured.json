@@ -1,4 +1,22 @@
 {
   "type": "gtoceum_core:ancient_certus",
-  "config": {}
+  "config": {
+    "core": [
+      "gtceu:quartzite",
+      "gtceu:certus_quartz",
+      "gtceu:barite"
+    ],
+    "size": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 10,
+      "max_inclusive": 18
+    },
+    "fringe": [
+      { "block": "gregtech_mineralogy:sardonyx", "weight": 20 },
+      { "block": "gregtech_mineralogy:tigers_eye", "weight": 20 },
+      { "block": "gregtech_mineralogy:onyx", "weight": 20 },
+      { "block": "gregtech_mineralogy:chert", "weight": 20 },
+      { "block": "gregtech_mineralogy:chalcedony", "weight": 20 }
+    ]
+  }
 }

@@ -1,0 +1,45 @@
+{
+  "layer": "gtoceum_core:enceladus",
+  "dimension_filter": ["stellaris_far_orbits:enceladus"],
+  "weight": 15,
+  "cluster_size": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 28,
+    "max_inclusive": 40
+  },
+  "density": 0.55,
+  "height_range": {
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {"absolute": 12},
+      "max_inclusive": {"absolute": 40}
+    }
+  },
+  "discard_chance_on_air_exposure": 0,
+  "generator": {
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "fork",
+    "hosts": ["enceladus_stone"],
+    "main": [
+      {"block": "gtceu:talc", "weight": 24},
+      {"block": "gtceu:soapstone", "weight": 23},
+      {"block": "gregtech_mineralogy:epsomite", "weight": 23}
+    ],
+    "band": [
+      {"block": "gregtech_mineralogy:analcime", "weight": 7},
+      {"block": "gregtech_mineralogy:selenite", "weight": 7},
+      {"block": "gtceu:zeolite", "weight": 7},
+      {"block": "gtceu:gypsum", "weight": 6}
+    ],
+    "trace": [{"block": "gregtech_mineralogy:mordenite", "weight": 3}]
+  },
+  "indicators": [
+    {
+      "type": "gtceu:surface",
+      "block": "gtceu:talc",
+      "density": 0.2,
+      "radius": 5,
+      "placement": "surface"
+    }
+  ]
+}

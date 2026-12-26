@@ -43,7 +43,8 @@ tasks.named('processResources', ProcessResources) {
     includeEmptyDirs = false
 
     filesMatching('**/*.json') { entry ->
-        if (entry.path.startsWith('assets/')) return
+        if (entry.path.startsWith('assets/') || entry.path.startsWith('META-INF/mineralogy/') ||
+                entry.path.startsWith('data/gregtech_mineralogy/tags/item/')) return
         def key = entry.path - ~/\.json$/
         def route = resourcePaths.paths.find { pattern, target -> key ==~ pattern }
         if (!route) throw new GradleException("Unknown Mineralogy resource: ${entry.path}")
@@ -66,6 +67,8 @@ tasks.named('processResources', ProcessResources) {
     inputs.properties metadata
     filesMatching('META-INF/neoforge.mods.toml') { expand metadata }
 }
+
+apply from: 'gradle/catalog.gradle'
 
 tasks.named('jar', Jar) {
     // Incremental resource processing can leave empty directories from retired data packs.

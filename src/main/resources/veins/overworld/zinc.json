@@ -1,0 +1,53 @@
+{
+  "layer": "gtceu:stone",
+  "dimension_filter": ["minecraft:overworld"],
+  "biomes": "#minecraft:is_overworld",
+  "weight": 24,
+  "cluster_size": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 28,
+    "max_inclusive": 40
+  },
+  "density": 0.32,
+  "height_range": {
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {"absolute": 12},
+      "max_inclusive": {"absolute": 42}
+    }
+  },
+  "discard_chance_on_air_exposure": 0,
+  "generator": {
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "lens",
+    "hosts": ["stone"],
+    "main": [
+      {"block": "gregtech_mineralogy:smithsonite", "weight": 35},
+      {"block": "gregtech_mineralogy:hemimorphite", "weight": 35}
+    ],
+    "band": [
+      {"block": "gregtech_mineralogy:hydrozincite", "weight": 6},
+      {"block": "gregtech_mineralogy:willemite", "weight": 6},
+      {"block": "gtceu:galena", "weight": 5},
+      {"block": "gregtech_mineralogy:dolomite", "weight": 5},
+      {"block": "gtceu:calcite", "weight": 5}
+    ],
+    "trace": [{"block": "gregtech_mineralogy:adamite", "weight": 3}],
+    "region": {
+      "y": 32,
+      "biomes": ["minecraft:dripstone_caves", "terralith:white_cliffs", "terralith:white_mesa"],
+      "only": false,
+      "amount": 12,
+      "from": "gregtech_mineralogy:overworld/galena"
+    }
+  },
+  "indicators": [
+    {
+      "type": "gtceu:surface",
+      "block": "gtceu:galena",
+      "density": 0.2,
+      "radius": 5,
+      "placement": "surface"
+    }
+  ]
+}

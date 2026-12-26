@@ -1,0 +1,44 @@
+{
+  "layer": "gtoceum_core:titan",
+  "dimension_filter": ["stellaris_far_orbits:titan"],
+  "weight": 11,
+  "cluster_size": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 28,
+    "max_inclusive": 40
+  },
+  "density": 0.43,
+  "height_range": {
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {"absolute": 12},
+      "max_inclusive": {"absolute": 48}
+    }
+  },
+  "discard_chance_on_air_exposure": 0,
+  "generator": {
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "pods",
+    "hosts": ["titan_stone"],
+    "main": [
+      {"block": "gtceu:apatite", "weight": 35},
+      {"block": "gregtech_mineralogy:phosphorite", "weight": 35}
+    ],
+    "band": [
+      {"block": "gregtech_mineralogy:siderite", "weight": 7},
+      {"block": "gregtech_mineralogy:vivianite", "weight": 7},
+      {"block": "gtceu:goethite", "weight": 7},
+      {"block": "gtceu:diatomite", "weight": 6}
+    ],
+    "trace": [{"block": "gregtech_mineralogy:fluorapatite", "weight": 3}]
+  },
+  "indicators": [
+    {
+      "type": "gtceu:surface",
+      "block": "gtceu:apatite",
+      "density": 0.2,
+      "radius": 5,
+      "placement": "above"
+    }
+  ]
+}

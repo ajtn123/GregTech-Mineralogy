@@ -1,0 +1,41 @@
+{
+  "layer": "gtceu:netherrack",
+  "dimension_filter": ["minecraft:the_nether"],
+  "biomes": "#minecraft:is_nether",
+  "weight": 30,
+  "cluster_size": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 28,
+    "max_inclusive": 40
+  },
+  "density": 0.55,
+  "height_range": {
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {"absolute": 8},
+      "max_inclusive": {"absolute": 30}
+    }
+  },
+  "discard_chance_on_air_exposure": 0,
+  "generator": {
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "fork",
+    "hosts": ["netherrack"],
+    "main": [{"block": "gtceu:beryllium", "weight": 35}, {"block": "gtceu:emerald", "weight": 35}],
+    "band": [
+      {"block": "gregtech_mineralogy:beryl", "weight": 9},
+      {"block": "gtceu:mica", "weight": 9},
+      {"block": "gtceu:tantalite", "weight": 9}
+    ],
+    "trace": [{"block": "gregtech_mineralogy:heliodor", "weight": 3}]
+  },
+  "indicators": [
+    {
+      "type": "gtceu:surface",
+      "block": "gtceu:beryllium",
+      "density": 0.2,
+      "radius": 5,
+      "placement": "above"
+    }
+  ]
+}

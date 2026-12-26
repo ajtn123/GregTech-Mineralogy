@@ -1,0 +1,48 @@
+{
+  "layer": "gtoceum_core:alfheim",
+  "dimension_filter": ["masterfulbotany:alfheim"],
+  "weight": 15,
+  "cluster_size": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 40,
+    "max_inclusive": 52
+  },
+  "density": 0.38,
+  "height_range": {
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {"absolute": -18},
+      "max_inclusive": {"absolute": 56}
+    }
+  },
+  "discard_chance_on_air_exposure": 0,
+  "generator": {
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "vug",
+    "hosts": ["living_rock"],
+    "main": [
+      {"block": "gtoceum_core:gaia_core", "weight": 35},
+      {"block": "gtoceum_core:thaumium", "weight": 35}
+    ],
+    "band": [
+      {"block": "gtoceum_core:nether_ember", "weight": 6},
+      {"block": "gtoceum_core:perditio_crystal", "weight": 6},
+      {"block": "gregtech_mineralogy:zoisite", "weight": 5},
+      {"block": "gregtech_mineralogy:tsavorite", "weight": 5},
+      {"block": "gregtech_mineralogy:epidote", "weight": 5}
+    ],
+    "trace": [
+      {"block": "gregtech_mineralogy:tanzanite", "weight": 2},
+      {"block": "gregtech_mineralogy:demantoid", "weight": 1}
+    ]
+  },
+  "indicators": [
+    {
+      "type": "gtceu:surface",
+      "block": "gtoceum_core:gaia_core",
+      "density": 0.2,
+      "radius": 5,
+      "placement": "above"
+    }
+  ]
+}

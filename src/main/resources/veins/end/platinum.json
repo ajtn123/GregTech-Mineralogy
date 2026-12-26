@@ -1,0 +1,41 @@
+{
+  "layer": "gtceu:endstone",
+  "dimension_filter": ["minecraft:the_end"],
+  "biomes": "#minecraft:is_end",
+  "weight": 14,
+  "cluster_size": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 28,
+    "max_inclusive": 40
+  },
+  "density": 0.32,
+  "height_range": {
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {"absolute": 18},
+      "max_inclusive": {"absolute": 50}
+    }
+  },
+  "discard_chance_on_air_exposure": 0,
+  "generator": {
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "lens",
+    "hosts": ["endstone"],
+    "main": [{"block": "gtceu:cooperite", "weight": 30}, {"block": "gtceu:platinum", "weight": 28}],
+    "band": [
+      {"block": "gtceu:palladium", "weight": 18},
+      {"block": "gtceu:pentlandite", "weight": 12},
+      {"block": "gtceu:chromite", "weight": 10}
+    ],
+    "trace": [{"block": "gtceu:gold", "weight": 2}]
+  },
+  "indicators": [
+    {
+      "type": "gtceu:surface",
+      "block": "gtceu:cooperite",
+      "density": 0.2,
+      "radius": 5,
+      "placement": "above"
+    }
+  ]
+}

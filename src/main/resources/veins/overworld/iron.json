@@ -1,0 +1,40 @@
+{
+  "layer": "gtceu:stone",
+  "dimension_filter": ["minecraft:overworld"],
+  "biomes": "#minecraft:is_overworld",
+  "weight": 170,
+  "cluster_size": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 40,
+    "max_inclusive": 52
+  },
+  "density": 0.3,
+  "height_range": {
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {"absolute": 12},
+      "max_inclusive": {"absolute": 58}
+    }
+  },
+  "discard_chance_on_air_exposure": 0,
+  "generator": {
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "bed",
+    "hosts": ["stone"],
+    "main": [{"block": "gtceu:goethite", "weight": 42}, {"block": "gtceu:hematite", "weight": 36}],
+    "band": [
+      {"block": "gtceu:yellow_limonite", "weight": 14},
+      {"block": "gregtech_mineralogy:siderite", "weight": 5},
+      {"block": "gregtech_mineralogy:chert", "weight": 3}
+    ]
+  },
+  "indicators": [
+    {
+      "type": "gtceu:surface",
+      "block": "gtceu:goethite",
+      "density": 0.2,
+      "radius": 5,
+      "placement": "surface"
+    }
+  ]
+}

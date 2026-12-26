@@ -1,0 +1,40 @@
+{
+  "layer": "gtoceum_core:moon",
+  "dimension_filter": ["stellaris:moon"],
+  "weight": 76,
+  "cluster_size": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 40,
+    "max_inclusive": 52
+  },
+  "density": 0.43,
+  "height_range": {
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {"absolute": 18},
+      "max_inclusive": {"absolute": 42}
+    }
+  },
+  "discard_chance_on_air_exposure": 0,
+  "generator": {
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "pods",
+    "hosts": ["moon_stone"],
+    "main": [{"block": "gtceu:neodymium", "weight": 30}, {"block": "gtceu:monazite", "weight": 32}],
+    "band": [
+      {"block": "gregtech_mineralogy:xenotime_y", "weight": 13},
+      {"block": "gregtech_mineralogy:fluorapatite", "weight": 14},
+      {"block": "gtceu:thorium", "weight": 9}
+    ],
+    "trace": [{"block": "gregtech_mineralogy:monazite_ce", "weight": 2}]
+  },
+  "indicators": [
+    {
+      "type": "gtceu:surface",
+      "block": "gtceu:neodymium",
+      "density": 0.2,
+      "radius": 5,
+      "placement": "above"
+    }
+  ]
+}

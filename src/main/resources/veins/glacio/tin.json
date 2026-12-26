@@ -1,0 +1,45 @@
+{
+  "layer": "gtoceum_core:glacio",
+  "dimension_filter": ["stellaris_far_orbits:glacio"],
+  "weight": 13,
+  "cluster_size": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 28,
+    "max_inclusive": 40
+  },
+  "density": 0.32,
+  "height_range": {
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {"absolute": 16},
+      "max_inclusive": {"absolute": 52}
+    }
+  },
+  "discard_chance_on_air_exposure": 0,
+  "generator": {
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "bar",
+    "hosts": ["glacio_stone"],
+    "main": [
+      {"block": "gtceu:cassiterite", "weight": 24},
+      {"block": "gtceu:tin", "weight": 23},
+      {"block": "gtceu:cassiterite_sand", "weight": 23}
+    ],
+    "band": [
+      {"block": "gtceu:garnet_sand", "weight": 7},
+      {"block": "gtceu:magnetite", "weight": 7},
+      {"block": "gtceu:gold", "weight": 7},
+      {"block": "gtceu:ilmenite", "weight": 6}
+    ],
+    "trace": [{"block": "gtoceum_core:zircon", "weight": 3}]
+  },
+  "indicators": [
+    {
+      "type": "gtceu:surface",
+      "block": "gtceu:cassiterite",
+      "density": 0.2,
+      "radius": 5,
+      "placement": "surface"
+    }
+  ]
+}

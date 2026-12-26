@@ -1,0 +1,44 @@
+{
+  "layer": "gtoceum_core:ganymede",
+  "dimension_filter": ["stellaris_far_orbits:ganymede"],
+  "weight": 17,
+  "cluster_size": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 40,
+    "max_inclusive": 52
+  },
+  "density": 0.55,
+  "height_range": {
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {"absolute": 5},
+      "max_inclusive": {"absolute": 46}
+    }
+  },
+  "discard_chance_on_air_exposure": 0,
+  "generator": {
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "fork",
+    "hosts": ["ganymede_stone"],
+    "main": [
+      {"block": "gtceu:tin", "weight": 24},
+      {"block": "gtceu:cassiterite", "weight": 23},
+      {"block": "gregtech_mineralogy:stannite", "weight": 23}
+    ],
+    "band": [
+      {"block": "gtceu:chalcopyrite", "weight": 9},
+      {"block": "gregtech_mineralogy:quartz", "weight": 9},
+      {"block": "gregtech_mineralogy:bismuthinite", "weight": 9}
+    ],
+    "trace": [{"block": "gregtech_mineralogy:ferberite", "weight": 3}]
+  },
+  "indicators": [
+    {
+      "type": "gtceu:surface",
+      "block": "gtceu:tin",
+      "density": 0.2,
+      "radius": 5,
+      "placement": "above"
+    }
+  ]
+}

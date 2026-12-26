@@ -1,0 +1,41 @@
+{
+  "layer": "gtoceum_core:glacio",
+  "dimension_filter": ["stellaris_far_orbits:glacio"],
+  "weight": 7,
+  "cluster_size": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 28,
+    "max_inclusive": 40
+  },
+  "density": 0.43,
+  "height_range": {
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {"absolute": 16},
+      "max_inclusive": {"absolute": 40}
+    }
+  },
+  "discard_chance_on_air_exposure": 0,
+  "generator": {
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "pods",
+    "hosts": ["glacio_stone"],
+    "main": [{"block": "gtceu:monazite", "weight": 35}, {"block": "gtceu:bastnasite", "weight": 35}],
+    "band": [
+      {"block": "gtceu:neodymium", "weight": 7},
+      {"block": "gregtech_mineralogy:xenotime_y", "weight": 7},
+      {"block": "gtceu:garnet_sand", "weight": 7},
+      {"block": "gtoceum_core:zircon", "weight": 6}
+    ],
+    "trace": [{"block": "gregtech_mineralogy:allanite_ce", "weight": 3}]
+  },
+  "indicators": [
+    {
+      "type": "gtceu:surface",
+      "block": "gtceu:monazite",
+      "density": 0.2,
+      "radius": 5,
+      "placement": "above"
+    }
+  ]
+}

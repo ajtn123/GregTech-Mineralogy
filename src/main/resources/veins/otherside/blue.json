@@ -1,0 +1,67 @@
+{
+  "neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "world_of_silence"}],
+  "layer": "gregtech_mineralogy:sculkstone",
+  "dimension_filter": ["world_of_silence:otherside"],
+  "biomes": "#world_of_silence:all_biomes",
+  "weight": 15,
+  "cluster_size": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 18,
+    "max_inclusive": 22
+  },
+  "density": 0.44,
+  "height_range": {
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {"absolute": 0},
+      "max_inclusive": {"absolute": 45}
+    }
+  },
+  "discard_chance_on_air_exposure": 0,
+  "generator": {
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "vug",
+    "hosts": ["sculkstone"],
+    "main": [
+      {
+        "block": [
+          {
+            "target": {"predicate_type": "minecraft:tag_match", "tag": "minecraft:stone_ore_replaceables"},
+            "state": {"Name": "world_of_silence:resonant_quarz_ore"}
+          },
+          {
+            "target": {
+              "predicate_type": "minecraft:blockstate_match",
+              "block_state": {"Name": "world_of_silence:sculkstone"}
+            },
+            "state": {"Name": "world_of_silence:resonant_quarz_ore"}
+          }
+        ],
+        "weight": 70,
+        "min_y": 0,
+        "max_y": 45
+      }
+    ],
+    "band": [
+      {"block": "gregtech_mineralogy:cavansite", "weight": 14, "min_y": 0, "max_y": 45},
+      {"block": "gregtech_mineralogy:chalcedony", "weight": 13, "min_y": 0, "max_y": 45}
+    ],
+    "trace": [
+      {
+        "block": "gregtech_mineralogy:cobalt_bearing_spinel",
+        "weight": 2,
+        "min_y": 0,
+        "max_y": 45
+      },
+      {"block": "gregtech_mineralogy:benitoite", "weight": 1, "min_y": 0, "max_y": 45}
+    ],
+    "region": {
+      "y": 24,
+      "biomes": ["world_of_silence:sculk_dripstone_cave"],
+      "only": false,
+      "amount": 7,
+      "from": "gregtech_mineralogy:otherside/sculk_gems"
+    }
+  },
+  "indicators": []
+}

@@ -40,7 +40,6 @@ def languages():
         entries[f"item.{NS}.cheese"] = cheese
         entries[f"block.{NS}.cheese_block"] = block
         entries[f"material.{NS}.cheese"] = cheese
-        entries[f"ore_vein.{NS}.moon/minerals/cheese"] = "Moon Cheese Vein" if lang == "en_us" else "月球奶酪矿脉"
         write(path, entries)
 
 

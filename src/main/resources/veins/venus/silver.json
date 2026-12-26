@@ -1,0 +1,55 @@
+{
+  "layer": "gtoceum_core:venus",
+  "dimension_filter": ["stellaris_far_orbits:venus"],
+  "weight": 15,
+  "cluster_size": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 28,
+    "max_inclusive": 40
+  },
+  "density": 0.32,
+  "height_range": {
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {"absolute": -26},
+      "max_inclusive": {"absolute": 10}
+    }
+  },
+  "discard_chance_on_air_exposure": 0,
+  "generator": {
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "lens",
+    "hosts": ["venus_stone"],
+    "main": [
+      {"block": "gtceu:galena", "weight": 24},
+      {"block": "gtceu:silver", "weight": 23},
+      {"block": "gtceu:sphalerite", "weight": 23}
+    ],
+    "band": [
+      {"block": "gregtech_mineralogy:litharge", "weight": 7},
+      {"block": "gregtech_mineralogy:bismuthinite", "weight": 7},
+      {"block": "gregtech_mineralogy:enargite", "weight": 7},
+      {"block": "gtceu:lead", "weight": 6}
+    ],
+    "trace": [
+      {"block": "gregtech_mineralogy:calaverite", "weight": 2},
+      {"block": "gregtech_mineralogy:wurtzite", "weight": 1}
+    ],
+    "region": {
+      "y": 80,
+      "biomes": ["stellaris_far_orbits:venus_wastelands"],
+      "only": false,
+      "amount": 6,
+      "from": "gregtech_mineralogy:venus/iron"
+    }
+  },
+  "indicators": [
+    {
+      "type": "gtceu:surface",
+      "block": "gtceu:galena",
+      "density": 0.2,
+      "radius": 5,
+      "placement": "surface"
+    }
+  ]
+}

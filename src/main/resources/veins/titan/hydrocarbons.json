@@ -1,0 +1,40 @@
+{
+  "layer": "gtoceum_core:titan",
+  "dimension_filter": ["stellaris_far_orbits:titan"],
+  "weight": 16,
+  "cluster_size": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 40,
+    "max_inclusive": 52
+  },
+  "density": 0.3,
+  "height_range": {
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {"absolute": 20},
+      "max_inclusive": {"absolute": 54}
+    }
+  },
+  "discard_chance_on_air_exposure": 0,
+  "generator": {
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "bed",
+    "hosts": ["titan_stone"],
+    "main": [{"block": "gtceu:oilsands", "weight": 35}, {"block": "gtceu:coal", "weight": 35}],
+    "band": [
+      {"block": "gregtech_mineralogy:marcasite", "weight": 9},
+      {"block": "gtceu:diatomite", "weight": 9},
+      {"block": "gtceu:bentonite", "weight": 9}
+    ],
+    "trace": [{"block": "gregtech_mineralogy:amber", "weight": 3}]
+  },
+  "indicators": [
+    {
+      "type": "gtceu:surface",
+      "block": "gtceu:oilsands",
+      "density": 0.2,
+      "radius": 5,
+      "placement": "surface"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "layer": "gtceu:netherrack",
+  "dimension_filter": ["minecraft:the_nether"],
+  "biomes": "#minecraft:is_nether",
+  "weight": 55,
+  "cluster_size": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 40,
+    "max_inclusive": 52
+  },
+  "density": 0.36,
+  "height_range": {
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {"absolute": 8},
+      "max_inclusive": {"absolute": 39}
+    }
+  },
+  "discard_chance_on_air_exposure": 0,
+  "generator": {
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "pipe",
+    "hosts": ["netherrack"],
+    "main": [{"block": "gtceu:redstone", "weight": 35}, {"block": "gtceu:cinnabar", "weight": 35}],
+    "band": [
+      {"block": "gregtech_mineralogy:orpiment", "weight": 9},
+      {"block": "gtceu:realgar", "weight": 9},
+      {"block": "gtceu:stibnite", "weight": 9}
+    ],
+    "trace": [{"block": "gtceu:ruby", "weight": 3}]
+  },
+  "indicators": [
+    {
+      "type": "gtceu:surface",
+      "block": "gtceu:redstone",
+      "density": 0.2,
+      "radius": 5,
+      "placement": "above"
+    }
+  ]
+}

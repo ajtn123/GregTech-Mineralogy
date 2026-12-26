@@ -1,0 +1,146 @@
+// SPDX-License-Identifier: LGPL-3.0-only
+import groovy.json.JsonOutput
+import groovy.json.JsonSlurper
+
+// The ore registry is frozen before datapacks load. Derive its allowed pairs from the same
+// definitions that processResources ships, including the small non-grid feature inventory.
+def source = file('src/main/catalog')
+def veins = file('src/main/resources/veins')
+def deposits = file('src/main/resources/deposits')
+def routes = file('gradle/resource-paths.json')
+def output = layout.buildDirectory.dir('generated/mineralogy')
+
+def compileCatalog = tasks.register('compileMineralCatalog') {
+    inputs.dir(source).withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs.dir(veins).withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs.dir(deposits).withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs.file(routes).withPathSensitivity(PathSensitivity.RELATIVE)
+    outputs.dir(output)
+    doLast {
+        def json = new JsonSlurper()
+        def dir = output.get().asFile
+        def writeJson = { String path, Object value ->
+            def target = new File(dir, path + '.json')
+            target.parentFile.mkdirs()
+            target.setText(JsonOutput.toJson(value) + '\n', 'UTF-8')
+        }
+        def minerals = new TreeMap()
+        def groups = new TreeMap()
+        def children = [:].withDefault { [] }
+        json.parse(new File(source, 'minerals.json')).each { section, types ->
+            types.each { kind, rows ->
+                if (kind == 'groups') {
+                    rows.each { id, members ->
+                        if (groups.put(id, members) != null) throw new GradleException("Duplicate group $id")
+                    }
+                } else {
+                    def define = { id, parent ->
+                        if (minerals.put(id, [section: section, kind: kind, parent: parent]) != null)
+                            throw new GradleException("Duplicate mineral $id")
+                        if (parent) children[parent] << id
+                    }
+                    if (kind == 'varieties') rows.each { child, parent -> define(child, parent) }
+                    else rows.each { id -> define(id, null) }
+                }
+            }
+        }
+        def families = new TreeMap()
+        // Resolve descendants once, including intermediate parents such as Chalcedony and Agate.
+        minerals.each { id, entry ->
+            def chain = new LinkedHashSet()
+            def current = id
+            while (current) {
+                if (!minerals.containsKey(current) || !chain.add(current))
+                    throw new GradleException("Invalid mineral ancestry $chain -> $current")
+                if (children.containsKey(current)) families.computeIfAbsent(current) { new TreeSet() }.add(id)
+                current = minerals[current].parent
+            }
+            // Existing GT/Core materials retain their dedicated processing routes.
+            entry.processing = id.startsWith('gregtech_mineralogy:') && entry.parent ? chain.last() : id
+        }
+        def expanded = new TreeMap()
+        Closure expand
+        expand = { String name, Set path ->
+            if (!groups.containsKey(name) || !path.add(name))
+                throw new GradleException("Invalid mineral group $path -> $name")
+            def members = new TreeSet()
+            groups[name].each { member ->
+                if (member.startsWith('#')) members.addAll(expand(member.substring(1), path))
+                else if (minerals.containsKey(member)) members.addAll(families.getOrDefault(member, [member]))
+                else throw new GradleException("Unknown member $member in $name")
+            }
+            path.remove(name)
+            return members
+        }
+        groups.keySet().each { name -> expanded[name] = expand(name, new LinkedHashSet()) }
+
+        def config = json.parse(new File(source, 'hosts.json'))
+        def packs = json.parse(routes).packs
+        def hosts = new TreeMap()
+        def includeOre = { profile, host, material ->
+            if (!config.managed.contains(host) || !minerals.containsKey(material))
+                throw new GradleException("Unknown ore pair $host / $material")
+            hosts.computeIfAbsent(profile) { new TreeMap() }.computeIfAbsent(host) { new TreeSet() }.add(material)
+        }
+        config.meteorites.each { host, ids -> ids.each { includeOre('stellaris', host, it) } }
+        def profile = { id ->
+            packs.find { key, roots -> roots.any { id == it || id.startsWith(it + '/') } }?.key ?: 'base'
+        }
+        deposits.eachDir { folder ->
+            def pack = profile('deposits/' + folder.name + '/configured')
+            def feature = json.parse(new File(folder, 'configured.json')).config
+            feature.core?.each { includeOre(pack, 'stone', it) }
+            feature.fringe.each { includeOre(pack, 'stone', it.block) }
+        }
+        veins.eachFileRecurse(groovy.io.FileType.FILES) { file ->
+            if (!file.name.endsWith('.json')) return
+            def id = 'veins/' + veins.toPath().relativize(file.toPath()).toString().replace('\\', '/').dropRight(5)
+            def pack = profile(id)
+            def vein = json.parse(file)
+            def gen = vein.generator
+            def add = { host, material -> if (material instanceof String) includeOre(pack, host, material) }
+            switch (gen.type) {
+                case 'gregtech_mineralogy:deposit':
+                    gen.hosts.each { host ->
+                        ['main', 'band', 'trace'].each { zone ->
+                            gen[zone]?.each { ore -> add(host, ore.block) }
+                        }
+                    }
+                    break
+                case 'gregtech_mineralogy:dike':
+                    gen.hosts.each { host -> gen.blocks.each { add(host, it.block) } }
+                    if (gen.fringe) gen.fringe.blocks.each { add(gen.fringe.host, it.block) }
+                    break
+                case 'gtceu:cuboid':
+                    ['top', 'middle', 'bottom', 'spread'].each { add('endstone', gen[it].targets) }
+                    break
+                case 'gregtech_mineralogy:seam':
+                case 'gtceu:layer':
+                    // Native seams carry explicit block states only.
+                    break
+                default:
+                    throw new GradleException("Unrecognized vein generator in $id")
+            }
+        }
+
+        // Keep exact c:gems/... tags distinct. Only recipes requesting a family/group accept alternatives.
+        def writeTags = { category, name, members ->
+            if (members.isEmpty()) return
+            ['gems', 'chipped_gems', 'flawed_gems', 'flawless_gems', 'exquisite_gems'].each { grade ->
+                def values = members.collect { [id: '#c:' + grade + '/' + it.split(':')[1], required: false] }
+                writeJson("data/gregtech_mineralogy/tags/item/$category/$name/$grade", [values: values])
+            }
+        }
+        // Retire stale tags on an incremental build after deleting a family.
+        def tags = new File(dir, 'data/gregtech_mineralogy/tags/item')
+        if (tags.isDirectory()) tags.deleteDir()
+        families.each { id, members -> writeTags('families', id.split(':')[1], members) }
+        expanded.each { name, members -> writeTags('groups', name, members) }
+        writeJson('META-INF/mineralogy/catalog', [minerals: minerals, groups: expanded, families: families,
+                managed: config.managed, hosts: hosts])
+    }
+}
+
+tasks.named('processResources', ProcessResources) {
+    from(compileCatalog)
+}

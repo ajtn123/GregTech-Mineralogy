@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: LGPL-3.0-only
 package cc.aoii.mineralogy;
 
+import cc.aoii.mineralogy.gto.OreLayers;
 import cc.aoii.mineralogy.gto.VeinPack;
+import com.gregtechceu.gtceu.api.registry.registrate.GTRegistrate;
 import com.gregtechceu.gtceu.api.data.worldgen.IWorldGenLayer;
 import com.gregtechceu.gtceu.api.data.worldgen.SimpleWorldGenLayer;
 import com.gregtechceu.gtceu.api.registry.GTRegistries;
@@ -16,7 +18,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.Set;
 
-/** These veins use explicit block states. Each target carries its own host test, including alternatives. */
+/** Native ores keep their individual target predicates. Mixed veins also test each GT host explicitly. */
 public final class NativeLayer extends SimpleWorldGenLayer {
     private NativeLayer(Identifier id, ResourceKey<Level> dimension) {
         super(id, () -> AlwaysTrueTest.INSTANCE, Set.of(dimension));
@@ -33,6 +35,11 @@ public final class NativeLayer extends SimpleWorldGenLayer {
             layers.register("moon", id -> new NativeLayer(id, dimension("stellaris:moon")));
         }
         if (ModList.get().isLoaded("world_of_silence")) {
+            var owner = GTRegistrate.create(Mineralogy.ID);
+            OreLayers.prefix(owner, Identifier.parse("world_of_silence:sculkstone"), "sculkstone", "Sculkstone",
+                    Identifier.parse("world_of_silence:block/x-ray"));
+            OreLayers.prefix(owner, Identifier.parse("world_of_silence:echo_slade"), "echo_slade", "Echo Slade",
+                    Identifier.parse("world_of_silence:block/echo_slade"));
             var otherside = dimension("world_of_silence:otherside");
             layers.register("echo_slade", id -> new NativeLayer(id, otherside));
             layers.register("sculkstone", id -> new NativeLayer(id, otherside));

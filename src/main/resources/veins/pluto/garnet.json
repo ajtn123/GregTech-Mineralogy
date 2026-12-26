@@ -1,57 +1,36 @@
 {
+  "layer": "gtoceum_core:pluto",
+  "dimension_filter": ["stellaris_far_orbits:pluto"],
+  "weight": 10,
   "cluster_size": {
     "type": "minecraft:uniform",
-    "min_inclusive": 50,
-    "max_inclusive": 64
+    "min_inclusive": 28,
+    "max_inclusive": 40
   },
-  "density": 0.75,
-  "weight": 40,
-  "discard_chance_on_air_exposure": 0.0,
-  "layer": "gtoceum_core:pluto",
-  "dimension_filter": [
-    "stellaris_far_orbits:pluto"
-  ],
+  "density": 0.34,
   "height_range": {
     "height": {
       "type": "minecraft:uniform",
-      "min_inclusive": {
-        "absolute": -10
-      },
-      "max_inclusive": {
-        "absolute": 50
-      }
+      "min_inclusive": {"absolute": 6},
+      "max_inclusive": {"absolute": 42}
     }
   },
+  "discard_chance_on_air_exposure": 0,
   "generator": {
-    "type": "gtceu:dike",
-    "min_y": -10,
-    "max_y": 50,
-    "blocks": [
-      {
-        "block": "gtceu:red_garnet",
-        "weight": 3,
-        "min_y": -10,
-        "max_y": 50
-      },
-      {
-        "block": "gtceu:yellow_garnet",
-        "weight": 2,
-        "min_y": -10,
-        "max_y": 50
-      },
-      {
-        "block": "gtceu:amethyst",
-        "weight": 2,
-        "min_y": -10,
-        "max_y": 22
-      },
-      {
-        "block": "gtceu:opal",
-        "weight": 1,
-        "min_y": 18,
-        "max_y": 50
-      }
-    ]
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "fold",
+    "hosts": ["pluto_stone"],
+    "main": [
+      {"block": "gtceu:red_garnet", "weight": 24},
+      {"block": "gtceu:yellow_garnet", "weight": 23},
+      {"block": "gtceu:opal", "weight": 23}
+    ],
+    "band": [
+      {"block": "gregtech_mineralogy:chalcedony", "weight": 9},
+      {"block": "gtceu:grossular", "weight": 9},
+      {"block": "gtceu:pyrope", "weight": 9}
+    ],
+    "trace": [{"block": "gregtech_mineralogy:ametrine", "weight": 3}]
   },
   "indicators": [
     {

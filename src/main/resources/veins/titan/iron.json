@@ -1,68 +1,45 @@
 {
+  "layer": "gtoceum_core:titan",
+  "dimension_filter": ["stellaris_far_orbits:titan"],
+  "weight": 16,
   "cluster_size": {
     "type": "minecraft:uniform",
     "min_inclusive": 40,
     "max_inclusive": 52
   },
-  "density": 1.0,
-  "weight": 120,
-  "discard_chance_on_air_exposure": 0.0,
-  "layer": "gtoceum_core:titan",
-  "dimension_filter": [
-    "stellaris_far_orbits:titan"
-  ],
+  "density": 0.43,
   "height_range": {
     "height": {
       "type": "minecraft:uniform",
-      "min_inclusive": {
-        "absolute": -10
-      },
-      "max_inclusive": {
-        "absolute": 60
-      }
+      "min_inclusive": {"absolute": 8},
+      "max_inclusive": {"absolute": 46}
     }
   },
+  "discard_chance_on_air_exposure": 0,
   "generator": {
-    "min_y": -10,
-    "max_y": 60,
-    "type": "gtceu:veined",
-    "filler_block": {
-      "Name": "minecraft:air"
-    },
-    "ore_blocks": [
-      {
-        "block": "gtceu:goethite",
-        "weight": 5
-      },
-      {
-        "block": "gtceu:yellow_limonite",
-        "weight": 2
-      },
-      {
-        "block": "gtceu:hematite",
-        "weight": 2
-      },
-      {
-        "block": "gtceu:malachite",
-        "weight": 1
-      }
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "pods",
+    "hosts": ["titan_stone"],
+    "main": [
+      {"block": "gtceu:hematite", "weight": 24},
+      {"block": "gregtech_mineralogy:siderite", "weight": 23},
+      {"block": "gtceu:goethite", "weight": 23}
     ],
-    "rare_blocks": [],
-    "veininess_threshold": 0.01,
-    "max_richness_threshold": 0.175,
-    "min_richness": 0.7,
-    "max_richness": 1.0,
-    "edge_roundoff_begin": 3,
-    "max_edge_roundoff": 0.1,
-    "rare_block_chance": 0.0
+    "band": [
+      {"block": "gregtech_mineralogy:marcasite", "weight": 7},
+      {"block": "gregtech_mineralogy:rhodochrosite", "weight": 7},
+      {"block": "gregtech_mineralogy:chert", "weight": 7},
+      {"block": "gtceu:pyrolusite", "weight": 6}
+    ],
+    "trace": [{"block": "gregtech_mineralogy:amber", "weight": 3}]
   },
   "indicators": [
     {
       "type": "gtceu:surface",
-      "block": "gtceu:goethite",
+      "block": "gtceu:hematite",
       "density": 0.2,
       "radius": 5,
-      "placement": "surface"
+      "placement": "above"
     }
   ]
 }

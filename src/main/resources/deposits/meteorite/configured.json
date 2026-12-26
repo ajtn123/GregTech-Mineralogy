@@ -1,4 +1,16 @@
 {
   "type": "gtoceum_core:meteorite",
-  "config": {}
+  "config": {
+    "size": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 4,
+      "max_inclusive": 8
+    },
+    "fringe": [
+      { "block": "gregtech_mineralogy:kamacite", "weight": 49 },
+      { "block": "gregtech_mineralogy:taenite", "weight": 29 },
+      { "block": "gregtech_mineralogy:troilite", "weight": 20 },
+      { "block": "gregtech_mineralogy:moissanite", "weight": 2 }
+    ]
+  }
 }

@@ -1,55 +1,38 @@
 {
+  "layer": "gtoceum_core:ceres",
+  "dimension_filter": ["stellaris_far_orbits:ceres"],
+  "weight": 29,
   "cluster_size": {
     "type": "minecraft:uniform",
-    "min_inclusive": 20,
-    "max_inclusive": 24
+    "min_inclusive": 40,
+    "max_inclusive": 52
   },
-  "density": 0.1,
-  "weight": 40,
-  "discard_chance_on_air_exposure": 0.0,
-  "layer": "gtoceum_core:ceres",
-  "dimension_filter": [
-    "stellaris_far_orbits:ceres"
-  ],
+  "density": 0.55,
   "height_range": {
     "height": {
       "type": "minecraft:uniform",
-      "min_inclusive": {
-        "absolute": -40
-      },
-      "max_inclusive": {
-        "absolute": 0
-      }
+      "min_inclusive": {"absolute": -42},
+      "max_inclusive": {"absolute": -12}
     }
   },
+  "discard_chance_on_air_exposure": 0,
   "generator": {
-    "type": "gtceu:layer",
-    "layer_patterns": [
-      [
-        {
-          "weight": 1,
-          "targets": [
-            "gtoceum_core:ostrum"
-          ],
-          "min_size": 2,
-          "max_size": 4
-        },
-        {
-          "weight": 2,
-          "targets": [
-            "gtceu:gold"
-          ],
-          "min_size": 1,
-          "max_size": 4
-        }
-      ]
-    ]
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "fork",
+    "hosts": ["ceres_stone"],
+    "main": [{"block": "gtoceum_core:ostrum", "weight": 68}],
+    "band": [
+      {"block": "gtceu:gold", "weight": 13},
+      {"block": "gtceu:pyrite", "weight": 9},
+      {"block": "gtceu:galena", "weight": 8}
+    ],
+    "trace": [{"block": "gregtech_mineralogy:acanthite", "weight": 2}]
   },
   "indicators": [
     {
       "type": "gtceu:surface",
-      "block": "gtceu:gold",
-      "density": 0.15,
+      "block": "gtoceum_core:ostrum",
+      "density": 0.2,
       "radius": 5,
       "placement": "above"
     }

@@ -1,0 +1,46 @@
+{
+  "layer": "gtoceum_core:mars",
+  "dimension_filter": ["stellaris:mars"],
+  "weight": 17,
+  "cluster_size": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 40,
+    "max_inclusive": 52
+  },
+  "density": 0.34,
+  "height_range": {
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {"absolute": 10},
+      "max_inclusive": {"absolute": 46}
+    }
+  },
+  "discard_chance_on_air_exposure": 0,
+  "generator": {
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "fold",
+    "hosts": ["mars_stone"],
+    "main": [
+      {"block": "gtceu:scheelite", "weight": 24},
+      {"block": "gregtech_mineralogy:wolframite", "weight": 23},
+      {"block": "gtceu:lithium", "weight": 23}
+    ],
+    "band": [
+      {"block": "gtceu:mica", "weight": 6},
+      {"block": "gtceu:pollucite", "weight": 6},
+      {"block": "gtceu:lepidolite", "weight": 5},
+      {"block": "gregtech_mineralogy:ferberite", "weight": 5},
+      {"block": "gtceu:spodumene", "weight": 5}
+    ],
+    "trace": [{"block": "gregtech_mineralogy:hubnerite", "weight": 3}]
+  },
+  "indicators": [
+    {
+      "type": "gtceu:surface",
+      "block": "gtceu:scheelite",
+      "density": 0.2,
+      "radius": 5,
+      "placement": "above"
+    }
+  ]
+}

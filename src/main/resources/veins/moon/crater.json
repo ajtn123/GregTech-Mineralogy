@@ -1,0 +1,52 @@
+{
+  "layer": "gtoceum_core:moon",
+  "dimension_filter": ["stellaris:moon"],
+  "weight": 44,
+  "cluster_size": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 28,
+    "max_inclusive": 40
+  },
+  "density": 0.35,
+  "height_range": {
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {"absolute": 14},
+      "max_inclusive": {"absolute": 48}
+    }
+  },
+  "discard_chance_on_air_exposure": 0,
+  "generator": {
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "arc",
+    "hosts": ["moon_stone"],
+    "main": [
+      {"block": "gregtech_mineralogy:coesite", "weight": 24},
+      {"block": "gtceu:cassiterite", "weight": 23},
+      {"block": "gtceu:magnetite", "weight": 23}
+    ],
+    "band": [
+      {"block": "gregtech_mineralogy:stishovite", "weight": 7},
+      {"block": "gregtech_mineralogy:kamacite", "weight": 7},
+      {"block": "gtceu:gold", "weight": 7},
+      {"block": "gtceu:nickel", "weight": 6}
+    ],
+    "trace": [{"block": "gregtech_mineralogy:moissanite", "weight": 3}],
+    "region": {
+      "y": 96,
+      "biomes": ["stellaris:moon_craters"],
+      "only": true,
+      "amount": 44,
+      "from": "gregtech_mineralogy:moon/tin"
+    }
+  },
+  "indicators": [
+    {
+      "type": "gtceu:surface",
+      "block": "gtceu:cassiterite",
+      "density": 0.2,
+      "radius": 5,
+      "placement": "above"
+    }
+  ]
+}

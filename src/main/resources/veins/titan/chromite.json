@@ -1,62 +1,40 @@
 {
+  "layer": "gtoceum_core:titan",
+  "dimension_filter": ["stellaris_far_orbits:titan"],
+  "weight": 19,
   "cluster_size": {
     "type": "minecraft:uniform",
-    "min_inclusive": 38,
-    "max_inclusive": 44
+    "min_inclusive": 40,
+    "max_inclusive": 52
   },
-  "density": 0.15,
-  "weight": 30,
-  "discard_chance_on_air_exposure": 0.0,
-  "layer": "gtoceum_core:titan",
-  "dimension_filter": [
-    "stellaris_far_orbits:titan"
-  ],
+  "density": 0.3,
   "height_range": {
     "height": {
       "type": "minecraft:uniform",
-      "min_inclusive": {
-        "absolute": 20
-      },
-      "max_inclusive": {
-        "absolute": 80
-      }
+      "min_inclusive": {"absolute": 14},
+      "max_inclusive": {"absolute": 48}
     }
   },
+  "discard_chance_on_air_exposure": 0,
   "generator": {
-    "type": "gtceu:layer",
-    "layer_patterns": [
-      [
-        {
-          "weight": 3,
-          "targets": [
-            "gtceu:magnetite"
-          ],
-          "min_size": 1,
-          "max_size": 3
-        },
-        {
-          "weight": 1,
-          "targets": [
-            "gtceu:vanadium_magnetite"
-          ],
-          "min_size": 1,
-          "max_size": 1
-        },
-        {
-          "weight": 4,
-          "targets": [
-            "gtceu:chromite"
-          ],
-          "min_size": 1,
-          "max_size": 4
-        }
-      ]
-    ]
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "bed",
+    "hosts": ["titan_stone"],
+    "main": [
+      {"block": "gtceu:chromite", "weight": 35},
+      {"block": "gtceu:vanadium_magnetite", "weight": 35}
+    ],
+    "band": [
+      {"block": "gtceu:magnetite", "weight": 9},
+      {"block": "gregtech_mineralogy:bronzite", "weight": 9},
+      {"block": "gtceu:ilmenite", "weight": 9}
+    ],
+    "trace": [{"block": "gregtech_mineralogy:spinel", "weight": 3}]
   },
   "indicators": [
     {
       "type": "gtceu:surface",
-      "block": "gtceu:magnetite",
+      "block": "gtceu:chromite",
       "density": 0.2,
       "radius": 5,
       "placement": "above"

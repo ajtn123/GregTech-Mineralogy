@@ -1,0 +1,44 @@
+{
+  "layer": "gtoceum_core:mars",
+  "dimension_filter": ["stellaris:mars"],
+  "weight": 15,
+  "cluster_size": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 40,
+    "max_inclusive": 52
+  },
+  "density": 0.26,
+  "height_range": {
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {"absolute": 12},
+      "max_inclusive": {"absolute": 48}
+    }
+  },
+  "discard_chance_on_air_exposure": 0,
+  "generator": {
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "pan",
+    "hosts": ["mars_stone"],
+    "main": [
+      {"block": "gtceu:borax", "weight": 24},
+      {"block": "gtceu:salt", "weight": 23},
+      {"block": "gtceu:rock_salt", "weight": 23}
+    ],
+    "band": [
+      {"block": "gregtech_mineralogy:nitratine", "weight": 9},
+      {"block": "gregtech_mineralogy:desert_rose", "weight": 9},
+      {"block": "gtceu:gypsum", "weight": 9}
+    ],
+    "trace": [{"block": "gregtech_mineralogy:chlorargyrite", "weight": 3}]
+  },
+  "indicators": [
+    {
+      "type": "gtceu:surface",
+      "block": "gtceu:borax",
+      "density": 0.2,
+      "radius": 5,
+      "placement": "above"
+    }
+  ]
+}

@@ -1,57 +1,33 @@
 {
+  "layer": "gtoceum_core:venus",
+  "dimension_filter": ["stellaris_far_orbits:venus"],
+  "weight": 21,
   "cluster_size": {
     "type": "minecraft:uniform",
-    "min_inclusive": 32,
-    "max_inclusive": 40
+    "min_inclusive": 40,
+    "max_inclusive": 52
   },
-  "density": 0.2,
-  "weight": 100,
-  "discard_chance_on_air_exposure": 0.0,
-  "layer": "gtoceum_core:venus",
-  "dimension_filter": [
-    "stellaris_far_orbits:venus"
-  ],
+  "density": 0.36,
   "height_range": {
     "height": {
       "type": "minecraft:uniform",
-      "min_inclusive": {
-        "absolute": 10
-      },
-      "max_inclusive": {
-        "absolute": 30
-      }
+      "min_inclusive": {"absolute": 10},
+      "max_inclusive": {"absolute": 38}
     }
   },
+  "discard_chance_on_air_exposure": 0,
   "generator": {
-    "type": "gtceu:layer",
-    "layer_patterns": [
-      [
-        {
-          "weight": 3,
-          "targets": [
-            "gtceu:sulfur"
-          ],
-          "min_size": 2,
-          "max_size": 4
-        },
-        {
-          "weight": 2,
-          "targets": [
-            "gtceu:pyrite"
-          ],
-          "min_size": 1,
-          "max_size": 1
-        },
-        {
-          "weight": 1,
-          "targets": [
-            "gtceu:sphalerite"
-          ],
-          "min_size": 1,
-          "max_size": 1
-        }
-      ]
-    ]
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "pipe",
+    "hosts": ["venus_stone"],
+    "main": [{"block": "gtceu:sulfur", "weight": 35}, {"block": "gtceu:pyrite", "weight": 35}],
+    "band": [
+      {"block": "gregtech_mineralogy:cristobalite", "weight": 7},
+      {"block": "gregtech_mineralogy:sanidine", "weight": 7},
+      {"block": "gregtech_mineralogy:augite", "weight": 7},
+      {"block": "gtceu:cinnabar", "weight": 6}
+    ],
+    "trace": [{"block": "gregtech_mineralogy:tridymite", "weight": 3}]
   },
   "indicators": [
     {

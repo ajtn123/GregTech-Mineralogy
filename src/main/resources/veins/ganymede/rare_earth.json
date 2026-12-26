@@ -1,0 +1,41 @@
+{
+  "layer": "gtoceum_core:ganymede",
+  "dimension_filter": ["stellaris_far_orbits:ganymede"],
+  "weight": 12,
+  "cluster_size": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 28,
+    "max_inclusive": 40
+  },
+  "density": 0.32,
+  "height_range": {
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {"absolute": 14},
+      "max_inclusive": {"absolute": 42}
+    }
+  },
+  "discard_chance_on_air_exposure": 0,
+  "generator": {
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "lens",
+    "hosts": ["ganymede_stone"],
+    "main": [{"block": "gtceu:monazite", "weight": 35}, {"block": "gtceu:bastnasite", "weight": 35}],
+    "band": [
+      {"block": "gregtech_mineralogy:allanite_ce", "weight": 7},
+      {"block": "gregtech_mineralogy:xenotime_y", "weight": 7},
+      {"block": "gtceu:pyrochlore", "weight": 7},
+      {"block": "gtceu:tantalite", "weight": 6}
+    ],
+    "trace": [{"block": "gregtech_mineralogy:monazite_ce", "weight": 3}]
+  },
+  "indicators": [
+    {
+      "type": "gtceu:surface",
+      "block": "gtceu:monazite",
+      "density": 0.2,
+      "radius": 5,
+      "placement": "above"
+    }
+  ]
+}

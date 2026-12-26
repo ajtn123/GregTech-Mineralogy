@@ -1,65 +1,33 @@
 {
+  "layer": "gtoceum_core:ganymede",
+  "dimension_filter": ["stellaris_far_orbits:ganymede"],
+  "weight": 12,
   "cluster_size": {
     "type": "minecraft:uniform",
-    "min_inclusive": 32,
+    "min_inclusive": 28,
     "max_inclusive": 40
   },
-  "density": 0.25,
-  "weight": 40,
-  "discard_chance_on_air_exposure": 0.0,
-  "layer": "gtoceum_core:ganymede",
-  "dimension_filter": [
-    "stellaris_far_orbits:ganymede"
-  ],
+  "density": 0.43,
   "height_range": {
     "height": {
       "type": "minecraft:uniform",
-      "min_inclusive": {
-        "absolute": -10
-      },
-      "max_inclusive": {
-        "absolute": 60
-      }
+      "min_inclusive": {"absolute": -20},
+      "max_inclusive": {"absolute": 28}
     }
   },
+  "discard_chance_on_air_exposure": 0,
   "generator": {
-    "type": "gtceu:layer",
-    "layer_patterns": [
-      [
-        {
-          "weight": 3,
-          "targets": [
-            "gtceu:garnierite"
-          ],
-          "min_size": 2,
-          "max_size": 4
-        },
-        {
-          "weight": 2,
-          "targets": [
-            "gtceu:nickel"
-          ],
-          "min_size": 1,
-          "max_size": 1
-        },
-        {
-          "weight": 2,
-          "targets": [
-            "gtceu:cobaltite"
-          ],
-          "min_size": 1,
-          "max_size": 1
-        },
-        {
-          "weight": 1,
-          "targets": [
-            "gtceu:pentlandite"
-          ],
-          "min_size": 1,
-          "max_size": 1
-        }
-      ]
-    ]
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "pods",
+    "hosts": ["ganymede_stone"],
+    "main": [{"block": "gtceu:nickel", "weight": 35}, {"block": "gtceu:pentlandite", "weight": 35}],
+    "band": [
+      {"block": "gregtech_mineralogy:millerite", "weight": 7},
+      {"block": "gregtech_mineralogy:pyrrhotite", "weight": 7},
+      {"block": "gregtech_mineralogy:arsenopyrite", "weight": 7},
+      {"block": "gtceu:copper", "weight": 6}
+    ],
+    "trace": [{"block": "gregtech_mineralogy:nickeline", "weight": 3}]
   },
   "indicators": [
     {

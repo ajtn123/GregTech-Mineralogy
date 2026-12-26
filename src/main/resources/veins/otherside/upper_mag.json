@@ -1,0 +1,43 @@
+{
+  "neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "world_of_silence"}],
+  "layer": "gregtech_mineralogy:upper_sculkstone",
+  "dimension_filter": ["world_of_silence:otherside"],
+  "biomes": "#world_of_silence:all_biomes",
+  "weight": 20,
+  "cluster_size": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 18,
+    "max_inclusive": 26
+  },
+  "density": 0.44,
+  "height_range": {
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {"absolute": 61},
+      "max_inclusive": {"absolute": 320}
+    }
+  },
+  "discard_chance_on_air_exposure": 1,
+  "generator": {
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "bed",
+    "hosts": ["sculkstone"],
+    "main": [
+      {
+        "block": [
+          {
+            "target": {
+              "predicate_type": "minecraft:tag_match",
+              "tag": "minecraft:sculk_stone_replaceables"
+            },
+            "state": {"Name": "world_of_silence:magnesite_ore"}
+          }
+        ],
+        "weight": 100,
+        "min_y": 61,
+        "max_y": 320
+      }
+    ]
+  },
+  "indicators": []
+}

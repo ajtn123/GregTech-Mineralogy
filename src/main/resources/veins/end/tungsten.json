@@ -1,0 +1,47 @@
+{
+  "layer": "gtceu:endstone",
+  "dimension_filter": ["minecraft:the_end"],
+  "biomes": "#minecraft:is_end",
+  "weight": 20,
+  "cluster_size": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 40,
+    "max_inclusive": 52
+  },
+  "density": 0.55,
+  "height_range": {
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {"absolute": 22},
+      "max_inclusive": {"absolute": 54}
+    }
+  },
+  "discard_chance_on_air_exposure": 0,
+  "generator": {
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "fork",
+    "hosts": ["endstone"],
+    "main": [
+      {"block": "gtceu:scheelite", "weight": 24},
+      {"block": "gregtech_mineralogy:wolframite", "weight": 23},
+      {"block": "gtceu:lithium", "weight": 23}
+    ],
+    "band": [
+      {"block": "gregtech_mineralogy:hubnerite", "weight": 6},
+      {"block": "gregtech_mineralogy:stolzite", "weight": 6},
+      {"block": "gregtech_mineralogy:ferberite", "weight": 5},
+      {"block": "gregtech_mineralogy:quartz", "weight": 5},
+      {"block": "gtceu:mica", "weight": 5}
+    ],
+    "trace": [{"block": "gtceu:tantalite", "weight": 3}]
+  },
+  "indicators": [
+    {
+      "type": "gtceu:surface",
+      "block": "gtceu:scheelite",
+      "density": 0.2,
+      "radius": 5,
+      "placement": "above"
+    }
+  ]
+}

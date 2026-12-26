@@ -1,0 +1,47 @@
+{
+  "layer": "gtoceum_core:glacio",
+  "dimension_filter": ["stellaris_far_orbits:glacio"],
+  "weight": 15,
+  "cluster_size": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 40,
+    "max_inclusive": 52
+  },
+  "density": 0.55,
+  "height_range": {
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {"absolute": -46},
+      "max_inclusive": {"absolute": -12}
+    }
+  },
+  "discard_chance_on_air_exposure": 0,
+  "generator": {
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "fork",
+    "hosts": ["deepslate"],
+    "main": [
+      {"block": "gtceu:scheelite", "weight": 14},
+      {"block": "gregtech_mineralogy:wolframite", "weight": 14},
+      {"block": "gtceu:lithium", "weight": 14},
+      {"block": "gtoceum_core:zircon", "weight": 14},
+      {"block": "gtceu:tungsten", "weight": 14}
+    ],
+    "band": [
+      {"block": "gtceu:tantalite", "weight": 7},
+      {"block": "gregtech_mineralogy:ferberite", "weight": 7},
+      {"block": "gregtech_mineralogy:hubnerite", "weight": 7},
+      {"block": "gtceu:spodumene", "weight": 6}
+    ],
+    "trace": [{"block": "gregtech_mineralogy:petalite", "weight": 3}]
+  },
+  "indicators": [
+    {
+      "type": "gtceu:surface",
+      "block": "gtceu:scheelite",
+      "density": 0.2,
+      "radius": 5,
+      "placement": "above"
+    }
+  ]
+}

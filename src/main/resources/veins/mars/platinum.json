@@ -1,0 +1,44 @@
+{
+  "layer": "gtoceum_core:mars",
+  "dimension_filter": ["stellaris:mars"],
+  "weight": 12,
+  "cluster_size": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 40,
+    "max_inclusive": 52
+  },
+  "density": 0.43,
+  "height_range": {
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {"absolute": 8},
+      "max_inclusive": {"absolute": 44}
+    }
+  },
+  "discard_chance_on_air_exposure": 0,
+  "generator": {
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "pods",
+    "hosts": ["mars_stone"],
+    "main": [
+      {"block": "gtceu:platinum", "weight": 24},
+      {"block": "gtceu:palladium", "weight": 23},
+      {"block": "gtceu:cooperite", "weight": 23}
+    ],
+    "band": [
+      {"block": "gtceu:iron", "weight": 9},
+      {"block": "gtceu:magnetite", "weight": 9},
+      {"block": "gregtech_mineralogy:pyrrhotite", "weight": 9}
+    ],
+    "trace": [{"block": "gtceu:nickel", "weight": 3}]
+  },
+  "indicators": [
+    {
+      "type": "gtceu:surface",
+      "block": "gtceu:platinum",
+      "density": 0.2,
+      "radius": 5,
+      "placement": "above"
+    }
+  ]
+}

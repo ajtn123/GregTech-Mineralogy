@@ -1,0 +1,46 @@
+{
+  "layer": "gtoceum_core:alfheim",
+  "dimension_filter": ["masterfulbotany:alfheim"],
+  "weight": 30,
+  "cluster_size": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 40,
+    "max_inclusive": 52
+  },
+  "density": 0.38,
+  "height_range": {
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {"absolute": 24},
+      "max_inclusive": {"absolute": 74}
+    }
+  },
+  "discard_chance_on_air_exposure": 0,
+  "generator": {
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "vug",
+    "hosts": ["living_rock"],
+    "main": [
+      {"block": "gtoceum_core:dragonstone", "weight": 24},
+      {"block": "gtoceum_core:elementium", "weight": 23},
+      {"block": "gtoceum_core:infused_gold", "weight": 23}
+    ],
+    "band": [
+      {"block": "gregtech_mineralogy:aquamarine", "weight": 6},
+      {"block": "gregtech_mineralogy:morganite", "weight": 6},
+      {"block": "gregtech_mineralogy:heliodor", "weight": 5},
+      {"block": "gregtech_mineralogy:beryl", "weight": 5},
+      {"block": "gtceu:emerald", "weight": 5}
+    ],
+    "trace": [{"block": "gregtech_mineralogy:alexandrite", "weight": 3}]
+  },
+  "indicators": [
+    {
+      "type": "gtceu:surface",
+      "block": "gtoceum_core:dragonstone",
+      "density": 0.2,
+      "radius": 5,
+      "placement": "above"
+    }
+  ]
+}

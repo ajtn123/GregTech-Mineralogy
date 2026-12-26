@@ -1,0 +1,57 @@
+{
+  "layer": "gtceu:deepslate",
+  "dimension_filter": ["minecraft:overworld"],
+  "biomes": "#minecraft:is_overworld",
+  "weight": 55,
+  "cluster_size": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 28,
+    "max_inclusive": 40
+  },
+  "density": 0.32,
+  "height_range": {
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {"absolute": -42},
+      "max_inclusive": {"absolute": -10}
+    }
+  },
+  "discard_chance_on_air_exposure": 0,
+  "generator": {
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "lens",
+    "hosts": ["deepslate"],
+    "main": [
+      {"block": "gtceu:sapphire", "weight": 27},
+      {"block": "gtceu:green_sapphire", "weight": 22},
+      {"block": "gtceu:ruby", "weight": 16}
+    ],
+    "band": [
+      {"block": "gtceu:almandine", "weight": 14},
+      {"block": "gtceu:pyrope", "weight": 12},
+      {"block": "gregtech_mineralogy:corundum", "weight": 7}
+    ],
+    "trace": [{"block": "gtceu:kyanite", "weight": 2}],
+    "region": {
+      "y": 80,
+      "biomes": [
+        "minecraft:jagged_peaks", "minecraft:frozen_peaks", "minecraft:stony_peaks",
+        "minecraft:windswept_hills", "minecraft:windswept_gravelly_hills", "terralith:alpine_highlands",
+        "terralith:granite_cliffs", "terralith:rocky_mountains", "terralith:emerald_peaks",
+        "terralith:painted_mountains", "terralith:volcanic_peaks"
+      ],
+      "only": false,
+      "amount": 12,
+      "from": "gregtech_mineralogy:overworld/carbon"
+    }
+  },
+  "indicators": [
+    {
+      "type": "gtceu:surface",
+      "block": "gtceu:sapphire",
+      "density": 0.2,
+      "radius": 5,
+      "placement": "above"
+    }
+  ]
+}

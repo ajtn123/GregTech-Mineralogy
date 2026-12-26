@@ -1,0 +1,47 @@
+{
+  "layer": "gtoceum_core:ganymede",
+  "dimension_filter": ["stellaris_far_orbits:ganymede"],
+  "weight": 24,
+  "cluster_size": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 40,
+    "max_inclusive": 52
+  },
+  "density": 0.55,
+  "height_range": {
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {"absolute": -44},
+      "max_inclusive": {"absolute": -12}
+    }
+  },
+  "discard_chance_on_air_exposure": 0,
+  "generator": {
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "fork",
+    "hosts": ["ganymede_stone"],
+    "main": [
+      {"block": "gtceu:pollucite", "weight": 24},
+      {"block": "gtceu:mica", "weight": 23},
+      {"block": "gregtech_mineralogy:petalite", "weight": 23}
+    ],
+    "band": [
+      {"block": "gregtech_mineralogy:amblygonite", "weight": 5},
+      {"block": "gregtech_mineralogy:albite", "weight": 5},
+      {"block": "gregtech_mineralogy:schorl", "weight": 5},
+      {"block": "gtceu:lepidolite", "weight": 4},
+      {"block": "gtceu:spodumene", "weight": 4},
+      {"block": "gtceu:lithium", "weight": 4}
+    ],
+    "trace": [{"block": "gregtech_mineralogy:kunzite", "weight": 3}]
+  },
+  "indicators": [
+    {
+      "type": "gtceu:surface",
+      "block": "gtceu:pollucite",
+      "density": 0.2,
+      "radius": 5,
+      "placement": "above"
+    }
+  ]
+}

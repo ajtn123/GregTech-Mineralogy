@@ -1,0 +1,55 @@
+{
+  "layer": "gtceu:deepslate",
+  "dimension_filter": ["minecraft:overworld"],
+  "biomes": "#minecraft:is_overworld",
+  "weight": 20,
+  "cluster_size": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 28,
+    "max_inclusive": 40
+  },
+  "density": 0.55,
+  "height_range": {
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {"absolute": -40},
+      "max_inclusive": {"absolute": -12}
+    }
+  },
+  "discard_chance_on_air_exposure": 0,
+  "generator": {
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "fork",
+    "hosts": ["deepslate"],
+    "main": [
+      {"block": "gtceu:silver", "weight": 35},
+      {"block": "gregtech_mineralogy:acanthite", "weight": 35}
+    ],
+    "band": [
+      {"block": "gregtech_mineralogy:proustite", "weight": 6},
+      {"block": "gregtech_mineralogy:pyrargyrite", "weight": 6},
+      {"block": "gregtech_mineralogy:quartz", "weight": 5},
+      {"block": "gtceu:galena", "weight": 5},
+      {"block": "gtceu:lead", "weight": 5}
+    ],
+    "trace": [{"block": "gregtech_mineralogy:sylvanite", "weight": 3}],
+    "region": {
+      "y": -28,
+      "biomes": [
+        "terralith:cave/thermal_caves", "terralith:cave/mantle_caves", "terralith:cave/frostfire_caves"
+      ],
+      "only": false,
+      "amount": 8,
+      "from": "gregtech_mineralogy:overworld/lapis"
+    }
+  },
+  "indicators": [
+    {
+      "type": "gtceu:surface",
+      "block": "gtceu:silver",
+      "density": 0.2,
+      "radius": 5,
+      "placement": "above"
+    }
+  ]
+}

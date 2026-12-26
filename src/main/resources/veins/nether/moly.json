@@ -1,0 +1,42 @@
+{
+  "layer": "gtceu:netherrack",
+  "dimension_filter": ["minecraft:the_nether"],
+  "biomes": "#minecraft:is_nether",
+  "weight": 10,
+  "cluster_size": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 28,
+    "max_inclusive": 40
+  },
+  "density": 0.55,
+  "height_range": {
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {"absolute": 20},
+      "max_inclusive": {"absolute": 48}
+    }
+  },
+  "discard_chance_on_air_exposure": 0,
+  "generator": {
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "fork",
+    "hosts": ["netherrack"],
+    "main": [{"block": "gtceu:molybdenite", "weight": 35}, {"block": "gtceu:molybdenum", "weight": 35}],
+    "band": [
+      {"block": "gtceu:powellite", "weight": 7},
+      {"block": "gtceu:wulfenite", "weight": 7},
+      {"block": "gtceu:pyrite", "weight": 7},
+      {"block": "gregtech_mineralogy:quartz", "weight": 6}
+    ],
+    "trace": [{"block": "gregtech_mineralogy:wurtzite", "weight": 3}]
+  },
+  "indicators": [
+    {
+      "type": "gtceu:surface",
+      "block": "gtceu:molybdenite",
+      "density": 0.2,
+      "radius": 5,
+      "placement": "above"
+    }
+  ]
+}

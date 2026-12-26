@@ -1,0 +1,56 @@
+{
+  "layer": "gtceu:stone",
+  "dimension_filter": ["minecraft:overworld"],
+  "biomes": "#minecraft:is_overworld",
+  "weight": 46,
+  "cluster_size": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 28,
+    "max_inclusive": 40
+  },
+  "density": 0.3,
+  "height_range": {
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {"absolute": 26},
+      "max_inclusive": {"absolute": 62}
+    }
+  },
+  "discard_chance_on_air_exposure": 0,
+  "generator": {
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "bed",
+    "hosts": ["stone"],
+    "main": [
+      {"block": "gtceu:oilsands", "weight": 35},
+      {"block": "gregtech_mineralogy:kaolinite", "weight": 35}
+    ],
+    "band": [
+      {"block": "gregtech_mineralogy:halloysite", "weight": 5},
+      {"block": "gregtech_mineralogy:montmorillonite", "weight": 5},
+      {"block": "gregtech_mineralogy:glauconite", "weight": 5},
+      {"block": "gtceu:diatomite", "weight": 4},
+      {"block": "gtceu:bentonite", "weight": 4},
+      {"block": "gtceu:bauxite", "weight": 4}
+    ],
+    "trace": [{"block": "gregtech_mineralogy:amber", "weight": 3}],
+    "region": {
+      "y": 80,
+      "biomes": [
+        "minecraft:swamp", "minecraft:mangrove_swamp", "terralith:orchid_swamp", "terralith:ice_marsh"
+      ],
+      "only": false,
+      "amount": 16,
+      "from": "gregtech_mineralogy:overworld/coal"
+    }
+  },
+  "indicators": [
+    {
+      "type": "gtceu:surface",
+      "block": "gtceu:oilsands",
+      "density": 0.2,
+      "radius": 5,
+      "placement": "surface"
+    }
+  ]
+}

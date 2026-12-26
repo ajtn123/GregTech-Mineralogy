@@ -1,0 +1,51 @@
+{
+  "layer": "gtoceum_core:glacio",
+  "dimension_filter": ["stellaris_far_orbits:glacio"],
+  "weight": 16,
+  "cluster_size": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 40,
+    "max_inclusive": 52
+  },
+  "density": 0.26,
+  "height_range": {
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {"absolute": 14},
+      "max_inclusive": {"absolute": 44}
+    }
+  },
+  "discard_chance_on_air_exposure": 0,
+  "generator": {
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "pan",
+    "hosts": ["glacio_stone"],
+    "main": [
+      {"block": "gtceu:salt", "weight": 24},
+      {"block": "gtceu:rock_salt", "weight": 23},
+      {"block": "gregtech_mineralogy:carnallite", "weight": 23}
+    ],
+    "band": [
+      {"block": "gregtech_mineralogy:polyhalite", "weight": 9},
+      {"block": "gregtech_mineralogy:thenardite", "weight": 9},
+      {"block": "gtceu:trona", "weight": 9}
+    ],
+    "trace": [{"block": "gregtech_mineralogy:epsomite", "weight": 3}],
+    "region": {
+      "y": 80,
+      "biomes": ["stellaris_far_orbits:glacio_snowy_barrens"],
+      "only": false,
+      "amount": 5,
+      "from": "gregtech_mineralogy:glacio/tin"
+    }
+  },
+  "indicators": [
+    {
+      "type": "gtceu:surface",
+      "block": "gtceu:salt",
+      "density": 0.2,
+      "radius": 5,
+      "placement": "surface"
+    }
+  ]
+}

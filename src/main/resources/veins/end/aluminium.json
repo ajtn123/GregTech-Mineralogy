@@ -1,0 +1,46 @@
+{
+  "layer": "gtceu:endstone",
+  "dimension_filter": ["minecraft:the_end"],
+  "biomes": "#minecraft:is_end",
+  "weight": 40,
+  "cluster_size": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 40,
+    "max_inclusive": 52
+  },
+  "density": 0.3,
+  "height_range": {
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {"absolute": 24},
+      "max_inclusive": {"absolute": 60}
+    }
+  },
+  "discard_chance_on_air_exposure": 0,
+  "generator": {
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "bed",
+    "hosts": ["endstone"],
+    "main": [{"block": "gtceu:bauxite", "weight": 35}, {"block": "gtceu:ilmenite", "weight": 35}],
+    "band": [
+      {"block": "gtceu:aluminium", "weight": 6},
+      {"block": "gregtech_mineralogy:baddeleyite", "weight": 6},
+      {"block": "gregtech_mineralogy:columbite_fe", "weight": 5},
+      {"block": "gregtech_mineralogy:titanite", "weight": 5},
+      {"block": "gtceu:pyrochlore", "weight": 5}
+    ],
+    "trace": [
+      {"block": "gregtech_mineralogy:monazite_ce", "weight": 2},
+      {"block": "gregtech_mineralogy:xenotime_y", "weight": 1}
+    ]
+  },
+  "indicators": [
+    {
+      "type": "gtceu:surface",
+      "block": "gtceu:bauxite",
+      "density": 0.2,
+      "radius": 5,
+      "placement": "above"
+    }
+  ]
+}

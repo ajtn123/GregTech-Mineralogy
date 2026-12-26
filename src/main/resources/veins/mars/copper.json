@@ -1,68 +1,47 @@
 {
+  "layer": "gtoceum_core:mars",
+  "dimension_filter": ["stellaris:mars"],
+  "weight": 14,
   "cluster_size": {
     "type": "minecraft:uniform",
     "min_inclusive": 40,
     "max_inclusive": 52
   },
-  "density": 1.0,
-  "weight": 80,
-  "discard_chance_on_air_exposure": 0.0,
-  "layer": "gtoceum_core:mars",
-  "dimension_filter": [
-    "stellaris:mars"
-  ],
+  "density": 0.55,
   "height_range": {
     "height": {
       "type": "minecraft:uniform",
-      "min_inclusive": {
-        "absolute": -40
-      },
-      "max_inclusive": {
-        "absolute": 10
-      }
+      "min_inclusive": {"absolute": -30},
+      "max_inclusive": {"absolute": 6}
     }
   },
+  "discard_chance_on_air_exposure": 0,
   "generator": {
-    "min_y": -40,
-    "max_y": 10,
-    "type": "gtceu:veined",
-    "filler_block": {
-      "Name": "minecraft:air"
-    },
-    "ore_blocks": [
-      {
-        "block": "gtceu:chalcopyrite",
-        "weight": 5
-      },
-      {
-        "block": "gtceu:iron",
-        "weight": 2
-      },
-      {
-        "block": "gtceu:pyrite",
-        "weight": 2
-      },
-      {
-        "block": "gtceu:copper",
-        "weight": 2
-      }
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "fork",
+    "hosts": ["mars_stone"],
+    "main": [
+      {"block": "gtceu:chalcopyrite", "weight": 24},
+      {"block": "gtceu:copper", "weight": 23},
+      {"block": "gtceu:tetrahedrite", "weight": 23}
     ],
-    "rare_blocks": [],
-    "veininess_threshold": 0.01,
-    "max_richness_threshold": 0.175,
-    "min_richness": 0.7,
-    "max_richness": 1.0,
-    "edge_roundoff_begin": 3,
-    "max_edge_roundoff": 0.1,
-    "rare_block_chance": 0.0
+    "band": [
+      {"block": "gtceu:stibnite", "weight": 5},
+      {"block": "gregtech_mineralogy:brochantite", "weight": 5},
+      {"block": "gregtech_mineralogy:chalcanthite", "weight": 5},
+      {"block": "gregtech_mineralogy:azurite", "weight": 4},
+      {"block": "gregtech_mineralogy:chrysocolla", "weight": 4},
+      {"block": "gtceu:pyrite", "weight": 4}
+    ],
+    "trace": [{"block": "gregtech_mineralogy:covellite", "weight": 3}]
   },
   "indicators": [
     {
       "type": "gtceu:surface",
-      "block": "gtceu:copper",
+      "block": "gtceu:chalcopyrite",
       "density": 0.2,
       "radius": 5,
-      "placement": "surface"
+      "placement": "above"
     }
   ]
 }

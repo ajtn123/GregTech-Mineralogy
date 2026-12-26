@@ -1,0 +1,47 @@
+{
+  "neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "world_of_silence"}],
+  "layer": "gregtech_mineralogy:echo_slade",
+  "dimension_filter": ["world_of_silence:otherside"],
+  "biomes": "#world_of_silence:all_biomes",
+  "weight": 8,
+  "cluster_size": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 18,
+    "max_inclusive": 26
+  },
+  "density": 0.48,
+  "height_range": {
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {"absolute": -64},
+      "max_inclusive": {"absolute": 0}
+    }
+  },
+  "discard_chance_on_air_exposure": 0,
+  "generator": {
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "fold",
+    "hosts": ["echo_slade"],
+    "main": [
+      {
+        "block": [
+          {
+            "target": {
+              "predicate_type": "minecraft:blockstate_match",
+              "block_state": {"Name": "world_of_silence:echo_slade"}
+            },
+            "state": {"Name": "world_of_silence:echo_slade_magnesite_ore"}
+          }
+        ],
+        "weight": 70,
+        "min_y": -64,
+        "max_y": 0
+      }
+    ],
+    "band": [
+      {"block": "gregtech_mineralogy:riebeckite", "weight": 15, "min_y": -64, "max_y": 0},
+      {"block": "gregtech_mineralogy:sugilite", "weight": 15, "min_y": -64, "max_y": 0}
+    ]
+  },
+  "indicators": []
+}

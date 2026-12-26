@@ -1,0 +1,56 @@
+{
+  "layer": "gtceu:stone",
+  "dimension_filter": ["minecraft:overworld"],
+  "biomes": "#minecraft:is_overworld",
+  "weight": 108,
+  "cluster_size": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 40,
+    "max_inclusive": 52
+  },
+  "density": 0.55,
+  "height_range": {
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {"absolute": 14},
+      "max_inclusive": {"absolute": 62}
+    }
+  },
+  "discard_chance_on_air_exposure": 0,
+  "generator": {
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "fork",
+    "hosts": ["stone"],
+    "main": [{"block": "gtceu:cassiterite", "weight": 36}, {"block": "gtceu:tin", "weight": 32}],
+    "band": [
+      {"block": "gregtech_mineralogy:quartz", "weight": 5},
+      {"block": "gregtech_mineralogy:orthoclase", "weight": 4},
+      {"block": "gregtech_mineralogy:muscovite", "weight": 4},
+      {"block": "gregtech_mineralogy:beryl", "weight": 2},
+      {"block": "gtceu:lepidolite", "weight": 8},
+      {"block": "gtceu:spodumene", "weight": 8}
+    ],
+    "trace": [{"block": "gregtech_mineralogy:microcline", "weight": 1}],
+    "region": {
+      "y": 80,
+      "biomes": [
+        "minecraft:jagged_peaks", "minecraft:frozen_peaks", "minecraft:stony_peaks",
+        "minecraft:windswept_hills", "minecraft:windswept_gravelly_hills", "terralith:alpine_highlands",
+        "terralith:granite_cliffs", "terralith:rocky_mountains", "terralith:emerald_peaks",
+        "terralith:painted_mountains", "terralith:volcanic_peaks"
+      ],
+      "only": false,
+      "amount": 18,
+      "from": "gregtech_mineralogy:overworld/coal"
+    }
+  },
+  "indicators": [
+    {
+      "type": "gtceu:surface",
+      "block": "gtceu:cassiterite",
+      "density": 0.2,
+      "radius": 5,
+      "placement": "surface"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "layer": "gtoceum_core:venus",
+  "dimension_filter": ["stellaris_far_orbits:venus"],
+  "weight": 15,
+  "cluster_size": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 40,
+    "max_inclusive": 52
+  },
+  "density": 0.55,
+  "height_range": {
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {"absolute": 12},
+      "max_inclusive": {"absolute": 45}
+    }
+  },
+  "discard_chance_on_air_exposure": 0,
+  "generator": {
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "fork",
+    "hosts": ["venus_stone"],
+    "main": [{"block": "gtceu:molybdenite", "weight": 35}, {"block": "gtceu:molybdenum", "weight": 35}],
+    "band": [
+      {"block": "gtceu:wulfenite", "weight": 9},
+      {"block": "gregtech_mineralogy:bismuthinite", "weight": 9},
+      {"block": "gtceu:galena", "weight": 9}
+    ],
+    "trace": [{"block": "gregtech_mineralogy:calaverite", "weight": 3}]
+  },
+  "indicators": [
+    {
+      "type": "gtceu:surface",
+      "block": "gtceu:molybdenite",
+      "density": 0.2,
+      "radius": 5,
+      "placement": "above"
+    }
+  ]
+}

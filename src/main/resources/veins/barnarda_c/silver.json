@@ -1,0 +1,45 @@
+{
+  "layer": "gtoceum_core:barnarda_c",
+  "dimension_filter": ["stellaris_far_orbits:barnarda_c"],
+  "weight": 10,
+  "cluster_size": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 28,
+    "max_inclusive": 40
+  },
+  "density": 0.55,
+  "height_range": {
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {"absolute": -12},
+      "max_inclusive": {"absolute": 34}
+    }
+  },
+  "discard_chance_on_air_exposure": 0,
+  "generator": {
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "fork",
+    "hosts": ["stone"],
+    "main": [
+      {"block": "gtceu:galena", "weight": 24},
+      {"block": "gtceu:silver", "weight": 23},
+      {"block": "gtceu:tetrahedrite", "weight": 23}
+    ],
+    "band": [
+      {"block": "gtceu:copper", "weight": 7},
+      {"block": "gtceu:stibnite", "weight": 7},
+      {"block": "gregtech_mineralogy:acanthite", "weight": 7},
+      {"block": "gtceu:chalcocite", "weight": 6}
+    ],
+    "trace": [{"block": "gregtech_mineralogy:pyrargyrite", "weight": 3}]
+  },
+  "indicators": [
+    {
+      "type": "gtceu:surface",
+      "block": "gtceu:galena",
+      "density": 0.2,
+      "radius": 5,
+      "placement": "surface"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "layer": "gtceu:stone",
+  "dimension_filter": ["minecraft:overworld"],
+  "biomes": "#minecraft:is_overworld",
+  "weight": 32,
+  "cluster_size": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 28,
+    "max_inclusive": 40
+  },
+  "density": 0.32,
+  "height_range": {
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {"absolute": 26},
+      "max_inclusive": {"absolute": 55}
+    }
+  },
+  "discard_chance_on_air_exposure": 0,
+  "generator": {
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "bar",
+    "hosts": ["stone"],
+    "main": [
+      {"block": "gtceu:cassiterite_sand", "weight": 36},
+      {"block": "gtceu:garnet_sand", "weight": 27}
+    ],
+    "band": [
+      {"block": "gtceu:gold", "weight": 15},
+      {"block": "gtceu:magnetite", "weight": 16},
+      {"block": "gtceu:almandine", "weight": 5}
+    ],
+    "trace": [{"block": "gregtech_mineralogy:agate", "weight": 1}],
+    "region": {
+      "y": 80,
+      "biomes": [
+        "minecraft:river", "minecraft:frozen_river", "minecraft:beach", "minecraft:snowy_beach",
+        "minecraft:stony_shore", "terralith:warm_river", "terralith:gravel_beach"
+      ],
+      "only": true,
+      "amount": 32,
+      "from": "gregtech_mineralogy:overworld/sands"
+    }
+  },
+  "indicators": [
+    {
+      "type": "gtceu:surface",
+      "block": "gtceu:cassiterite_sand",
+      "density": 0.2,
+      "radius": 5,
+      "placement": "surface"
+    }
+  ]
+}

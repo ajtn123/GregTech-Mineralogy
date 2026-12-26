@@ -1,0 +1,55 @@
+{
+  "layer": "gtceu:stone",
+  "dimension_filter": ["minecraft:overworld"],
+  "biomes": "#minecraft:is_overworld",
+  "weight": 42,
+  "cluster_size": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 28,
+    "max_inclusive": 40
+  },
+  "density": 0.26,
+  "height_range": {
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {"absolute": 28},
+      "max_inclusive": {"absolute": 58}
+    }
+  },
+  "discard_chance_on_air_exposure": 0,
+  "generator": {
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "pan",
+    "hosts": ["stone"],
+    "main": [{"block": "gtceu:gypsum", "weight": 35}, {"block": "gtceu:salt", "weight": 35}],
+    "band": [
+      {"block": "gregtech_mineralogy:selenite", "weight": 6},
+      {"block": "gregtech_mineralogy:desert_rose", "weight": 6},
+      {"block": "gregtech_mineralogy:colemanite", "weight": 5},
+      {"block": "gregtech_mineralogy:ulexite", "weight": 5},
+      {"block": "gregtech_mineralogy:anhydrite", "weight": 5}
+    ],
+    "trace": [{"block": "gregtech_mineralogy:aragonite", "weight": 3}],
+    "region": {
+      "y": 80,
+      "biomes": [
+        "minecraft:desert", "minecraft:badlands", "minecraft:eroded_badlands", "minecraft:wooded_badlands",
+        "terralith:ancient_sands", "terralith:arid_highlands", "terralith:desert_canyon",
+        "terralith:desert_spires", "terralith:gravel_desert", "terralith:sandstone_valley",
+        "terralith:savanna_badlands", "terralith:bryce_canyon"
+      ],
+      "only": true,
+      "amount": 42,
+      "from": "gregtech_mineralogy:overworld/brine"
+    }
+  },
+  "indicators": [
+    {
+      "type": "gtceu:surface",
+      "block": "gtceu:gypsum",
+      "density": 0.2,
+      "radius": 5,
+      "placement": "surface"
+    }
+  ]
+}

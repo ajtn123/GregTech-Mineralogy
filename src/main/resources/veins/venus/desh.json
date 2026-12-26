@@ -1,55 +1,37 @@
 {
+  "layer": "gtoceum_core:venus",
+  "dimension_filter": ["stellaris_far_orbits:venus"],
+  "weight": 27,
   "cluster_size": {
     "type": "minecraft:uniform",
-    "min_inclusive": 20,
-    "max_inclusive": 24
+    "min_inclusive": 40,
+    "max_inclusive": 52
   },
-  "density": 0.15,
-  "weight": 20,
-  "discard_chance_on_air_exposure": 0.0,
-  "layer": "gtoceum_core:venus",
-  "dimension_filter": [
-    "stellaris_far_orbits:venus"
-  ],
+  "density": 0.36,
   "height_range": {
     "height": {
       "type": "minecraft:uniform",
-      "min_inclusive": {
-        "absolute": -40
-      },
-      "max_inclusive": {
-        "absolute": 0
-      }
+      "min_inclusive": {"absolute": -42},
+      "max_inclusive": {"absolute": -10}
     }
   },
+  "discard_chance_on_air_exposure": 0,
   "generator": {
-    "type": "gtceu:layer",
-    "layer_patterns": [
-      [
-        {
-          "weight": 1,
-          "targets": [
-            "gtoceum_core:desh"
-          ],
-          "min_size": 2,
-          "max_size": 4
-        },
-        {
-          "weight": 2,
-          "targets": [
-            "gtceu:magnesite"
-          ],
-          "min_size": 1,
-          "max_size": 4
-        }
-      ]
-    ]
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "pipe",
+    "hosts": ["venus_stone"],
+    "main": [
+      {"block": "gtoceum_core:desh", "weight": 66},
+      {"block": "gregtech_mineralogy:periclase", "weight": 14}
+    ],
+    "band": [{"block": "gtceu:magnesite", "weight": 12}, {"block": "gtceu:chromite", "weight": 6}],
+    "trace": [{"block": "gregtech_mineralogy:perovskite", "weight": 2}]
   },
   "indicators": [
     {
       "type": "gtceu:surface",
-      "block": "gtceu:magnesite",
-      "density": 0.15,
+      "block": "gtoceum_core:desh",
+      "density": 0.2,
       "radius": 5,
       "placement": "above"
     }

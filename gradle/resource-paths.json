@@ -1,7 +1,10 @@
 {
   "packs": {
-    "overworld": ["veins/overworld/crystals", "hosts/overworld"],
-    "alfheim": ["veins/alfheim/minerals"],
+    "overworld": ["veins/overworld/earth", "veins/overworld/water", "hosts/overworld"],
+    "alfheim": [
+      "veins/alfheim/heart", "veins/alfheim/beryl", "veins/alfheim/mana", "veins/alfheim/agate",
+      "veins/alfheim/sky", "veins/alfheim/flame", "veins/alfheim/ley"
+    ],
     "ancient_world": ["veins/ancient_world", "hosts/ancient_world", "deposits/ancient_certus", "deposits/ancient_sky_stone"],
     "stellaris": [
       "veins/overworld/titanium", "veins/moon", "veins/mars", "veins/mercury", "veins/venus",

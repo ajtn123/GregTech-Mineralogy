@@ -1,4 +1,17 @@
 {
   "type": "gtoceum_core:ancient_sky_stone",
-  "config": {}
+  "config": {
+    "size": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 10,
+      "max_inclusive": 18
+    },
+    "fringe": [
+      { "block": "gregtech_mineralogy:actinolite", "weight": 40 },
+      { "block": "gregtech_mineralogy:anthophyllite", "weight": 22 },
+      { "block": "gregtech_mineralogy:clinochlore", "weight": 20 },
+      { "block": "gregtech_mineralogy:staurolite", "weight": 15 },
+      { "block": "gregtech_mineralogy:dravite", "weight": 3 }
+    ]
+  }
 }

@@ -1,55 +1,38 @@
 {
+  "layer": "gtoceum_core:glacio",
+  "dimension_filter": ["stellaris_far_orbits:glacio"],
+  "weight": 14,
   "cluster_size": {
     "type": "minecraft:uniform",
-    "min_inclusive": 20,
-    "max_inclusive": 24
+    "min_inclusive": 40,
+    "max_inclusive": 52
   },
-  "density": 0.1,
-  "weight": 40,
-  "discard_chance_on_air_exposure": 0.0,
-  "layer": "gtoceum_core:glacio",
-  "dimension_filter": [
-    "stellaris_far_orbits:glacio"
-  ],
+  "density": 0.34,
   "height_range": {
     "height": {
       "type": "minecraft:uniform",
-      "min_inclusive": {
-        "absolute": -40
-      },
-      "max_inclusive": {
-        "absolute": 0
-      }
+      "min_inclusive": {"absolute": -42},
+      "max_inclusive": {"absolute": -10}
     }
   },
+  "discard_chance_on_air_exposure": 0,
   "generator": {
-    "type": "gtceu:layer",
-    "layer_patterns": [
-      [
-        {
-          "weight": 1,
-          "targets": [
-            "gtoceum_core:ostrum"
-          ],
-          "min_size": 2,
-          "max_size": 4
-        },
-        {
-          "weight": 2,
-          "targets": [
-            "gtceu:gold"
-          ],
-          "min_size": 1,
-          "max_size": 4
-        }
-      ]
-    ]
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "fold",
+    "hosts": ["deepslate"],
+    "main": [{"block": "gtoceum_core:ostrum", "weight": 66}],
+    "band": [
+      {"block": "gtceu:gold", "weight": 15},
+      {"block": "gregtech_mineralogy:arsenopyrite", "weight": 8},
+      {"block": "gregtech_mineralogy:quartz", "weight": 9}
+    ],
+    "trace": [{"block": "gregtech_mineralogy:adularia", "weight": 2}]
   },
   "indicators": [
     {
       "type": "gtceu:surface",
-      "block": "gtceu:gold",
-      "density": 0.15,
+      "block": "gtoceum_core:ostrum",
+      "density": 0.2,
       "radius": 5,
       "placement": "above"
     }

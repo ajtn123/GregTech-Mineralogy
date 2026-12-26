@@ -1,0 +1,54 @@
+{
+  "layer": "gtceu:stone",
+  "dimension_filter": ["minecraft:overworld"],
+  "biomes": "#minecraft:is_overworld",
+  "weight": 36,
+  "cluster_size": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 28,
+    "max_inclusive": 40
+  },
+  "density": 0.43,
+  "height_range": {
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {"absolute": 32},
+      "max_inclusive": {"absolute": 58}
+    }
+  },
+  "discard_chance_on_air_exposure": 0,
+  "generator": {
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "pods",
+    "hosts": ["stone"],
+    "main": [
+      {"block": "gtceu:goethite", "weight": 35},
+      {"block": "gregtech_mineralogy:siderite", "weight": 35}
+    ],
+    "band": [
+      {"block": "gregtech_mineralogy:ankerite", "weight": 7},
+      {"block": "gregtech_mineralogy:lepidocrocite", "weight": 7},
+      {"block": "gregtech_mineralogy:vivianite", "weight": 7},
+      {"block": "gtceu:yellow_limonite", "weight": 6}
+    ],
+    "trace": [{"block": "gregtech_mineralogy:amber", "weight": 3}],
+    "region": {
+      "y": 80,
+      "biomes": [
+        "minecraft:swamp", "minecraft:mangrove_swamp", "terralith:orchid_swamp", "terralith:ice_marsh"
+      ],
+      "only": true,
+      "amount": 36,
+      "from": "gregtech_mineralogy:overworld/iron"
+    }
+  },
+  "indicators": [
+    {
+      "type": "gtceu:surface",
+      "block": "gtceu:goethite",
+      "density": 0.2,
+      "radius": 5,
+      "placement": "surface"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "layer": "gtoceum_core:alfheim",
+  "dimension_filter": ["masterfulbotany:alfheim"],
+  "weight": 30,
+  "cluster_size": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 40,
+    "max_inclusive": 52
+  },
+  "density": 0.55,
+  "height_range": {
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {"absolute": 22},
+      "max_inclusive": {"absolute": 72}
+    }
+  },
+  "discard_chance_on_air_exposure": 0,
+  "generator": {
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "fork",
+    "hosts": ["living_rock"],
+    "main": [
+      {"block": "gtoceum_core:manasteel", "weight": 24},
+      {"block": "gtoceum_core:mana_diamond", "weight": 23},
+      {"block": "gtoceum_core:sourcegem", "weight": 23}
+    ],
+    "band": [
+      {"block": "gregtech_mineralogy:elbaite", "weight": 7},
+      {"block": "gregtech_mineralogy:rubellite", "weight": 7},
+      {"block": "gregtech_mineralogy:muscovite", "weight": 7},
+      {"block": "gtceu:mica", "weight": 6}
+    ],
+    "trace": [
+      {"block": "gregtech_mineralogy:kunzite", "weight": 2},
+      {"block": "gregtech_mineralogy:hiddenite", "weight": 1}
+    ]
+  },
+  "indicators": [
+    {
+      "type": "gtceu:surface",
+      "block": "gtoceum_core:manasteel",
+      "density": 0.2,
+      "radius": 5,
+      "placement": "above"
+    }
+  ]
+}

@@ -43,6 +43,7 @@ public final class Minerals {
             // Keep the industrial dusts and their recipes. Only the deposits have ore forms.
             Tungstate.removeProperty(ORE);
             TricalciumPhosphate.removeProperty(ORE);
+            MineralCatalog.linkProcessing();
         });
     }
 

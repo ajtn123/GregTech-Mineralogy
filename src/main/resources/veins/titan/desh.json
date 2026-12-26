@@ -1,55 +1,39 @@
 {
+  "layer": "gtoceum_core:titan",
+  "dimension_filter": ["stellaris_far_orbits:titan"],
+  "weight": 16,
   "cluster_size": {
     "type": "minecraft:uniform",
-    "min_inclusive": 20,
-    "max_inclusive": 24
+    "min_inclusive": 40,
+    "max_inclusive": 52
   },
-  "density": 0.15,
-  "weight": 20,
-  "discard_chance_on_air_exposure": 0.0,
-  "layer": "gtoceum_core:titan",
-  "dimension_filter": [
-    "stellaris_far_orbits:titan"
-  ],
+  "density": 0.32,
   "height_range": {
     "height": {
       "type": "minecraft:uniform",
-      "min_inclusive": {
-        "absolute": -40
-      },
-      "max_inclusive": {
-        "absolute": 0
-      }
+      "min_inclusive": {"absolute": -42},
+      "max_inclusive": {"absolute": -8}
     }
   },
+  "discard_chance_on_air_exposure": 0,
   "generator": {
-    "type": "gtceu:layer",
-    "layer_patterns": [
-      [
-        {
-          "weight": 1,
-          "targets": [
-            "gtoceum_core:desh"
-          ],
-          "min_size": 2,
-          "max_size": 4
-        },
-        {
-          "weight": 2,
-          "targets": [
-            "gtceu:magnesite"
-          ],
-          "min_size": 1,
-          "max_size": 4
-        }
-      ]
-    ]
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "lens",
+    "hosts": ["titan_stone"],
+    "main": [{"block": "gtoceum_core:desh", "weight": 59}, {"block": "gtceu:magnesite", "weight": 22}],
+    "band": [
+      {"block": "gregtech_mineralogy:dolomite", "weight": 6},
+      {"block": "gregtech_mineralogy:brucite", "weight": 5},
+      {"block": "gtceu:talc", "weight": 4},
+      {"block": "gtceu:olivine", "weight": 3}
+    ],
+    "trace": [{"block": "gregtech_mineralogy:nephrite", "weight": 1}]
   },
   "indicators": [
     {
       "type": "gtceu:surface",
-      "block": "gtceu:magnesite",
-      "density": 0.15,
+      "block": "gtoceum_core:desh",
+      "density": 0.2,
       "radius": 5,
       "placement": "above"
     }

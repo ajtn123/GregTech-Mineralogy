@@ -9,19 +9,17 @@ retains its MIT terms.
 
 The [GTOCEuM fork](https://github.com/ajtn123/GregTech-Modern/tree/26.1.2-gto) of GregTech CEu by the GregTech
 CEu team and contributors supplies the ore factories, unification, weighted selection and dike algorithm under
-LGPL-3.0-only. The 40 [default definitions](src/main/resources/veins) in the Overworld stone and deepslate
-pools, Nether netherrack pool and End come from
+LGPL-3.0-only. The [current catalog](src/main/resources/veins) incorporates and redistributes materials from
+the 40 original Overworld, Nether and End definitions in
 [GregTech Modern at 8036b845](https://github.com/ajtn123/GregTech-Modern/tree/8036b845c50a2b87a0247eb0dd012d9b70cfbc6e/src/generated/resources/data/gtceu/gtceu/ore_vein).
 Mineralogy assigns its own dimension-based IDs and adapts the English and Chinese mineral names for GT8's
 map, recipe viewer and discovery labels in [lang](src/main/resources/assets/gregtech_mineralogy/lang).
-The Scheelite and Apatite definitions use Wolframite and Phosphorite. The same substitutions apply to
-the GregTech Odyssey conversions. Cooperite and Niter use the mineral names in their vein IDs.
+Tungsten and phosphate deposits use Wolframite and Phosphorite.
 
-Mineralogy contributors wrote the 28 [veins](src/main/resources/veins) in the Nether ancient debris,
-Alfheim botany, Otherside, Overworld titanium and Moon Stellaris pools. They also wrote the
-[replacement rules](src/main/resources/replacements) and matching translations in `assets/gregtech_mineralogy`.
-They refer to Minecraft, Terralith, Masterful Botany, Stellaris and World of Silence by ID.
-The source mods supply their blocks, models and loot.
+Mineralogy contributors wrote the native-block conversions, the new deposit shapes and mixtures, the
+[replacement rules](src/main/resources/replacements) and the matching translations. The catalog now combines
+28 original placements into 18 deposits. It refers to Minecraft, Terralith, Masterful Botany, Stellaris and
+World of Silence by ID. The source mods supply their blocks, models and loot.
 
 ## Mineral references
 
@@ -37,16 +35,16 @@ Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 
 Mineralogy uses public Java code in [GTOCore-Main at 4c4e354d](https://github.com/GregTech-Odyssey/GTOCore-Main/tree/4c4e354d2287be04f1f9ebe92234f104ac60ba3c/src/main/java/com/gtocore),
 under the [LGPL at that revision](https://github.com/GregTech-Odyssey/GTOCore-Main/blob/4c4e354d2287be04f1f9ebe92234f104ac60ba3c/LICENSE).
-The [catalog converter](https://github.com/ajtn123/GTOCEuM/blob/26.1.2/scripts/port/mineralogy.py) reads those
-sources from Git history. The [manifest](scripts/gtoceum.txt) records its outputs.
+The [material converter](https://github.com/ajtn123/GTOCEuM/blob/26.1.2/scripts/port/mineralogy.py) reads those
+sources from Git history. The [manifest](scripts/gtoceum.txt) records the material declarations it generates.
 
 | In Mineralogy | Source within `com.gtocore` | Adaptation |
 | --- | --- | --- |
 | `gto/OreMaterial.java` | `common/data/material/MagicMaterial.java` and `MaterialA.java` | 36 deferred GT8 definitions with elements, flags and holders supplied by the pack. |
 | `gto/OreProperties.java` | `common/data/material/GTMaterialExtend.java` and `MaterialIgnored.java` | Ore extensions, washing and byproducts for GT8. |
 | `gto/HostMaterials.java`, `gto/OreLayers.java` and [hosts](src/main/resources/hosts) except Moon Cheese | `api/data/tag/GTOTagPrefix.java` and `common/data/GTOOres.java` | Per-dimension stone types, allowed materials and GT8 tag paths. |
-| [Veins in the manifest](scripts/gtoceum.txt) except `veins/moon/minerals/cheese.json` | `common/data/GTOOres.java` | Expanded 50 definitions into 113 GT8 entries, including layered Pluto quartz and centered Overworld dikes. |
-| [Saturn Ring meteorites and Solar Surface deposits](src/main/resources/deposits) | `common/worldgen/feature/MeteoriteFeature.java` and `SolarSurfaceBlobFeature.java` | GT8 placement, lazy palette and material suppliers, with placement data authored for this addon. |
+| [Planetary, magical and Overworld deposits](src/main/resources/veins) | `common/data/GTOOres.java` | The earlier port expanded 50 definitions to 113 GT8 entries. The current distribution recombines their materials and adapts their layers and dikes. |
+| [Saturn Ring meteorites and Solar Surface deposits](src/main/resources/deposits) | `common/worldgen/feature/MeteoriteFeature.java` and `SolarSurfaceBlobFeature.java` | GT8 placement, a lazy meteorite palette and mineral fringes, with placement data authored for this addon. |
 
 ## GTOCEuM and Far Orbits
 

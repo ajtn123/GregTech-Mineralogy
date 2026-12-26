@@ -1,51 +1,32 @@
 {
+  "layer": "gtoceum_core:io",
+  "dimension_filter": ["stellaris_far_orbits:io"],
+  "weight": 21,
   "cluster_size": {
     "type": "minecraft:uniform",
-    "min_inclusive": 48,
-    "max_inclusive": 80
+    "min_inclusive": 40,
+    "max_inclusive": 52
   },
-  "density": 0.25,
-  "weight": 30,
-  "discard_chance_on_air_exposure": 0.0,
-  "layer": "gtoceum_core:io",
-  "dimension_filter": [
-    "stellaris_far_orbits:io"
-  ],
+  "density": 0.36,
   "height_range": {
     "height": {
       "type": "minecraft:uniform",
-      "min_inclusive": {
-        "absolute": -20
-      },
-      "max_inclusive": {
-        "absolute": 35
-      }
+      "min_inclusive": {"absolute": -24},
+      "max_inclusive": {"absolute": 26}
     }
   },
+  "discard_chance_on_air_exposure": 0,
   "generator": {
-    "type": "gtceu:dike",
-    "min_y": -20,
-    "max_y": 35,
-    "blocks": [
-      {
-        "block": "gtceu:plutonium_239",
-        "weight": 1,
-        "min_y": -20,
-        "max_y": 20
-      },
-      {
-        "block": "gtceu:naquadah",
-        "weight": 3,
-        "min_y": -15,
-        "max_y": 35
-      },
-      {
-        "block": "gtceu:naquadah",
-        "weight": 2,
-        "min_y": -15,
-        "max_y": 30
-      }
-    ]
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "pipe",
+    "hosts": ["io_stone"],
+    "main": [{"block": "gtceu:naquadah", "weight": 74}],
+    "band": [
+      {"block": "gtceu:plutonium_239", "weight": 16},
+      {"block": "gtceu:sulfur", "weight": 5},
+      {"block": "gtceu:pyrite", "weight": 4}
+    ],
+    "trace": [{"block": "gregtech_mineralogy:perovskite", "weight": 1}]
   },
   "indicators": [
     {

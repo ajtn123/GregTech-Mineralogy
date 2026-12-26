@@ -1,4 +1,19 @@
 {
   "type": "gtoceum_core:solar_surface_blob",
-  "config": {}
+  "config": {
+    "core": [
+      "gtoceum_core:tartarite"
+    ],
+    "size": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 3,
+      "max_inclusive": 6
+    },
+    "fringe": [
+      { "block": "gregtech_mineralogy:moissanite", "weight": 50 },
+      { "block": "gregtech_mineralogy:spinel", "weight": 25 },
+      { "block": "gregtech_mineralogy:periclase", "weight": 22 },
+      { "block": "gregtech_mineralogy:corundum", "weight": 3 }
+    ]
+  }
 }

@@ -2,7 +2,7 @@
 // Adapted from GregTech Odyssey's GTOCore-Main at 4c4e354d2287be04f1f9ebe92234f104ac60ba3c.
 // Source: src/main/java/com/gtocore/common/worldgen/feature/MeteoriteFeature.java
 // Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
-// Changes: Select a palette through the host mod and use the fixed radius range of 3 to 8.
+// Changes: Select a palette through the host mod, use radii 3 to 8 and attach one metal nodule.
 package cc.aoii.mineralogy.gto;
 
 import net.minecraft.core.BlockPos;
@@ -12,25 +12,26 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 
 import org.jetbrains.annotations.Nullable;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.function.Function;
 
-public final class MeteoriteFeature extends Feature<NoneFeatureConfiguration> {
+public final class MeteoriteFeature extends Feature<DepositConfig> {
     /** The caller supplies a fresh view of the active palettes after each recipe reload. */
     public record Deposit(int model, Block[] blocks, int[] weights, int totalWeight, int[] layer) {}
 
     private final Function<RandomSource, @Nullable Deposit> selector;
 
     public MeteoriteFeature(Function<RandomSource, @Nullable Deposit> selector) {
-        super(NoneFeatureConfiguration.CODEC);
+        super(DepositConfig.codec(0));
         this.selector = selector;
     }
 
     @Override
-    public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
+    public boolean place(FeaturePlaceContext<DepositConfig> context) {
         Deposit type = selector.apply(context.random());
         if (type == null || type.blocks().length == 0) return false;
 
@@ -41,15 +42,17 @@ public final class MeteoriteFeature extends Feature<NoneFeatureConfiguration> {
         Block[] blocks = type.blocks();
         BlockPos.MutableBlockPos mutablePos = new BlockPos.MutableBlockPos();
         boolean placed = placeIfEmpty(level, origin, blocks[0].defaultBlockState());
+        var surface = new ArrayList<BlockPos>();
 
         for (int shell = 1; shell <= radius; shell++) {
-            placed |= placeShell(level, origin, mutablePos, random, type, shell, radius);
+            placed |= placeShell(level, origin, mutablePos, random, type, shell, radius, surface);
         }
+        if (placed) DepositFringe.METEORITE.place(level, origin, surface, context.config());
         return placed;
     }
 
     private boolean placeShell(WorldGenLevel level, BlockPos origin, BlockPos.MutableBlockPos mutablePos, RandomSource random,
-                               Deposit type, int shell, int radius) {
+                               Deposit type, int shell, int radius, List<BlockPos> surface) {
         Block[] blocks = type.blocks();
         int[] weights = type.weights();
         int model = type.model();
@@ -116,8 +119,12 @@ public final class MeteoriteFeature extends Feature<NoneFeatureConfiguration> {
                             state = getRandomBlock(blocks, weights, 0, blocks.length, type.totalWeight(), random);
                         }
                     }
-                    setBlock(level, mutablePos, state);
+                    if (!level.setBlock(mutablePos, state, Block.UPDATE_CLIENTS)) continue;
                     placed = true;
+                    // Exact surface points always include the six poles and need no second sphere scan.
+                    if (shell == radius && distanceSquared == outerSquared && !state.isAir()) {
+                        surface.add(mutablePos.immutable());
+                    }
                 }
             }
         }
@@ -126,8 +133,7 @@ public final class MeteoriteFeature extends Feature<NoneFeatureConfiguration> {
 
     private boolean placeIfEmpty(WorldGenLevel level, BlockPos pos, BlockState state) {
         if (!level.isEmptyBlock(pos)) return false;
-        setBlock(level, pos, state);
-        return true;
+        return level.setBlock(pos, state, Block.UPDATE_CLIENTS);
     }
 
     private static BlockState getRandomBlock(Block[] blocks, int[] weights, int start, int count, int totalWeight, RandomSource random) {

@@ -1,0 +1,45 @@
+{
+  "layer": "gtoceum_core:glacio",
+  "dimension_filter": ["stellaris_far_orbits:glacio"],
+  "weight": 9,
+  "cluster_size": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 28,
+    "max_inclusive": 40
+  },
+  "density": 0.34,
+  "height_range": {
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {"absolute": -40},
+      "max_inclusive": {"absolute": -10}
+    }
+  },
+  "discard_chance_on_air_exposure": 0,
+  "generator": {
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "fold",
+    "hosts": ["deepslate"],
+    "main": [
+      {"block": "gtceu:lapis", "weight": 24},
+      {"block": "gtceu:mica", "weight": 23},
+      {"block": "gtceu:pollucite", "weight": 23}
+    ],
+    "band": [
+      {"block": "gtceu:lazurite", "weight": 7},
+      {"block": "gtceu:sodalite", "weight": 7},
+      {"block": "gtceu:kyanite", "weight": 7},
+      {"block": "gtceu:lepidolite", "weight": 6}
+    ],
+    "trace": [{"block": "gregtech_mineralogy:adularia", "weight": 3}]
+  },
+  "indicators": [
+    {
+      "type": "gtceu:surface",
+      "block": "gtceu:lapis",
+      "density": 0.2,
+      "radius": 5,
+      "placement": "above"
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "world_of_silence"}],
+  "layer": "gregtech_mineralogy:sculkstone",
+  "dimension_filter": ["world_of_silence:otherside"],
+  "biomes": "#world_of_silence:all_biomes",
+  "weight": 64,
+  "cluster_size": 18,
+  "density": 0.3,
+  "height_range": {
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {"absolute": -64},
+      "max_inclusive": {"absolute": 10}
+    }
+  },
+  "discard_chance_on_air_exposure": 0,
+  "generator": {
+    "type": "gregtech_mineralogy:seam",
+    "profiles": [
+      {
+        "weight": 20,
+        "height_range": {
+          "height": {
+            "type": "minecraft:uniform",
+            "min_inclusive": {"absolute": -64},
+            "max_inclusive": {"absolute": 0}
+          }
+        },
+        "size": 18,
+        "density": 0.3,
+        "layer_patterns": [
+          [
+            {
+              "weight": 1,
+              "min_size": 1,
+              "max_size": 4,
+              "targets": [
+                [
+                  {
+                    "target": {
+                      "predicate_type": "minecraft:tag_match",
+                      "tag": "minecraft:sculk_stone_replaceables"
+                    },
+                    "state": {"Name": "world_of_silence:sculk_ore"}
+                  }
+                ]
+              ]
+            }
+          ]
+        ]
+      },
+      {
+        "weight": 20,
+        "height_range": {
+          "height": {
+            "type": "minecraft:uniform",
+            "min_inclusive": {"absolute": -64},
+            "max_inclusive": {"absolute": 0}
+          }
+        },
+        "size": 18,
+        "density": 0.3,
+        "layer_patterns": [
+          [
+            {
+              "weight": 1,
+              "min_size": 1,
+              "max_size": 4,
+              "targets": [
+                [
+                  {
+                    "target": {
+                      "predicate_type": "minecraft:tag_match",
+                      "tag": "minecraft:sculk_stone_replaceables"
+                    },
+                    "state": {"Name": "world_of_silence:silence_ore"}
+                  }
+                ]
+              ]
+            }
+          ]
+        ]
+      },
+      {
+        "weight": 12,
+        "height_range": {
+          "height": {
+            "type": "minecraft:uniform",
+            "min_inclusive": {"absolute": 0},
+            "max_inclusive": {"absolute": 10}
+          }
+        },
+        "size": 18,
+        "density": 0.3,
+        "layer_patterns": [
+          [
+            {
+              "weight": 1,
+              "min_size": 1,
+              "max_size": 4,
+              "targets": [
+                [
+                  {
+                    "target": {
+                      "predicate_type": "minecraft:tag_match",
+                      "tag": "minecraft:stone_ore_replaceables"
+                    },
+                    "state": {"Name": "world_of_silence:sculk_ore"}
+                  },
+                  {
+                    "target": {
+                      "predicate_type": "minecraft:blockstate_match",
+                      "block_state": {"Name": "world_of_silence:sculkstone"}
+                    },
+                    "state": {"Name": "world_of_silence:sculk_ore"}
+                  }
+                ]
+              ]
+            }
+          ]
+        ]
+      },
+      {
+        "weight": 12,
+        "height_range": {
+          "height": {
+            "type": "minecraft:uniform",
+            "min_inclusive": {"absolute": 0},
+            "max_inclusive": {"absolute": 10}
+          }
+        },
+        "size": 18,
+        "density": 0.3,
+        "layer_patterns": [
+          [
+            {
+              "weight": 1,
+              "min_size": 1,
+              "max_size": 4,
+              "targets": [
+                [
+                  {
+                    "target": {
+                      "predicate_type": "minecraft:tag_match",
+                      "tag": "minecraft:stone_ore_replaceables"
+                    },
+                    "state": {"Name": "world_of_silence:silence_ore"}
+                  },
+                  {
+                    "target": {
+                      "predicate_type": "minecraft:blockstate_match",
+                      "block_state": {"Name": "world_of_silence:sculkstone"}
+                    },
+                    "state": {"Name": "world_of_silence:silence_ore"}
+                  }
+                ]
+              ]
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  "indicators": []
+}

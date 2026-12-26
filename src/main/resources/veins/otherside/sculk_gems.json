@@ -1,0 +1,61 @@
+{
+  "neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "world_of_silence"}],
+  "layer": "gregtech_mineralogy:sculkstone",
+  "dimension_filter": ["world_of_silence:otherside"],
+  "biomes": "#world_of_silence:all_biomes",
+  "weight": 20,
+  "cluster_size": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 18,
+    "max_inclusive": 26
+  },
+  "density": 0.48,
+  "height_range": {
+    "height": {
+      "type": "minecraft:trapezoid",
+      "min_inclusive": {"absolute": 0},
+      "max_inclusive": {"absolute": 64}
+    }
+  },
+  "discard_chance_on_air_exposure": 0,
+  "generator": {
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "pods",
+    "hosts": ["sculkstone"],
+    "main": [
+      {
+        "block": [
+          {
+            "target": {"predicate_type": "minecraft:tag_match", "tag": "minecraft:stone_ore_replaceables"},
+            "state": {"Name": "world_of_silence:sculk_diamond_ore"}
+          },
+          {
+            "target": {
+              "predicate_type": "minecraft:blockstate_match",
+              "block_state": {"Name": "world_of_silence:sculkstone"}
+            },
+            "state": {"Name": "world_of_silence:sculk_diamond_ore"}
+          }
+        ],
+        "weight": 50,
+        "min_y": 0,
+        "max_y": 64
+      },
+      {
+        "block": [
+          {
+            "target": {
+              "predicate_type": "minecraft:blockstate_match",
+              "block_state": {"Name": "world_of_silence:sculkstone"}
+            },
+            "state": {"Name": "world_of_silence:sculk_lapis_ore"}
+          }
+        ],
+        "weight": 50,
+        "min_y": 0,
+        "max_y": 60
+      }
+    ]
+  },
+  "indicators": []
+}

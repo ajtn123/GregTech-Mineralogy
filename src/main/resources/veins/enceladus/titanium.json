@@ -1,55 +1,42 @@
 {
+  "layer": "gtoceum_core:enceladus",
+  "dimension_filter": ["stellaris_far_orbits:enceladus"],
+  "weight": 25,
   "cluster_size": {
     "type": "minecraft:uniform",
-    "min_inclusive": 15,
-    "max_inclusive": 25
+    "min_inclusive": 40,
+    "max_inclusive": 52
   },
-  "density": 0.1,
-  "weight": 40,
-  "discard_chance_on_air_exposure": 0.0,
-  "layer": "gtoceum_core:enceladus",
-  "dimension_filter": [
-    "stellaris_far_orbits:enceladus"
-  ],
+  "density": 0.36,
   "height_range": {
     "height": {
       "type": "minecraft:uniform",
-      "min_inclusive": {
-        "absolute": -40
-      },
-      "max_inclusive": {
-        "absolute": -20
-      }
+      "min_inclusive": {"absolute": -40},
+      "max_inclusive": {"absolute": -18}
     }
   },
+  "discard_chance_on_air_exposure": 0,
   "generator": {
-    "type": "gtceu:layer",
-    "layer_patterns": [
-      [
-        {
-          "weight": 2,
-          "targets": [
-            "gtceu:ilmenite"
-          ],
-          "min_size": 2,
-          "max_size": 4
-        },
-        {
-          "weight": 1,
-          "targets": [
-            "gtceu:titanium"
-          ],
-          "min_size": 1,
-          "max_size": 4
-        }
-      ]
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "pipe",
+    "hosts": ["enceladus_stone"],
+    "main": [{"block": "gtceu:titanium", "weight": 46}, {"block": "gtceu:ilmenite", "weight": 31}],
+    "band": [
+      {"block": "gregtech_mineralogy:natrolite", "weight": 6},
+      {"block": "gregtech_mineralogy:pectolite", "weight": 5},
+      {"block": "gregtech_mineralogy:quartz", "weight": 5},
+      {"block": "gtceu:zeolite", "weight": 4}
+    ],
+    "trace": [
+      {"block": "gregtech_mineralogy:larimar", "weight": 1},
+      {"block": "gregtech_mineralogy:prehnite", "weight": 2}
     ]
   },
   "indicators": [
     {
       "type": "gtceu:surface",
-      "block": "gtceu:ilmenite",
-      "density": 0.15,
+      "block": "gtceu:titanium",
+      "density": 0.2,
       "radius": 5,
       "placement": "above"
     }

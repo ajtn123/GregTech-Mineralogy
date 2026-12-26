@@ -1,0 +1,43 @@
+{
+  "layer": "gtceu:stone",
+  "dimension_filter": ["minecraft:overworld"],
+  "biomes": "#minecraft:is_overworld",
+  "weight": 50,
+  "cluster_size": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 28,
+    "max_inclusive": 40
+  },
+  "density": 0.32,
+  "height_range": {
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {"absolute": 8},
+      "max_inclusive": {"absolute": 38}
+    }
+  },
+  "discard_chance_on_air_exposure": 0,
+  "generator": {
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "lens",
+    "hosts": ["stone"],
+    "main": [{"block": "gtceu:galena", "weight": 35}, {"block": "gtceu:lead", "weight": 35}],
+    "band": [
+      {"block": "gregtech_mineralogy:cerussite", "weight": 6},
+      {"block": "gregtech_mineralogy:anglesite", "weight": 6},
+      {"block": "gregtech_mineralogy:pyromorphite", "weight": 5},
+      {"block": "gregtech_mineralogy:mimetite", "weight": 5},
+      {"block": "gtceu:calcite", "weight": 5}
+    ],
+    "trace": [{"block": "gregtech_mineralogy:crocoite", "weight": 3}]
+  },
+  "indicators": [
+    {
+      "type": "gtceu:surface",
+      "block": "gtceu:galena",
+      "density": 0.2,
+      "radius": 5,
+      "placement": "surface"
+    }
+  ]
+}

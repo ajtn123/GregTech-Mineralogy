@@ -1,0 +1,52 @@
+{
+  "layer": "gtoceum_core:alfheim",
+  "dimension_filter": ["masterfulbotany:alfheim"],
+  "weight": 10,
+  "cluster_size": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 28,
+    "max_inclusive": 40
+  },
+  "density": 0.43,
+  "height_range": {
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {"absolute": 12},
+      "max_inclusive": {"absolute": 45}
+    }
+  },
+  "discard_chance_on_air_exposure": 0,
+  "generator": {
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "pods",
+    "hosts": ["living_rock"],
+    "main": [
+      {"block": "gregtech_mineralogy:moss_agate", "weight": 35},
+      {"block": "gtoceum_core:manasteel", "weight": 35}
+    ],
+    "band": [
+      {"block": "gregtech_mineralogy:chrysoprase", "weight": 6},
+      {"block": "gregtech_mineralogy:rose_quartz", "weight": 6},
+      {"block": "gregtech_mineralogy:chalcedony", "weight": 5},
+      {"block": "gtoceum_core:sourcegem", "weight": 5},
+      {"block": "gtoceum_core:mana_diamond", "weight": 5}
+    ],
+    "trace": [{"block": "gregtech_mineralogy:amazonite", "weight": 3}],
+    "region": {
+      "y": 80,
+      "biomes": ["masterfulbotany:dreamwood_forest"],
+      "only": true,
+      "amount": 10,
+      "from": "gregtech_mineralogy:alfheim/mana"
+    }
+  },
+  "indicators": [
+    {
+      "type": "gtceu:surface",
+      "block": "gtoceum_core:manasteel",
+      "density": 0.2,
+      "radius": 5,
+      "placement": "above"
+    }
+  ]
+}

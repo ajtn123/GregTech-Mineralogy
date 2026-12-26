@@ -1,73 +1,41 @@
 {
+  "layer": "gtoceum_core:enceladus",
+  "dimension_filter": ["stellaris_far_orbits:enceladus"],
+  "weight": 11,
   "cluster_size": {
     "type": "minecraft:uniform",
-    "min_inclusive": 25,
-    "max_inclusive": 29
+    "min_inclusive": 28,
+    "max_inclusive": 40
   },
-  "density": 0.25,
-  "weight": 70,
-  "discard_chance_on_air_exposure": 0.0,
-  "layer": "gtoceum_core:enceladus",
-  "dimension_filter": [
-    "stellaris_far_orbits:enceladus"
-  ],
+  "density": 0.38,
   "height_range": {
     "height": {
       "type": "minecraft:uniform",
-      "min_inclusive": {
-        "absolute": 20
-      },
-      "max_inclusive": {
-        "absolute": 70
-      }
+      "min_inclusive": {"absolute": 18},
+      "max_inclusive": {"absolute": 48}
     }
   },
+  "discard_chance_on_air_exposure": 0,
   "generator": {
-    "type": "gtceu:layer",
-    "layer_patterns": [
-      [
-        {
-          "weight": 3,
-          "targets": [
-            "gtceu:blue_topaz"
-          ],
-          "min_size": 2,
-          "max_size": 4
-        },
-        {
-          "weight": 2,
-          "targets": [
-            "gtceu:topaz"
-          ],
-          "min_size": 1,
-          "max_size": 1
-        },
-        {
-          "weight": 2,
-          "targets": [
-            "gtceu:chalcocite"
-          ],
-          "min_size": 1,
-          "max_size": 1
-        },
-        {
-          "weight": 1,
-          "targets": [
-            "gtceu:bornite"
-          ],
-          "min_size": 1,
-          "max_size": 1
-        }
-      ]
-    ]
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "vug",
+    "hosts": ["enceladus_stone"],
+    "main": [{"block": "gtceu:blue_topaz", "weight": 35}, {"block": "gtceu:topaz", "weight": 35}],
+    "band": [
+      {"block": "gregtech_mineralogy:natrolite", "weight": 7},
+      {"block": "gregtech_mineralogy:prehnite", "weight": 7},
+      {"block": "gtceu:zeolite", "weight": 7},
+      {"block": "gtceu:bornite", "weight": 6}
+    ],
+    "trace": [{"block": "gregtech_mineralogy:larimar", "weight": 3}]
   },
   "indicators": [
     {
       "type": "gtceu:surface",
-      "block": "gtceu:topaz",
+      "block": "gtceu:blue_topaz",
       "density": 0.2,
       "radius": 5,
-      "placement": "below"
+      "placement": "above"
     }
   ]
 }

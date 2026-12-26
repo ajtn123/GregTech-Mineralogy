@@ -11,7 +11,6 @@ import com.gregtechceu.gtceu.api.data.chemical.material.info.MaterialIconType;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.api.registry.registrate.GTRegistrate;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.TagPrefixEntry;
-import com.gregtechceu.gtceu.utils.TagUtil;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -39,7 +38,7 @@ public final class OreLayers {
             String name = dimension.identifier().getPath();
             if (name.equals("barnarda_c")) {
                 VeinPools.registerLayer(owner, name, dimension, () -> new BlockMatchTest(Blocks.STONE));
-            } else if (!HostMaterials.ids(name).isEmpty()) {
+            } else if (HostMaterials.hasPrefix(name)) {
                 var stone = dimension.identifier().withSuffix("_stone");
                 if (name.equals("glacio") || name.equals("moon")) {
                     tagged(owner, name, dimension);
@@ -78,11 +77,13 @@ public final class OreLayers {
     }
 
     private static TagPrefixEntry prefix(GTRegistrate owner, Identifier host, String name, String label) {
-        // The stock ore prefix also resolves c:ores/<material> for ignored pairs. Those pairs must not
-        // generate macerator or hammer recipes for a rock that has no matching ore.
+        return prefix(owner, host, name, label, host.withPrefix("block/"));
+    }
+
+    public static TagPrefixEntry prefix(GTRegistrate owner, Identifier host, String name, String label,
+                                        Identifier texture) {
         return owner.tagPrefix(name)
-                .customTagPath("ores/%s", (prefix, material) -> TagUtil.createItemTag(
-                        (prefix.isIgnored(material) ? "ores_in_ground/" + name + "/" : "ores/") + material.getName()))
+                .defaultTagPath("ores/%s")
                 .prefixOnlyTagPath("ores_in_ground/%s").unformattedTagPath("ores")
                 .materialIconType(MaterialIconType.ore).miningToolTag(BlockTags.MINEABLE_WITH_PICKAXE)
                 .unificationEnabled(true).blockConstructor(OreBlock::new)
@@ -90,7 +91,7 @@ public final class OreLayers {
                 .lang(label + " %s Ore")
                 .registerOre(() -> BuiltInRegistries.BLOCK.getValue(host).defaultBlockState(), null,
                         BlockBehaviour.Properties.of().mapColor(MapColor.STONE).requiresCorrectToolForDrops()
-                                .strength(3.0F, 3.0F), host.withPrefix("block/"))
+                                .strength(3.0F, 3.0F), texture)
                 .register();
     }
 

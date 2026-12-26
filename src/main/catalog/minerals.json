@@ -1,0 +1,391 @@
+{
+  "native_elements": {
+    "species": [
+      "gtceu:aluminium", "gtceu:antimony", "gtceu:arsenic", "gtceu:bismuth", "gtceu:copper", "gtceu:diamond",
+      "gtceu:electrum", "gtceu:gold", "gtceu:graphite", "gtceu:iridium", "gtceu:iron",
+      "gregtech_mineralogy:kamacite", "gtceu:lead", "gtceu:mercury", "gregtech_mineralogy:moissanite",
+      "gtceu:nickel", "gtceu:osmium", "gtceu:palladium", "gtceu:platinum", "gtceu:selenium", "gtceu:silver",
+      "gtceu:sulfur", "gregtech_mineralogy:taenite", "gtceu:tellurium", "gtceu:tin", "gtceu:zinc"
+    ],
+    "varieties": {"gregtech_mineralogy:carbonado": "gtceu:diamond"}
+  },
+  "sulfides_sulfosalts": {
+    "species": [
+      "gregtech_mineralogy:acanthite", "gregtech_mineralogy:alabandite", "gregtech_mineralogy:argentite",
+      "gregtech_mineralogy:arsenopyrite", "gregtech_mineralogy:bismuthinite", "gtceu:bornite",
+      "gregtech_mineralogy:bournonite", "gregtech_mineralogy:calaverite", "gtceu:chalcocite",
+      "gtceu:chalcopyrite", "gtceu:cinnabar", "gtceu:cobaltite", "gtceu:cooperite",
+      "gregtech_mineralogy:covellite", "gregtech_mineralogy:cubanite", "gregtech_mineralogy:digenite",
+      "gregtech_mineralogy:enargite", "gtceu:galena", "gregtech_mineralogy:greenockite",
+      "gregtech_mineralogy:marcasite", "gregtech_mineralogy:millerite", "gtceu:molybdenite",
+      "gregtech_mineralogy:nickeline", "gregtech_mineralogy:orpiment", "gtceu:pentlandite",
+      "gregtech_mineralogy:proustite", "gregtech_mineralogy:pyrargyrite", "gtceu:pyrite",
+      "gregtech_mineralogy:pyrrhotite", "gtceu:realgar", "gtceu:sphalerite", "gregtech_mineralogy:stannite",
+      "gtceu:stibnite", "gregtech_mineralogy:sylvanite", "gregtech_mineralogy:troilite",
+      "gregtech_mineralogy:wurtzite"
+    ],
+    "groups": {"tennantite": [], "tetrahedrite": ["gtceu:tetrahedrite", "#tennantite"]},
+    "aggregate": ["gtceu:tetrahedrite"]
+  },
+  "oxides_hydroxides": {
+    "species": [
+      "gregtech_mineralogy:anatase", "gregtech_mineralogy:baddeleyite", "gregtech_mineralogy:boehmite",
+      "gregtech_mineralogy:brookite", "gregtech_mineralogy:brucite", "gregtech_mineralogy:bunsenite",
+      "gtceu:cassiterite", "gtceu:chromite", "gregtech_mineralogy:chrysoberyl",
+      "gregtech_mineralogy:columbite_fe", "gregtech_mineralogy:corundum", "gregtech_mineralogy:cuprite",
+      "gregtech_mineralogy:diaspore", "gregtech_mineralogy:gibbsite", "gtceu:goethite",
+      "gregtech_mineralogy:hausmannite", "gtceu:hematite", "gtceu:ice", "gtceu:ilmenite",
+      "gregtech_mineralogy:lepidocrocite", "gregtech_mineralogy:litharge", "gtceu:magnetite", "gtceu:massicot",
+      "gregtech_mineralogy:painite", "gregtech_mineralogy:periclase", "gregtech_mineralogy:perovskite",
+      "gtceu:pyrolusite", "gtceu:rutile", "gregtech_mineralogy:spinel", "gregtech_mineralogy:tenorite",
+      "gtceu:uraninite", "gtceu:zincite"
+    ],
+    "groups": {
+      "columbite": ["gregtech_mineralogy:columbite_fe"],
+      "pyrochlore": ["gtceu:pyrochlore"],
+      "tantalite": ["gtceu:tantalite"]
+    },
+    "aggregate": ["gtceu:pyrochlore", "gtceu:tantalite"],
+    "varieties": {
+      "gregtech_mineralogy:alexandrite": "gregtech_mineralogy:chrysoberyl",
+      "gregtech_mineralogy:cobalt_bearing_spinel": "gregtech_mineralogy:spinel",
+      "gtceu:green_sapphire": "gregtech_mineralogy:corundum",
+      "gtceu:pitchblende": "gtceu:uraninite",
+      "gtceu:ruby": "gregtech_mineralogy:corundum",
+      "gtceu:sapphire": "gregtech_mineralogy:corundum",
+      "gtceu:vanadium_magnetite": "gtceu:magnetite",
+      "gregtech_mineralogy:cats_eye": "gregtech_mineralogy:chrysoberyl"
+    }
+  },
+  "silica_quartz": {
+    "species": [
+      "gregtech_mineralogy:coesite", "gregtech_mineralogy:cristobalite", "gregtech_mineralogy:quartz",
+      "gregtech_mineralogy:stishovite", "gregtech_mineralogy:tridymite"
+    ],
+    "varieties": {
+      "gregtech_mineralogy:agate": "gregtech_mineralogy:chalcedony",
+      "gtceu:amethyst": "gregtech_mineralogy:quartz",
+      "gregtech_mineralogy:ametrine": "gregtech_mineralogy:quartz",
+      "gtoceum_core:bloodstone": "gregtech_mineralogy:chalcedony",
+      "gregtech_mineralogy:carnelian": "gregtech_mineralogy:chalcedony",
+      "gregtech_mineralogy:chalcedony": "gregtech_mineralogy:quartz",
+      "gregtech_mineralogy:chrysoprase": "gregtech_mineralogy:chalcedony",
+      "gregtech_mineralogy:citrine": "gregtech_mineralogy:quartz",
+      "gtoceum_core:jasper": "gregtech_mineralogy:chalcedony",
+      "gregtech_mineralogy:milky_quartz": "gregtech_mineralogy:quartz",
+      "gregtech_mineralogy:moss_agate": "gregtech_mineralogy:agate",
+      "gregtech_mineralogy:onyx": "gregtech_mineralogy:chalcedony",
+      "gtoceum_core:prasiolite": "gregtech_mineralogy:quartz",
+      "gregtech_mineralogy:rose_quartz": "gregtech_mineralogy:quartz",
+      "gregtech_mineralogy:sardonyx": "gregtech_mineralogy:onyx",
+      "gregtech_mineralogy:tigers_eye": "gregtech_mineralogy:quartz"
+    },
+    "mineraloid": ["gtceu:opal"],
+    "rocks": ["gregtech_mineralogy:chert"]
+  },
+  "halides": {
+    "species": [
+      "gregtech_mineralogy:atacamite", "gregtech_mineralogy:carnallite", "gregtech_mineralogy:chlorargyrite",
+      "gtoceum_core:cryolite", "gtoceum_core:fluorite", "gtceu:salt", "gregtech_mineralogy:sal_ammoniac",
+      "gtceu:rock_salt"
+    ]
+  },
+  "carbonates": {
+    "species": [
+      "gregtech_mineralogy:ankerite", "gregtech_mineralogy:aragonite", "gregtech_mineralogy:azurite",
+      "gtceu:calcite", "gregtech_mineralogy:cerussite", "gregtech_mineralogy:dolomite",
+      "gregtech_mineralogy:hydrozincite", "gtceu:magnesite", "gtceu:malachite",
+      "gregtech_mineralogy:rhodochrosite", "gregtech_mineralogy:siderite", "gregtech_mineralogy:smithsonite",
+      "gregtech_mineralogy:strontianite", "gtceu:trona", "gregtech_mineralogy:witherite"
+    ],
+    "groups": {"bastnasite": ["gtceu:bastnasite"]},
+    "aggregate": ["gtceu:bastnasite"]
+  },
+  "nitrates": {
+    "species": ["gtceu:saltpeter", "gregtech_mineralogy:nitratine"]
+  },
+  "borates": {
+    "species": [
+      "gtceu:borax", "gregtech_mineralogy:colemanite", "gregtech_mineralogy:kernite",
+      "gregtech_mineralogy:ulexite"
+    ]
+  },
+  "sulfates": {
+    "species": [
+      "gtceu:alunite", "gregtech_mineralogy:anglesite", "gregtech_mineralogy:anhydrite", "gtceu:barite",
+      "gregtech_mineralogy:brochantite", "gtoceum_core:celestine", "gregtech_mineralogy:chalcanthite",
+      "gregtech_mineralogy:epsomite", "gtceu:gypsum", "gregtech_mineralogy:jarosite",
+      "gregtech_mineralogy:kieserite", "gregtech_mineralogy:melanterite", "gtceu:mirabilite",
+      "gregtech_mineralogy:polyhalite", "gregtech_mineralogy:thenardite"
+    ],
+    "varieties": {
+      "gregtech_mineralogy:desert_rose": "gtceu:gypsum",
+      "gregtech_mineralogy:hokutolite": "gtceu:barite",
+      "gregtech_mineralogy:selenite": "gtceu:gypsum"
+    }
+  },
+  "chromates": {
+    "species": ["gregtech_mineralogy:crocoite"]
+  },
+  "phosphates_allies": {
+    "species": [
+      "gregtech_mineralogy:adamite", "gregtech_mineralogy:amblygonite", "gregtech_mineralogy:autunite",
+      "gregtech_mineralogy:carnotite", "gregtech_mineralogy:chlorapatite", "gregtech_mineralogy:erythrite",
+      "gregtech_mineralogy:fluorapatite", "gtoceum_core:hydroxyapatite_ceramic",
+      "gregtech_mineralogy:mimetite", "gregtech_mineralogy:monazite_ce", "gregtech_mineralogy:pyromorphite",
+      "gregtech_mineralogy:scorodite", "gregtech_mineralogy:turquoise", "gregtech_mineralogy:vanadinite",
+      "gregtech_mineralogy:variscite", "gregtech_mineralogy:vivianite", "gregtech_mineralogy:wavellite",
+      "gregtech_mineralogy:xenotime_y"
+    ],
+    "groups": {
+      "apatite": [
+        "gtceu:apatite", "gregtech_mineralogy:chlorapatite", "gregtech_mineralogy:fluorapatite",
+        "gtoceum_core:hydroxyapatite_ceramic"
+      ],
+      "monazite": ["gtceu:monazite", "gregtech_mineralogy:monazite_ce"]
+    },
+    "aggregate": ["gtceu:apatite", "gtceu:monazite"]
+  },
+  "tungstates_molybdates": {
+    "species": [
+      "gregtech_mineralogy:ferberite", "gregtech_mineralogy:hubnerite", "gtceu:powellite", "gtceu:scheelite",
+      "gregtech_mineralogy:stolzite", "gtceu:wulfenite"
+    ],
+    "groups": {
+      "wolframite": [
+        "gregtech_mineralogy:wolframite", "gregtech_mineralogy:ferberite", "gregtech_mineralogy:hubnerite"
+      ]
+    },
+    "aggregate": ["gregtech_mineralogy:wolframite"]
+  },
+  "island_silicates": {
+    "species": [
+      "gtceu:almandine", "gregtech_mineralogy:andalusite", "gtceu:andradite",
+      "gregtech_mineralogy:dumortierite", "gregtech_mineralogy:fayalite", "gregtech_mineralogy:forsterite",
+      "gtceu:grossular", "gtceu:kyanite", "gtceu:pyrope", "gregtech_mineralogy:sillimanite",
+      "gtceu:spessartine", "gregtech_mineralogy:staurolite", "gtoceum_core:thorite",
+      "gregtech_mineralogy:titanite", "gtceu:topaz", "gtceu:uvarovite", "gregtech_mineralogy:willemite",
+      "gtoceum_core:zircon"
+    ],
+    "groups": {
+      "garnet": [
+        "gtceu:almandine", "gtceu:andradite", "gtceu:grossular", "gtceu:pyrope", "gtceu:spessartine",
+        "gtceu:uvarovite", "gtceu:red_garnet", "gtceu:yellow_garnet"
+      ],
+      "olivine": ["gtceu:olivine", "gregtech_mineralogy:fayalite", "gregtech_mineralogy:forsterite"]
+    },
+    "aggregate": ["gtceu:olivine", "gtceu:red_garnet", "gtceu:yellow_garnet"],
+    "varieties": {
+      "gtceu:blue_topaz": "gtceu:topaz",
+      "gregtech_mineralogy:demantoid": "gtceu:andradite",
+      "gregtech_mineralogy:peridot": "gtceu:olivine",
+      "gtoceum_core:red_zircon": "gtoceum_core:zircon",
+      "gregtech_mineralogy:tsavorite": "gtceu:grossular"
+    }
+  },
+  "paired_silicates": {
+    "species": [
+      "gregtech_mineralogy:allanite_ce", "gregtech_mineralogy:danburite", "gregtech_mineralogy:epidote",
+      "gregtech_mineralogy:hemimorphite", "gregtech_mineralogy:vesuvianite", "gregtech_mineralogy:zoisite"
+    ],
+    "groups": {"axinite": []},
+    "varieties": {"gregtech_mineralogy:tanzanite": "gregtech_mineralogy:zoisite"}
+  },
+  "ring_silicates": {
+    "species": [
+      "gregtech_mineralogy:benitoite", "gregtech_mineralogy:beryl", "gregtech_mineralogy:cordierite",
+      "gregtech_mineralogy:dioptase", "gregtech_mineralogy:dravite", "gregtech_mineralogy:elbaite",
+      "gregtech_mineralogy:schorl", "gregtech_mineralogy:sugilite"
+    ],
+    "groups": {
+      "tourmaline": [
+        "gregtech_mineralogy:dravite", "gregtech_mineralogy:elbaite", "gregtech_mineralogy:schorl"
+      ]
+    },
+    "varieties": {
+      "gregtech_mineralogy:aquamarine": "gregtech_mineralogy:beryl",
+      "gtceu:emerald": "gregtech_mineralogy:beryl",
+      "gregtech_mineralogy:heliodor": "gregtech_mineralogy:beryl",
+      "gregtech_mineralogy:morganite": "gregtech_mineralogy:beryl",
+      "gregtech_mineralogy:rubellite": "gregtech_mineralogy:elbaite"
+    }
+  },
+  "chain_silicates": {
+    "species": [
+      "gregtech_mineralogy:actinolite", "gregtech_mineralogy:aegirine", "gregtech_mineralogy:anthophyllite",
+      "gregtech_mineralogy:augite", "gregtech_mineralogy:diopside", "gregtech_mineralogy:enstatite",
+      "gtceu:ferrosilite", "gregtech_mineralogy:glaucophane", "gregtech_mineralogy:hedenbergite",
+      "gregtech_mineralogy:jadeite", "gregtech_mineralogy:pectolite", "gregtech_mineralogy:rhodonite",
+      "gregtech_mineralogy:riebeckite", "gtceu:spodumene", "gregtech_mineralogy:tremolite",
+      "gregtech_mineralogy:wollastonite"
+    ],
+    "groups": {
+      "amphibole": [
+        "#hornblende", "gregtech_mineralogy:actinolite", "gregtech_mineralogy:anthophyllite",
+        "gregtech_mineralogy:glaucophane", "gregtech_mineralogy:riebeckite", "gregtech_mineralogy:tremolite"
+      ],
+      "hornblende": [],
+      "pyroxene": [
+        "gregtech_mineralogy:aegirine", "gregtech_mineralogy:augite", "gregtech_mineralogy:diopside",
+        "gregtech_mineralogy:enstatite", "gtceu:ferrosilite", "gregtech_mineralogy:hedenbergite",
+        "gregtech_mineralogy:jadeite", "gtceu:spodumene"
+      ]
+    },
+    "varieties": {
+      "gregtech_mineralogy:bronzite": "gregtech_mineralogy:enstatite",
+      "gregtech_mineralogy:hiddenite": "gtceu:spodumene",
+      "gregtech_mineralogy:kunzite": "gtceu:spodumene",
+      "gregtech_mineralogy:larimar": "gregtech_mineralogy:pectolite",
+      "gregtech_mineralogy:nephrite": "gregtech_mineralogy:tremolite"
+    }
+  },
+  "sheet_silicates": {
+    "species": [
+      "gregtech_mineralogy:annite", "gregtech_mineralogy:antigorite", "gregtech_mineralogy:cavansite",
+      "gregtech_mineralogy:chrysocolla", "gregtech_mineralogy:chrysotile", "gregtech_mineralogy:clinochlore",
+      "gregtech_mineralogy:glauconite", "gregtech_mineralogy:halloysite", "gregtech_mineralogy:kaolinite",
+      "gregtech_mineralogy:lizardite", "gregtech_mineralogy:montmorillonite", "gregtech_mineralogy:muscovite",
+      "gregtech_mineralogy:palygorskite", "gregtech_mineralogy:petalite", "gregtech_mineralogy:phlogopite",
+      "gregtech_mineralogy:prehnite", "gregtech_mineralogy:pyrophyllite", "gregtech_mineralogy:sepiolite",
+      "gtceu:talc", "gregtech_mineralogy:vermiculite"
+    ],
+    "groups": {
+      "apophyllite": [],
+      "biotite": ["gtceu:biotite", "gregtech_mineralogy:annite", "gregtech_mineralogy:phlogopite"],
+      "chlorite": ["gregtech_mineralogy:clinochlore"],
+      "illite": [],
+      "lepidolite": ["gtceu:lepidolite"],
+      "mica": [
+        "gtceu:mica", "#biotite", "#lepidolite", "#illite", "gregtech_mineralogy:glauconite",
+        "gregtech_mineralogy:muscovite"
+      ],
+      "serpentine": [
+        "gregtech_mineralogy:antigorite", "gregtech_mineralogy:chrysotile", "gregtech_mineralogy:lizardite"
+      ]
+    },
+    "aggregate": ["gtceu:biotite", "gtceu:lepidolite", "gtceu:mica"]
+  },
+  "framework_silicates": {
+    "species": [
+      "gregtech_mineralogy:albite", "gregtech_mineralogy:analcime", "gregtech_mineralogy:anorthite",
+      "gregtech_mineralogy:labradorite", "gtceu:lazurite", "gregtech_mineralogy:leucite",
+      "gregtech_mineralogy:microcline", "gregtech_mineralogy:mordenite", "gregtech_mineralogy:natrolite",
+      "gregtech_mineralogy:nepheline", "gregtech_mineralogy:orthoclase", "gtceu:pollucite",
+      "gregtech_mineralogy:sanidine", "gtceu:sodalite"
+    ],
+    "groups": {
+      "chabazite": [],
+      "clinoptilolite": [],
+      "feldspar": ["#plagioclase", "#potassium_feldspar"],
+      "heulandite": [],
+      "plagioclase": [
+        "gregtech_mineralogy:albite", "gregtech_mineralogy:anorthite", "gregtech_mineralogy:labradorite"
+      ],
+      "potassium_feldspar": [
+        "gtceu:potassium_feldspar", "gregtech_mineralogy:microcline", "gregtech_mineralogy:orthoclase",
+        "gregtech_mineralogy:sanidine"
+      ],
+      "scapolite": [],
+      "stilbite": [],
+      "zeolite": [
+        "gtceu:zeolite", "#chabazite", "#clinoptilolite", "#heulandite", "#stilbite",
+        "gregtech_mineralogy:analcime", "gregtech_mineralogy:mordenite", "gregtech_mineralogy:natrolite"
+      ]
+    },
+    "aggregate": ["gtceu:potassium_feldspar", "gtceu:zeolite"],
+    "varieties": {
+      "gregtech_mineralogy:adularia": "gregtech_mineralogy:orthoclase",
+      "gregtech_mineralogy:amazonite": "gregtech_mineralogy:microcline",
+      "gregtech_mineralogy:moonstone": "gregtech_mineralogy:orthoclase",
+      "gregtech_mineralogy:sunstone": "gregtech_mineralogy:labradorite"
+    }
+  },
+  "organics": {
+    "organic": ["gregtech_mineralogy:amber"]
+  },
+  "clays_sediments": {
+    "rocks": [
+      "gtceu:basaltic_mineral_sand", "gtceu:bentonite", "gtceu:cassiterite_sand", "gtceu:clay",
+      "gtceu:diatomite", "gtceu:fireclay", "gtceu:fullers_earth", "gtceu:garnet_sand", "gtceu:glauconite_sand",
+      "gtceu:granitic_mineral_sand", "gtceu:quartz_sand"
+    ]
+  },
+  "fibrous_materials": {
+    "rocks": ["gtceu:asbestos"]
+  },
+  "igneous_rocks": {
+    "rocks": [
+      "gtceu:andesite", "gtceu:basalt", "gtceu:diorite", "gtceu:granite", "gtceu:red_granite", "gtceu:tuff"
+    ]
+  },
+  "metamorphic_rocks": {
+    "rocks": ["gtceu:lapis", "gtceu:marble", "gtceu:quartzite", "gtceu:soapstone"]
+  },
+  "natural_alloys": {
+    "rocks": ["gtceu:osmiridium"]
+  },
+  "ore_mixtures": {
+    "rocks": [
+      "gtceu:bauxite", "gtceu:garnierite", "gtceu:yellow_limonite", "gregtech_mineralogy:phosphorite"
+    ]
+  },
+  "organic_deposits": {
+    "rocks": ["gtceu:coal", "gtceu:oilsands"]
+  },
+  "siliceous_rocks": {
+    "rocks": ["gtceu:flint"]
+  },
+  "volcanic_glass": {
+    "rocks": ["gtceu:obsidian", "gtceu:perlite"]
+  },
+  "ae_crystals": {
+    "special": ["gtceu:certus_quartz"]
+  },
+  "ancient_world_fiction": {
+    "special": [
+      "gtoceum_core:origin_core_crystal", "gtoceum_core:remnant_spirit_stone",
+      "gtoceum_core:soul_jade_crystal", "gtoceum_core:star_blood_crystal"
+    ]
+  },
+  "biological_deposit": {
+    "special": ["gtoceum_core:alien_algae"]
+  },
+  "elemental_ore": {
+    "special": [
+      "gtceu:beryllium", "gtceu:cobalt", "gtceu:indium", "gtceu:lithium", "gtceu:molybdenum",
+      "gtceu:neodymium", "gtceu:rubidium", "gtceu:thorium", "gtceu:titanium", "gtceu:tungsten"
+    ]
+  },
+  "gt_fiction": {
+    "special": [
+      "gtoceum_core:adamantine_compounds", "gtceu:electrotine", "gtoceum_core:enderium",
+      "gtceu:enriched_naquadah", "gtoceum_core:force", "gtoceum_core:mithril", "gtceu:naquadah",
+      "gtoceum_core:orichalcum", "gtoceum_core:tartarite", "gtoceum_core:trinium_compound",
+      "gtoceum_core:uruium", "gtoceum_core:vibranium"
+    ]
+  },
+  "generic_resource": {
+    "special": ["gtoceum_core:rare_earth_metal"]
+  },
+  "isotope_ore": {
+    "special": ["gtceu:plutonium_239"]
+  },
+  "magic_deposits": {
+    "special": [
+      "gtoceum_core:dragonstone", "gtoceum_core:elementium", "gtoceum_core:gaia_core",
+      "gtoceum_core:gnome_crystal", "gtoceum_core:infused_gold", "gtoceum_core:mana_diamond",
+      "gtoceum_core:manasteel", "gtoceum_core:nether_ember", "gtoceum_core:perditio_crystal",
+      "gtoceum_core:salamander_crystal", "gtoceum_core:sourcegem", "gtoceum_core:sylph_crystal",
+      "gtoceum_core:thaumium", "gtoceum_core:undine_crystal", "gtoceum_core:starmetal"
+    ]
+  },
+  "minecraft_fiction": {
+    "special": ["gtceu:nether_quartz", "gtceu:redstone"]
+  },
+  "space_fiction": {
+    "special": ["gtoceum_core:calorite", "gtoceum_core:desh", "gtoceum_core:ostrum"]
+  },
+  "novelty_deposit": {
+    "special": ["gregtech_mineralogy:cheese"]
+  }
+}

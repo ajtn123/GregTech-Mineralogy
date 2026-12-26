@@ -1,0 +1,42 @@
+{
+  "layer": "gtceu:deepslate",
+  "dimension_filter": ["minecraft:overworld"],
+  "biomes": "#minecraft:is_overworld",
+  "weight": 40,
+  "cluster_size": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 28,
+    "max_inclusive": 40
+  },
+  "density": 0.32,
+  "height_range": {
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {"absolute": -48},
+      "max_inclusive": {"absolute": -10}
+    }
+  },
+  "discard_chance_on_air_exposure": 0,
+  "generator": {
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "lens",
+    "hosts": ["deepslate"],
+    "main": [{"block": "gtceu:lazurite", "weight": 35}, {"block": "gtceu:lapis", "weight": 35}],
+    "band": [
+      {"block": "gtceu:sodalite", "weight": 7},
+      {"block": "gtceu:calcite", "weight": 7},
+      {"block": "gregtech_mineralogy:diopside", "weight": 7},
+      {"block": "gtceu:pyrite", "weight": 6}
+    ],
+    "trace": [{"block": "gregtech_mineralogy:wollastonite", "weight": 3}]
+  },
+  "indicators": [
+    {
+      "type": "gtceu:surface",
+      "block": "gtceu:lazurite",
+      "density": 0.2,
+      "radius": 5,
+      "placement": "above"
+    }
+  ]
+}

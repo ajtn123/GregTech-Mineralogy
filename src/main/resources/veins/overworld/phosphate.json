@@ -1,0 +1,46 @@
+{
+  "layer": "gtceu:stone",
+  "dimension_filter": ["minecraft:overworld"],
+  "biomes": "#minecraft:is_overworld",
+  "weight": 52,
+  "cluster_size": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 28,
+    "max_inclusive": 40
+  },
+  "density": 0.43,
+  "height_range": {
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {"absolute": 18},
+      "max_inclusive": {"absolute": 58}
+    }
+  },
+  "discard_chance_on_air_exposure": 0,
+  "generator": {
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "pods",
+    "hosts": ["stone"],
+    "main": [
+      {"block": "gtceu:apatite", "weight": 35},
+      {"block": "gregtech_mineralogy:phosphorite", "weight": 35}
+    ],
+    "band": [
+      {"block": "gregtech_mineralogy:fluorapatite", "weight": 6},
+      {"block": "gregtech_mineralogy:wavellite", "weight": 6},
+      {"block": "gregtech_mineralogy:variscite", "weight": 5},
+      {"block": "gtceu:calcite", "weight": 5},
+      {"block": "gtceu:glauconite_sand", "weight": 5}
+    ],
+    "trace": [{"block": "gregtech_mineralogy:turquoise", "weight": 3}]
+  },
+  "indicators": [
+    {
+      "type": "gtceu:surface",
+      "block": "gtceu:apatite",
+      "density": 0.2,
+      "radius": 5,
+      "placement": "above"
+    }
+  ]
+}

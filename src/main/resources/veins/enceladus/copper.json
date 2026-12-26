@@ -1,60 +1,38 @@
 {
+  "layer": "gtoceum_core:enceladus",
+  "dimension_filter": ["stellaris_far_orbits:enceladus"],
+  "weight": 16,
   "cluster_size": {
     "type": "minecraft:uniform",
     "min_inclusive": 40,
     "max_inclusive": 52
   },
-  "density": 1.0,
-  "weight": 80,
-  "discard_chance_on_air_exposure": 0.0,
-  "layer": "gtoceum_core:enceladus",
-  "dimension_filter": [
-    "stellaris_far_orbits:enceladus"
-  ],
+  "density": 0.55,
   "height_range": {
     "height": {
       "type": "minecraft:uniform",
-      "min_inclusive": {
-        "absolute": -40
-      },
-      "max_inclusive": {
-        "absolute": 10
-      }
+      "min_inclusive": {"absolute": -28},
+      "max_inclusive": {"absolute": 12}
     }
   },
+  "discard_chance_on_air_exposure": 0,
   "generator": {
-    "min_y": -40,
-    "max_y": 10,
-    "type": "gtceu:veined",
-    "filler_block": {
-      "Name": "minecraft:air"
-    },
-    "ore_blocks": [
-      {
-        "block": "gtceu:chalcopyrite",
-        "weight": 5
-      },
-      {
-        "block": "gtceu:iron",
-        "weight": 2
-      },
-      {
-        "block": "gtceu:pyrite",
-        "weight": 2
-      },
-      {
-        "block": "gtceu:copper",
-        "weight": 2
-      }
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "fork",
+    "hosts": ["enceladus_stone"],
+    "main": [
+      {"block": "gtceu:copper", "weight": 24},
+      {"block": "gtceu:chalcopyrite", "weight": 23},
+      {"block": "gtceu:galena", "weight": 23}
     ],
-    "rare_blocks": [],
-    "veininess_threshold": 0.01,
-    "max_richness_threshold": 0.175,
-    "min_richness": 0.7,
-    "max_richness": 1.0,
-    "edge_roundoff_begin": 3,
-    "max_edge_roundoff": 0.1,
-    "rare_block_chance": 0.0
+    "band": [
+      {"block": "gtceu:pyrite", "weight": 6},
+      {"block": "gtceu:silver", "weight": 6},
+      {"block": "gtceu:lead", "weight": 5},
+      {"block": "gtceu:sphalerite", "weight": 5},
+      {"block": "gtceu:chalcocite", "weight": 5}
+    ],
+    "trace": [{"block": "gregtech_mineralogy:covellite", "weight": 3}]
   },
   "indicators": [
     {

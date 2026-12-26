@@ -7,22 +7,21 @@ import com.gregtechceu.gtceu.api.registry.registrate.GTRegistrate;
 import net.minecraft.core.Holder;
 
 import static com.gregtechceu.gtceu.api.data.chemical.material.info.MaterialIconSet.*;
-import static com.gregtechceu.gtceu.api.data.tag.TagPrefix.*;
+import static com.gregtechceu.gtceu.api.data.tag.TagPrefix.surfaceRock;
 
-/** Natural specimens without a dedicated processing chain or an assigned vein. */
+/** Visuals and item forms. Classification, processing ancestry and groups live in the mineral catalog. */
 record Specimens(GTRegistrate owner) {
     private static MaterialBuilder oreForms(MaterialBuilder builder, int color, Holder<MaterialIconSet> icon) {
-        // Limit ordinary ore blocks to stone and deepslate. Planetary hosts have their own allowlists.
-        return builder.ore().color(color).iconSet(icon).ignoredTagPrefixes(
-                oreGranite, oreDiorite, oreAndesite, oreRedGranite, oreMarble, oreTuff, oreSand, oreRedSand,
-                oreGravel, oreBasalt, oreNetherrack, oreBlackstone, oreEndstone, surfaceRock);
+        return builder.ore().color(color).iconSet(icon).ignoredTagPrefixes(surfaceRock);
     }
 
     private void dust(String id, int color, Holder<MaterialIconSet> icon) {
+        MineralCatalog.specimen(id);
         owner.material(id, builder -> oreForms(builder.dust(), color, icon));
     }
 
     private void gem(String id, int color, Holder<MaterialIconSet> icon) {
+        MineralCatalog.specimen(id);
         owner.material(id, builder -> oreForms(builder.gem(), color, icon));
     }
 
@@ -250,7 +249,6 @@ record Specimens(GTRegistrate owner) {
         gem("desert_rose", 0xd8a578, GEM_HORIZONTAL);
         gem("hokutolite", 0xc6ac84, GEM_HORIZONTAL);
         gem("selenite", 0xeffbff, GEM_VERTICAL);
-        gem("amber", 0xf59619, OPAL);
         gem("demantoid", 0x69da3f, DIAMOND);
         gem("peridot", 0xb5dc2c, GEM_HORIZONTAL);
         gem("tsavorite", 0x31c75b, EMERALD);
@@ -268,6 +266,9 @@ record Specimens(GTRegistrate owner) {
         gem("amazonite", 0x4bcbb4, OPAL);
         gem("moonstone", 0xb7d5ff, OPAL);
         gem("sunstone", 0xf79358, GEM_HORIZONTAL);
+
+        // Organic specimens
+        gem("amber", 0xf59619, OPAL);
 
         // Rocks & mixtures
         dust("chert", 0x786c60, FLINT);

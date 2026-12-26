@@ -1,0 +1,36 @@
+{
+  "layer": "gtoceum_core:moon",
+  "dimension_filter": ["stellaris:moon"],
+  "weight": 60,
+  "cluster_size": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 40,
+    "max_inclusive": 52
+  },
+  "density": 0.55,
+  "height_range": {
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {"absolute": 8},
+      "max_inclusive": {"absolute": 34}
+    }
+  },
+  "discard_chance_on_air_exposure": 0,
+  "generator": {
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "fork",
+    "hosts": ["moon_stone"],
+    "main": [{"block": "gtceu:uraninite", "weight": 44}, {"block": "gtceu:pitchblende", "weight": 37}],
+    "band": [{"block": "gtceu:pyrochlore", "weight": 7}, {"block": "gtceu:bastnasite", "weight": 10}],
+    "trace": [{"block": "gregtech_mineralogy:baddeleyite", "weight": 2}]
+  },
+  "indicators": [
+    {
+      "type": "gtceu:surface",
+      "block": "gtceu:uraninite",
+      "density": 0.2,
+      "radius": 5,
+      "placement": "above"
+    }
+  ]
+}

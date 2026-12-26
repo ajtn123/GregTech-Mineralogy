@@ -1,0 +1,42 @@
+{
+  "layer": "gtoceum_core:mars",
+  "dimension_filter": ["stellaris:mars"],
+  "weight": 10,
+  "cluster_size": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 28,
+    "max_inclusive": 40
+  },
+  "density": 0.32,
+  "height_range": {
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {"absolute": 14},
+      "max_inclusive": {"absolute": 50}
+    }
+  },
+  "discard_chance_on_air_exposure": 0,
+  "generator": {
+    "type": "gregtech_mineralogy:deposit",
+    "shape": "bar",
+    "hosts": ["mars_stone"],
+    "main": [{"block": "gtceu:saltpeter", "weight": 35}, {"block": "gtceu:electrotine", "weight": 35}],
+    "band": [
+      {"block": "gregtech_mineralogy:nitratine", "weight": 6},
+      {"block": "gregtech_mineralogy:atacamite", "weight": 6},
+      {"block": "gtceu:alunite", "weight": 5},
+      {"block": "gregtech_mineralogy:vanadinite", "weight": 5},
+      {"block": "gtceu:malachite", "weight": 5}
+    ],
+    "trace": [{"block": "gregtech_mineralogy:azurite", "weight": 3}]
+  },
+  "indicators": [
+    {
+      "type": "gtceu:surface",
+      "block": "gtceu:saltpeter",
+      "density": 0.2,
+      "radius": 5,
+      "placement": "above"
+    }
+  ]
+}
