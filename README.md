@@ -47,6 +47,14 @@ The 12 existing varieties such as Emerald and Ruby retain their own processing a
   Halite, Sylvite, Niter and Limonite. The [translations](src/main/resources/assets/gregtech_mineralogy/lang)
   include English and Simplified Chinese.
 
+## Resource packs
+
+[The artwork guide](RESOURCE_PACKS.md) covers mineral, family, group and host overrides. For example,
+put `ore.png` and `ore_2.png` under `assets/gregtech_mineralogy/textures/block/minerals/families/beryl/`
+to vary the ore pattern by position. A single `item/minerals/materials/red_beryl/gem_overlay.png`
+under the same textures root supplies a hand-painted Red Beryl gem. Every omitted form keeps its
+usual GT model. The selector and model tests run with `./gradlew test` without starting Minecraft.
+
 ## Ore blocks
 
 [compileMineralCatalog](gradle/catalog.gradle) runs during resource processing. It expands the hierarchy,

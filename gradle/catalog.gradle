@@ -44,6 +44,11 @@ def compileCatalog = tasks.register('compileMineralCatalog') {
                 }
             }
         }
+        // Resource packs and recipe tags use short material paths, including across mod namespaces.
+        def paths = minerals.keySet().collectEntries { id -> [(id): id.split(':')[1]] }
+        def duplicates = paths.groupBy { id, path -> path }.findAll { path, ids -> ids.size() > 1 }
+        if (duplicates) throw new GradleException("Ambiguous mineral paths: $duplicates")
+
         def families = new TreeMap()
         // Resolve descendants once, including intermediate parents such as Chalcedony and Agate.
         minerals.each { id, entry ->
@@ -55,6 +60,9 @@ def compileCatalog = tasks.register('compileMineralCatalog') {
                 if (children.containsKey(current)) families.computeIfAbsent(current) { new TreeSet() }.add(id)
                 current = minerals[current].parent
             }
+            // Keep the resource-pack search order available to external tools as well as the client.
+            entry.artwork = ['materials/' + paths[id]]
+            chain.findAll { children.containsKey(it) }.each { entry.artwork << 'families/' + paths[it] }
             // Existing GT/Core materials retain their dedicated processing routes.
             entry.processing = id.startsWith('gregtech_mineralogy:') && entry.parent ? chain.last() : id
         }
@@ -73,6 +81,14 @@ def compileCatalog = tasks.register('compileMineralCatalog') {
             return members
         }
         groups.keySet().each { name -> expanded[name] = expand(name, new LinkedHashSet()) }
+
+        // Prefer the smallest expanded group. Names break ties independently of source-file order.
+        expanded.keySet().toList().sort { a, b -> expanded[a].size() <=> expanded[b].size() ?: a <=> b }.each { name ->
+            expanded[name].each { minerals[it].artwork << 'groups/' + name }
+        }
+        minerals.values().each { entry ->
+            entry.artwork.addAll(['sections/' + entry.section, 'kinds/' + entry.kind, 'all'])
+        }
 
         def config = json.parse(new File(source, 'hosts.json'))
         def packs = json.parse(routes).packs
@@ -147,7 +163,7 @@ def compileCatalog = tasks.register('compileMineralCatalog') {
         // Retire stale tags on an incremental build after deleting a family.
         def tags = new File(dir, 'data/gregtech_mineralogy/tags/item')
         if (tags.isDirectory()) tags.deleteDir()
-        families.each { id, members -> writeTags('families', id.split(':')[1], members) }
+        families.each { id, members -> writeTags('families', paths[id], members) }
         expanded.each { name, members -> writeTags('groups', name, members) }
         writeJson('META-INF/mineralogy/catalog', [minerals: minerals, groups: expanded, families: families,
                 managed: config.managed, hosts: hosts, pockets: pockets])

@@ -23,6 +23,18 @@ repositories {
 
 dependencies {
     compileOnly "com.gregtechceu.gtceu:gtceu-${minecraft_version}:${gtceu_version}"
+
+    testImplementation 'com.google.code.gson:gson:2.13.2'
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.13.4'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.13.4'
+}
+
+tasks.named('test', Test) {
+    useJUnitPlatform()
+    maxParallelForks = 1
+    minHeapSize = '16m'
+    maxHeapSize = '64m'
+    jvmArgs '-XX:ActiveProcessorCount=1', '-XX:+UseSerialGC'
 }
 
 neoForge {

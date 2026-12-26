@@ -20,7 +20,12 @@ import java.util.Set;
 
 /** A classification can describe an existing GT/Core material without changing its processing. */
 public final class MineralCatalog {
-    public record Entry(String section, String kind, @Nullable String parent, String processing) {}
+    /** Artwork folders are ordered from the exact mineral to the catalog-wide fallback. */
+    public record Entry(String section, String kind, @Nullable String parent, String processing, List<String> artwork) {
+        public Entry {
+            artwork = List.copyOf(artwork);
+        }
+    }
 
     /** A possible collectible in the built-in catalog, separate from a guaranteed mineral band. */
     public record Pocket(String profile, String vein, int oneIn, int minBlocks, int maxBlocks) {}
