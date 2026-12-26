@@ -19,6 +19,7 @@
   "discard_chance_on_air_exposure": 0,
   "generator": {
     "type": "gregtech_mineralogy:deposit",
+    "district": true,
     "shape": "fork",
     "hosts": ["netherrack"],
     "main": [{"block": "gtceu:nether_quartz", "weight": 35}, {"block": "gtceu:quartzite", "weight": 35}],

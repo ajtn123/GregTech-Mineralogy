@@ -1,124 +1,33 @@
 {
   "managed": [
-    "stone", "granite", "diorite", "andesite", "red_granite", "marble", "deepslate", "tuff", "sand",
-    "red_sand", "gravel", "basalt", "netherrack", "blackstone", "endstone", "living_rock", "echo_slade",
-    "sculkstone", "moon_stone", "mars_stone", "venus_stone", "mercury_stone", "ceres_stone", "io_stone",
-    "ganymede_stone", "enceladus_stone", "titan_stone", "pluto_stone", "glacio_stone"
-  ],
-  "meteorites": {
-    "ceres_stone": [
-      "gregtech_mineralogy:wolframite", "gtceu:bastnasite", "gtceu:bentonite", "gtceu:cassiterite",
-      "gtceu:chalcopyrite", "gtceu:glauconite_sand", "gtceu:goethite", "gtceu:gold", "gtceu:grossular",
-      "gtceu:hematite", "gtceu:lithium", "gtceu:magnetite", "gtceu:malachite", "gtceu:monazite",
-      "gtceu:neodymium", "gtceu:olivine", "gtceu:pentlandite", "gtceu:pyrolusite", "gtceu:realgar",
-      "gtceu:scheelite", "gtceu:soapstone", "gtceu:spessartine", "gtceu:talc", "gtceu:tantalite",
-      "gtceu:yellow_limonite", "gtceu:zeolite", "gtoceum_core:ostrum"
-    ],
-    "mars_stone": [
-      "gregtech_mineralogy:phosphorite", "gregtech_mineralogy:wolframite", "gtceu:alunite", "gtceu:amethyst",
-      "gtceu:apatite", "gtceu:basaltic_mineral_sand", "gtceu:bornite", "gtceu:chalcopyrite", "gtceu:cooperite",
-      "gtceu:copper", "gtceu:diatomite", "gtceu:electrotine", "gtceu:fullers_earth", "gtceu:goethite",
-      "gtceu:gold", "gtceu:granitic_mineral_sand", "gtceu:gypsum", "gtceu:hematite", "gtceu:iron",
-      "gtceu:kyanite", "gtceu:lithium", "gtceu:magnetite", "gtceu:malachite", "gtceu:mica", "gtceu:opal",
-      "gtceu:palladium", "gtceu:platinum", "gtceu:pollucite", "gtceu:pyrite", "gtceu:pyrochlore",
-      "gtceu:red_garnet", "gtceu:saltpeter", "gtceu:scheelite", "gtceu:stibnite", "gtceu:tetrahedrite",
-      "gtceu:vanadium_magnetite", "gtceu:yellow_garnet", "gtceu:yellow_limonite"
-    ],
-    "moon_stone": [
-      "gregtech_mineralogy:cheese", "gtceu:aluminium", "gtceu:asbestos", "gtceu:bastnasite", "gtceu:bauxite",
-      "gtceu:cassiterite", "gtceu:cassiterite_sand", "gtceu:diatomite", "gtceu:garnet_sand",
-      "gtceu:glauconite_sand", "gtceu:gold", "gtceu:ilmenite", "gtceu:magnetite", "gtceu:monazite",
-      "gtceu:neodymium", "gtceu:pentlandite", "gtceu:pitchblende", "gtceu:soapstone", "gtceu:talc",
-      "gtceu:tin", "gtceu:uraninite", "gtceu:vanadium_magnetite"
-    ],
-    "stone": [
-      "gregtech_mineralogy:phosphorite", "gtceu:almandine", "gtceu:amethyst", "gtceu:apatite",
-      "gtceu:asbestos", "gtceu:basaltic_mineral_sand", "gtceu:bentonite", "gtceu:calcite", "gtceu:cassiterite",
-      "gtceu:cassiterite_sand", "gtceu:chalcopyrite", "gtceu:cinnabar", "gtceu:coal", "gtceu:cobaltite",
-      "gtceu:copper", "gtceu:diamond", "gtceu:diatomite", "gtceu:emerald", "gtceu:fullers_earth",
-      "gtceu:galena", "gtceu:garnet_sand", "gtceu:garnierite", "gtceu:glauconite_sand", "gtceu:goethite",
-      "gtceu:gold", "gtceu:granitic_mineral_sand", "gtceu:graphite", "gtceu:green_sapphire", "gtceu:grossular",
-      "gtceu:gypsum", "gtceu:hematite", "gtceu:iron", "gtceu:kyanite", "gtceu:lapis", "gtceu:lazurite",
-      "gtceu:lead", "gtceu:lepidolite", "gtceu:magnetite", "gtceu:malachite", "gtceu:mica", "gtceu:nickel",
-      "gtceu:oilsands", "gtceu:olivine", "gtceu:opal", "gtceu:pentlandite", "gtceu:pollucite", "gtceu:pyrite",
-      "gtceu:pyrochlore", "gtceu:pyrolusite", "gtceu:pyrope", "gtceu:realgar", "gtceu:red_garnet",
-      "gtceu:redstone", "gtceu:rock_salt", "gtceu:ruby", "gtceu:salt", "gtceu:sapphire", "gtceu:silver",
-      "gtceu:soapstone", "gtceu:sodalite", "gtceu:spessartine", "gtceu:spodumene", "gtceu:talc",
-      "gtceu:tantalite", "gtceu:tin", "gtceu:vanadium_magnetite", "gtceu:yellow_garnet",
-      "gtceu:yellow_limonite", "gtceu:zeolite", "gtoceum_core:gnome_crystal", "gtoceum_core:perditio_crystal",
-      "gtoceum_core:salamander_crystal", "gtoceum_core:sylph_crystal", "gtoceum_core:undine_crystal"
-    ],
-    "pluto_stone": [
-      "gregtech_mineralogy:phosphorite", "gtceu:amethyst", "gtceu:apatite", "gtceu:barite",
-      "gtceu:certus_quartz", "gtceu:galena", "gtceu:kyanite", "gtceu:lead", "gtceu:mica", "gtceu:naquadah",
-      "gtceu:opal", "gtceu:pitchblende", "gtceu:plutonium_239", "gtceu:pollucite", "gtceu:pyrochlore",
-      "gtceu:pyrolusite", "gtceu:quartzite", "gtceu:red_garnet", "gtceu:silver", "gtceu:tantalite",
-      "gtceu:tungsten", "gtceu:uraninite", "gtceu:yellow_garnet", "gtoceum_core:zircon"
-    ],
-    "titan_stone": [
-      "gregtech_mineralogy:phosphorite", "gtceu:almandine", "gtceu:apatite", "gtceu:asbestos",
-      "gtceu:cassiterite_sand", "gtceu:chromite", "gtceu:copper", "gtceu:diatomite", "gtceu:garnet_sand",
-      "gtceu:goethite", "gtceu:green_sapphire", "gtceu:hematite", "gtceu:magnesite", "gtceu:magnetite",
-      "gtceu:malachite", "gtceu:pitchblende", "gtceu:pyrochlore", "gtceu:pyrope", "gtceu:sapphire",
-      "gtceu:stibnite", "gtceu:tetrahedrite", "gtceu:uraninite", "gtceu:vanadium_magnetite",
-      "gtceu:yellow_limonite", "gtoceum_core:desh"
-    ],
-    "deepslate": [
-      "gtceu:almandine", "gtceu:alunite", "gtceu:barite", "gtceu:beryllium", "gtceu:blue_topaz",
-      "gtceu:bornite", "gtceu:calcite", "gtceu:certus_quartz", "gtceu:chalcocite", "gtceu:chalcopyrite",
-      "gtceu:coal", "gtceu:cobaltite", "gtceu:copper", "gtceu:diamond", "gtceu:diatomite", "gtceu:electrotine",
-      "gtceu:emerald", "gtceu:garnierite", "gtceu:gold", "gtceu:green_sapphire", "gtceu:grossular",
-      "gtceu:iron", "gtceu:lapis", "gtceu:lazurite", "gtceu:lepidolite", "gtceu:molybdenite",
-      "gtceu:molybdenum", "gtceu:nether_quartz", "gtceu:nickel", "gtceu:pentlandite", "gtceu:powellite",
-      "gtceu:pyrite", "gtceu:pyrolusite", "gtceu:pyrope", "gtceu:quartzite", "gtceu:rock_salt", "gtceu:salt",
-      "gtceu:saltpeter", "gtceu:sapphire", "gtceu:sodalite", "gtceu:spessartine", "gtceu:sphalerite",
-      "gtceu:spodumene", "gtceu:stibnite", "gtceu:sulfur", "gtceu:tantalite", "gtceu:tetrahedrite",
-      "gtceu:topaz", "gtceu:wulfenite"
-    ],
-    "enceladus_stone": [
-      "gtceu:blue_topaz", "gtceu:bornite", "gtceu:chalcocite", "gtceu:chalcopyrite", "gtceu:cinnabar",
-      "gtceu:cooperite", "gtceu:copper", "gtceu:galena", "gtceu:ilmenite", "gtceu:iron", "gtceu:lead",
-      "gtceu:molybdenite", "gtceu:molybdenum", "gtceu:palladium", "gtceu:platinum", "gtceu:powellite",
-      "gtceu:pyrite", "gtceu:redstone", "gtceu:ruby", "gtceu:silver", "gtceu:titanium", "gtceu:topaz",
-      "gtceu:wulfenite"
-    ],
-    "ganymede_stone": [
-      "gtceu:aluminium", "gtceu:bauxite", "gtceu:beryllium", "gtceu:cassiterite", "gtceu:chalcopyrite",
-      "gtceu:cobaltite", "gtceu:emerald", "gtceu:garnierite", "gtceu:glauconite_sand", "gtceu:ilmenite",
-      "gtceu:kyanite", "gtceu:mica", "gtceu:nickel", "gtceu:pentlandite", "gtceu:pollucite", "gtceu:realgar",
-      "gtceu:soapstone", "gtceu:talc", "gtceu:tin", "gtceu:zeolite"
-    ],
-    "io_stone": [
-      "gtceu:basaltic_mineral_sand", "gtceu:bentonite", "gtceu:coal", "gtceu:cooperite", "gtceu:diamond",
-      "gtceu:fullers_earth", "gtceu:glauconite_sand", "gtceu:goethite", "gtceu:granitic_mineral_sand",
-      "gtceu:graphite", "gtceu:gypsum", "gtceu:hematite", "gtceu:magnetite", "gtceu:malachite",
-      "gtceu:molybdenite", "gtceu:molybdenum", "gtceu:naquadah", "gtceu:olivine", "gtceu:plutonium_239",
-      "gtceu:powellite", "gtceu:pyrite", "gtceu:sphalerite", "gtceu:sulfur", "gtceu:trona", "gtceu:wulfenite",
-      "gtceu:yellow_limonite", "gtoceum_core:celestine"
-    ],
-    "mercury_stone": [
-      "gtceu:alunite", "gtceu:blue_topaz", "gtceu:bornite", "gtceu:cassiterite", "gtceu:chalcocite",
-      "gtceu:chalcopyrite", "gtceu:cobalt", "gtceu:cobaltite", "gtceu:cooperite", "gtceu:diatomite",
-      "gtceu:electrotine", "gtceu:garnierite", "gtceu:grossular", "gtceu:nickel", "gtceu:palladium",
-      "gtceu:pentlandite", "gtceu:platinum", "gtceu:pyrochlore", "gtceu:pyrolusite", "gtceu:realgar",
-      "gtceu:saltpeter", "gtceu:spessartine", "gtceu:tantalite", "gtceu:topaz", "gtceu:zeolite",
-      "gtoceum_core:calorite"
-    ],
-    "netherrack": [
-      "gtceu:alunite", "gtceu:barite", "gtceu:beryllium", "gtceu:blue_topaz", "gtceu:bornite",
-      "gtceu:certus_quartz", "gtceu:chalcocite", "gtceu:cinnabar", "gtceu:copper", "gtceu:diatomite",
-      "gtceu:electrotine", "gtceu:emerald", "gtceu:goethite", "gtceu:gold", "gtceu:grossular",
-      "gtceu:hematite", "gtceu:molybdenite", "gtceu:molybdenum", "gtceu:nether_quartz", "gtceu:powellite",
-      "gtceu:pyrite", "gtceu:pyrolusite", "gtceu:quartzite", "gtceu:redstone", "gtceu:ruby", "gtceu:saltpeter",
-      "gtceu:spessartine", "gtceu:sphalerite", "gtceu:stibnite", "gtceu:sulfur", "gtceu:tantalite",
-      "gtceu:tetrahedrite", "gtceu:topaz", "gtceu:wulfenite", "gtceu:yellow_limonite"
-    ],
-    "venus_stone": [
-      "gtceu:bentonite", "gtceu:chromite", "gtceu:coal", "gtceu:diamond", "gtceu:galena",
-      "gtceu:glauconite_sand", "gtceu:goethite", "gtceu:gold", "gtceu:graphite", "gtceu:hematite",
-      "gtceu:lead", "gtceu:magnesite", "gtceu:magnetite", "gtceu:molybdenite", "gtceu:molybdenum",
-      "gtceu:olivine", "gtceu:powellite", "gtceu:pyrite", "gtceu:silver", "gtceu:sphalerite", "gtceu:sulfur",
-      "gtceu:vanadium_magnetite", "gtceu:wulfenite", "gtceu:yellow_limonite", "gtoceum_core:desh"
-    ]
-  }
+    "stone",
+    "granite",
+    "diorite",
+    "andesite",
+    "red_granite",
+    "marble",
+    "deepslate",
+    "tuff",
+    "sand",
+    "red_sand",
+    "gravel",
+    "basalt",
+    "netherrack",
+    "blackstone",
+    "endstone",
+    "living_rock",
+    "echo_slade",
+    "sculkstone",
+    "moon_stone",
+    "mars_stone",
+    "venus_stone",
+    "mercury_stone",
+    "ceres_stone",
+    "io_stone",
+    "ganymede_stone",
+    "enceladus_stone",
+    "titan_stone",
+    "pluto_stone",
+    "glacio_stone"
+  ]
 }

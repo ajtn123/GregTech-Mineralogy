@@ -18,6 +18,7 @@
   "discard_chance_on_air_exposure": 0,
   "generator": {
     "type": "gregtech_mineralogy:deposit",
+    "district": true,
     "shape": "bed",
     "hosts": ["mars_stone"],
     "main": [{"block": "gtceu:hematite", "weight": 35}, {"block": "gtceu:goethite", "weight": 35}],

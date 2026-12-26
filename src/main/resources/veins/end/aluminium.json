@@ -19,6 +19,7 @@
   "discard_chance_on_air_exposure": 0,
   "generator": {
     "type": "gregtech_mineralogy:deposit",
+    "district": true,
     "shape": "bed",
     "hosts": ["endstone"],
     "main": [{"block": "gtceu:bauxite", "weight": 35}, {"block": "gtceu:ilmenite", "weight": 35}],

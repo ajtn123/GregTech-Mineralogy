@@ -31,6 +31,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.function.IntFunction;
+import java.util.function.Predicate;
 import java.util.stream.Stream;
 
 /** Each layer gets one weighted draw unless the pack explicitly groups several layers into a single pool. */
@@ -117,25 +118,31 @@ public final class VeinPools {
                 .filter(Objects::nonNull).map(WeightedVein::vein);
     }
 
-    static Stream<Selection> placements(WorldGenLevel level, ChunkPos chunk, BlockPos center,
-                                       List<IWorldGenLayer> layers, RandomSource gridRandom) {
+    /** Sample the same climate at the deposit centre for grid veins, districts and satellite leads. */
+    static List<WeightedVein> options(WorldGenLevel level, BlockPos origin, Predicate<WeightedVein> eligible) {
         var dimension = level.getLevel().dimension();
         int baseY = dimension == Level.NETHER || dimension == Level.END ? 48 :
                 dimension.identifier().getPath().equals("moon") ? 96 : 80;
+        var samples = new HashMap<Integer, Holder<Biome>>();
+        IntFunction<Holder<Biome>> sample = y -> samples.computeIfAbsent(y, height -> level.getUncachedNoiseBiome(
+                QuartPos.fromBlock(origin.getX()), QuartPos.fromBlock(height), QuartPos.fromBlock(origin.getZ())));
+        var candidates = WorldGeneratorUtils.getCachedBiomeVeins(level.getLevel(), () -> sample.apply(baseY));
+        var options = candidates.stream().filter(eligible).toList();
+        if (options.stream().anyMatch(v -> v.vein().value().veinGenerator() instanceof DepositGenerator deposit &&
+                deposit.region().isPresent())) {
+            return regionalWeights(options, y -> sample.apply(y).getKey().identifier());
+        }
+        return options;
+    }
+
+    static Stream<Selection> placements(WorldGenLevel level, ChunkPos chunk, BlockPos center,
+                                       List<IWorldGenLayer> layers, RandomSource gridRandom) {
         long seed = gridRandom.nextLong();
         return pools(layers).map(name -> {
             // One independent offset per pool. Selection and placement use exactly the same X/Z.
             var random = new XoroshiroRandomSource(seed ^ name.hashCode());
             var origin = OreVeinUtil.getVeinCenter(chunk, random).orElse(center);
-            var samples = new HashMap<Integer, Holder<Biome>>();
-            IntFunction<Holder<Biome>> sample = y -> samples.computeIfAbsent(y, height -> level.getUncachedNoiseBiome(
-                    QuartPos.fromBlock(origin.getX()), QuartPos.fromBlock(height), QuartPos.fromBlock(origin.getZ())));
-            var candidates = WorldGeneratorUtils.getCachedBiomeVeins(level.getLevel(), () -> sample.apply(baseY));
-            var options = poolMembers(name, candidates);
-            if (options.stream().anyMatch(v -> v.vein().value().veinGenerator() instanceof DepositGenerator deposit &&
-                    deposit.region().isPresent())) {
-                options = regionalWeights(options, y -> sample.apply(y).getKey().identifier());
-            }
+            var options = options(level, origin, entry -> pool(entry.vein().value().layer()).equals(name));
             var selected = GTUtil.getRandomItem(random, options);
             return selected == null ? null : new Selection(selected.vein(), origin, random);
         }).filter(Objects::nonNull);

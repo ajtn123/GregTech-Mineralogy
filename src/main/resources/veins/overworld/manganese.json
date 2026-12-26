@@ -19,6 +19,7 @@
   "discard_chance_on_air_exposure": 0,
   "generator": {
     "type": "gregtech_mineralogy:deposit",
+    "district": true,
     "shape": "fold",
     "hosts": ["deepslate"],
     "main": [{"block": "gtceu:pyrolusite", "weight": 35}, {"block": "gtceu:grossular", "weight": 35}],

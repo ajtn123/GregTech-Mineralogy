@@ -23,6 +23,8 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.ChunkAccess;
+import net.minecraft.world.level.chunk.ChunkGenerator;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -81,6 +83,11 @@ public final class MineralogyAddon extends OreGenerationProvider implements IGTA
     }
 
     @Override
+    public ChunkOres beginChunk(WorldGenLevel level, ChunkGenerator generator, ChunkAccess chunk) {
+        return new OreDistricts(level, generator, chunk);
+    }
+
+    @Override
     public Stream<Block> oreBlocks(GTOreDefinition vein, Material material) {
         var generator = vein.veinGenerator();
         List<String> hosts;
@@ -97,6 +104,9 @@ public final class MineralogyAddon extends OreGenerationProvider implements IGTA
     public List<Component> veinHints(GTOreDefinition vein) {
         var hints = new ArrayList<Component>();
         if (vein.veinGenerator() instanceof DepositGenerator deposit) {
+            if (deposit.bulkWeight() > 0 && !VeinPools.restricted(vein)) {
+                hints.add(Component.translatable("mineralogy.district"));
+            }
             deposit.hint().ifPresent(key -> hints.add(Component.translatable(key)));
             deposit.pocket().ifPresent(p -> hints.add(Component.translatable("mineralogy.pocket",
                     p.block().getLocalizedOreName(), p.oneIn(), p.minBlocks(), p.maxBlocks())));

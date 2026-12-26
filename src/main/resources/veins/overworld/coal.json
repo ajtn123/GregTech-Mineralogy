@@ -19,6 +19,7 @@
   "discard_chance_on_air_exposure": 0,
   "generator": {
     "type": "gregtech_mineralogy:deposit",
+    "district": true,
     "shape": "bed",
     "hosts": ["stone"],
     "main": [{"block": "gtceu:coal", "weight": 89}],
@@ -26,9 +27,10 @@
       {"block": "gregtech_mineralogy:chert", "weight": 2},
       {"block": "gregtech_mineralogy:chalcedony", "weight": 2},
       {"block": "gregtech_mineralogy:milky_quartz", "weight": 2},
-      {"block": "gregtech_mineralogy:siderite", "weight": 3}
+      {"block": "gregtech_mineralogy:siderite", "weight": 2}
     ],
     "trace": [
+      {"block": "gtoceum_core:jasper", "without_core": "gregtech_mineralogy:siderite", "weight": 1},
       {"block": "gregtech_mineralogy:carnelian", "weight": 1},
       {"block": "gregtech_mineralogy:agate", "weight": 1}
     ]

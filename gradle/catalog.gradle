@@ -99,7 +99,6 @@ def compileCatalog = tasks.register('compileMineralCatalog') {
                 throw new GradleException("Unknown ore pair $host / $material")
             hosts.computeIfAbsent(profile) { new TreeMap() }.computeIfAbsent(host) { new TreeSet() }.add(material)
         }
-        config.meteorites.each { host, ids -> ids.each { includeOre('stellaris', host, it) } }
         def profile = { id ->
             packs.find { key, roots -> roots.any { id == it || id.startsWith(it + '/') } }?.key ?: 'base'
         }

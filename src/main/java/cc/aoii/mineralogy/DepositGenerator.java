@@ -37,11 +37,12 @@ final class DepositGenerator extends VeinGenerator {
             DepositOre.CODEC.listOf(0, 64).optionalFieldOf("trace", List.of()).forGetter(g -> g.trace),
             Region.CODEC.optionalFieldOf("region").forGetter(DepositGenerator::region),
             GemPocket.CODEC.optionalFieldOf("pocket").forGetter(DepositGenerator::pocket),
-            Codec.STRING.optionalFieldOf("hint").forGetter(DepositGenerator::hint))
+            Codec.STRING.optionalFieldOf("hint").forGetter(DepositGenerator::hint),
+            Codec.BOOL.optionalFieldOf("district", false).forGetter(g -> g.district))
             .apply(instance, DepositGenerator::new));
     static final VeinGeneratorType<DepositGenerator> TYPE = new VeinGeneratorType<>(CODEC,
             () -> new DepositGenerator(OreBody.Shape.LENS, List.of(), List.of(), List.of(), List.of(),
-                    Optional.empty(), Optional.empty(), Optional.empty()));
+                    Optional.empty(), Optional.empty(), Optional.empty(), false));
 
     private final OreBody.Shape shape;
     private final List<String> hosts;
@@ -50,10 +51,13 @@ final class DepositGenerator extends VeinGenerator {
     private final Optional<GemPocket> pocket;
     private final Optional<String> hint;
     private final int total, traceStart;
+    private final boolean district;
+    private final List<DepositOre> bulk;
+    private final int bulkWeight;
 
     private DepositGenerator(OreBody.Shape shape, List<String> hosts, List<DepositOre> main, List<DepositOre> band,
                              List<DepositOre> trace, Optional<Region> region, Optional<GemPocket> pocket,
-                             Optional<String> hint) {
+                             Optional<String> hint, boolean district) {
         this.shape = shape;
         this.hosts = hosts;
         this.main = main;
@@ -62,9 +66,26 @@ final class DepositGenerator extends VeinGenerator {
         this.region = region;
         this.pocket = pocket;
         this.hint = hint;
+        this.district = district;
+        // Regional tonnage comes from the same industrial bands. No collectible, trace or native rule is multiplied.
+        this.bulk = !district ? List.of() : Stream.concat(main.stream(), band.stream())
+                .filter(ore -> ore.block().right().filter(m -> !MineralCatalog.isCollectible(m)).isPresent()).toList();
+        this.bulkWeight = bulk.stream().mapToInt(DepositOre::weight).sum();
         this.palette = Stream.of(main, band, trace).flatMap(List::stream).toList();
         this.total = palette.stream().mapToInt(DepositOre::weight).sum();
         this.traceStart = total - trace.stream().mapToInt(DepositOre::weight).sum();
+    }
+
+    int bulkWeight() {
+        return bulkWeight;
+    }
+
+    DepositOre bulkOre(int ticket) {
+        for (var ore : bulk) {
+            ticket -= ore.weight();
+            if (ticket < 0) return ore;
+        }
+        throw new IllegalArgumentException("Invalid district weight");
     }
 
     List<String> hosts() {
@@ -86,7 +107,7 @@ final class DepositGenerator extends VeinGenerator {
     // The ordinary palette has weights. Collectible pockets have separate odds in the vein hints.
     @Override
     public List<VeinEntry> getAllEntries() {
-        return palette.stream().flatMap(DepositOre::entries).toList();
+        return DepositOre.combined(palette.stream().flatMap(DepositOre::entries));
     }
 
     @Override

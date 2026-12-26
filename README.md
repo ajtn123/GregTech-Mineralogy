@@ -60,7 +60,7 @@ usual GT model. The selector and model tests run with `./gradlew test` without s
 [compileMineralCatalog](gradle/catalog.gradle) runs during resource processing. It expands the hierarchy,
 writes the gem tags and computes the rock and mineral pairs needed by each built-in pack. It reads the
 [vein definitions](src/main/resources/veins), [feature configurations](src/main/resources/deposits) and
-[managed hosts and meteorite palette inventory](src/main/catalog/hosts.json).
+[managed hosts](src/main/catalog/hosts.json). Meteorite recipes select from those existing forms.
 
 The ore provider freezes the active inventory after material registration, before Minecraft loads world
 data. GT8 creates the selected blocks, items, models, loot, tags and processing recipes. Established
@@ -100,6 +100,24 @@ Unlisted files go into the base addon.
   including its height distribution, size, density and target blocks. The lunar draw weights iron,
   titanium and desh at 16, 10 and 6.
 - [Naquadah in the End](src/main/resources/veins/end/naquadah.json) uses GT's centered cuboid option.
+
+### Industrial deposits
+
+Set `generator.district` to `true` on a shaped deposit to let it form a larger occurrence in addition
+to its grid veins. The full pack enables this on 55 definitions in 16 worlds. [OreDistricts](src/main/java/cc/aoii/mineralogy/OreDistricts.java)
+selects an eligible vein using its dimension, biome, regional weights, height and hosts. Only industrial
+materials from `main` and `band` participate. Trace entries, explicit native block rules, specimens,
+pockets and region-exclusive definitions remain confined to their existing sources.
+
+Each 768 × 768 cell has one deterministic roll. An empty roll takes 32%, a large deposit 52%, a giant
+14% and a supergiant 2%. Their horizontal radii are 48 × 36, 100 × 76 and 188 × 144 blocks. The folded
+bed fits inside its cell. A chunk evaluates only its own columns. Unsuitable rock, caves and absent
+definitions can leave a predicted site empty.
+
+[OreStrata](src/main/java/cc/aoii/mineralogy/OreStrata.java) saves one count per productive Y level in
+a server-side chunk attachment. It records successful GT placements at formation and omits collectibles.
+The host pack uses these counts for estimates and scans live blocks for surveys and mining. The two
+estimates can differ after a player works a vein.
 
 ### Collectible pockets
 

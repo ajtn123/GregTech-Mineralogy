@@ -2,7 +2,7 @@
 // Adapted from GregTech Odyssey's GTOCore-Main at 4c4e354d2287be04f1f9ebe92234f104ac60ba3c.
 // Source: src/main/java/com/gtocore/common/worldgen/feature/MeteoriteFeature.java
 // Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
-// Changes: Select a palette through the host mod, use radii 3 to 8 and attach one metal nodule.
+// Changes: Use the active ritual palettes and shell boundaries, radii 3 to 8 and one metal nodule.
 package cc.aoii.mineralogy.gto;
 
 import net.minecraft.core.BlockPos;
@@ -56,19 +56,18 @@ public final class MeteoriteFeature extends Feature<DepositConfig> {
         Block[] blocks = type.blocks();
         int[] weights = type.weights();
         int model = type.model();
-        double progress = (double) shell / radius;
         BlockState shellState = null;
         int layerStart = 0;
         int layerCount = 0;
         int layerWeight = 0;
 
         if (model == 1) {
-            shellState = getFixedBlock(blocks, weights, type.totalWeight(), progress);
+            shellState = getFixedBlock(blocks, weights, type.totalWeight(), (double) (shell - 1) / radius);
         } else if (model == 2) {
             shellState = getRandomBlock(blocks, weights, 0, blocks.length, type.totalWeight(), random);
         } else if (model == 3 || model == 4) {
             // Layers store block counts, radial weights, per-layer block weights, then both totals.
-            int layerIndex = getLayerIndex(type.layer(), progress);
+            int layerIndex = getLayerIndex(type.layer(), shell, radius);
             if (layerIndex >= 0) {
                 int[] layers = type.layer();
                 int totalLayers = layers[layers.length - 2];
@@ -163,7 +162,7 @@ public final class MeteoriteFeature extends Feature<DepositConfig> {
         return blocks[blocks.length - 1].defaultBlockState();
     }
 
-    private static int getLayerIndex(int[] layers, double progress) {
+    private static int getLayerIndex(int[] layers, int shell, int radius) {
         if (layers.length < 5) return -1;
 
         int totalLayers = layers[layers.length - 2];
@@ -172,11 +171,11 @@ public final class MeteoriteFeature extends Feature<DepositConfig> {
         int distributionTotal = layers[layers.length - 1];
         if (distributionTotal <= 0) return -1;
 
-        int selected = (int) (distributionTotal * progress);
+        long selected = (long) distributionTotal * shell;
         int accumulated = 0;
         for (int i = 0; i < totalLayers; i++) {
             accumulated += layers[totalLayers + i];
-            if (selected <= accumulated) return i;
+            if (selected <= (long) accumulated * radius) return i;
         }
         return totalLayers - 1;
     }

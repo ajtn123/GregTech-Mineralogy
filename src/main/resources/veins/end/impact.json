@@ -29,9 +29,12 @@
       {"block": "gregtech_mineralogy:coesite", "weight": 7},
       {"block": "gregtech_mineralogy:quartz", "weight": 7},
       {"block": "gtceu:chromite", "weight": 7},
-      {"block": "gtceu:iron", "weight": 6}
+      {"block": "gtceu:iron", "weight": 4}
     ],
-    "trace": [{"block": "gregtech_mineralogy:carbonado", "weight": 3}],
+    "trace": [
+      {"block": "gtoceum_core:enderium", "without_core": "gtceu:iron", "weight": 2},
+      {"block": "gregtech_mineralogy:carbonado", "weight": 3}
+    ],
     "region": {
       "y": 48,
       "biomes": ["minecraft:end_highlands"],

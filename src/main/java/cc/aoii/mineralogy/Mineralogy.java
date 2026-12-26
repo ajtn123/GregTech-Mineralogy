@@ -21,6 +21,7 @@ public final class Mineralogy {
     public Mineralogy(IEventBus bus) {
         Minerals.register(bus);
         NativeLayer.register(bus);
+        OreStrata.register(bus);
         if (VeinPack.STELLARIS.enabled()) MoonCheese.register(bus);
 
         var generators = DeferredRegister.<VeinGeneratorType<?>>create(GTRegistries.Keys.VEIN_GENERATOR, ID);

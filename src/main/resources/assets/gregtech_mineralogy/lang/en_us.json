@@ -231,6 +231,7 @@
   "mineralogy.kind.organic": "Organic gemstone",
   "mineralogy.kind.rocks": "Rock",
   "mineralogy.pocket": "Rare %1$s pocket · 1 in %2$s deposits · %3$s–%4$s blocks",
+  "mineralogy.district": "Can form large deposits. Trace minerals and collectibles occur only in ordinary veins.",
   "mineralogy.region.boost": "More common at Y %s (+%s weight) in",
   "mineralogy.region.only": "Requires a biome at Y %s",
   "mineralogy.refines": "Refines to %s",

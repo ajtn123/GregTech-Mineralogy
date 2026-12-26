@@ -22,7 +22,7 @@
     "hosts": ["living_rock"],
     "main": [
       {"block": "gtoceum_core:gaia_core", "weight": 35},
-      {"block": "gtoceum_core:thaumium", "weight": 35}
+      {"block": "gtoceum_core:thaumium", "weight": 33}
     ],
     "band": [
       {"block": "gtoceum_core:nether_ember", "weight": 6},
@@ -32,6 +32,7 @@
       {"block": "gregtech_mineralogy:epidote", "weight": 5}
     ],
     "trace": [
+      {"block": "gtoceum_core:orichalcum", "weight": 2},
       {"block": "gregtech_mineralogy:tanzanite", "weight": 2},
       {"block": "gregtech_mineralogy:demantoid", "weight": 1}
     ]

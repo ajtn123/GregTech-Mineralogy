@@ -19,6 +19,7 @@
   "discard_chance_on_air_exposure": 0,
   "generator": {
     "type": "gregtech_mineralogy:deposit",
+    "district": true,
     "shape": "lens",
     "hosts": ["endstone"],
     "main": [{"block": "gtceu:cooperite", "weight": 30}, {"block": "gtceu:platinum", "weight": 28}],

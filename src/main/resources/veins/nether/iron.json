@@ -19,6 +19,7 @@
   "discard_chance_on_air_exposure": 0,
   "generator": {
     "type": "gregtech_mineralogy:deposit",
+    "district": true,
     "shape": "bed",
     "hosts": ["netherrack"],
     "main": [{"block": "gtceu:hematite", "weight": 35}, {"block": "gtceu:pyrolusite", "weight": 35}],

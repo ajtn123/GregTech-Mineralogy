@@ -18,12 +18,13 @@
   "discard_chance_on_air_exposure": 0,
   "generator": {
     "type": "gregtech_mineralogy:deposit",
+    "district": true,
     "shape": "vug",
     "hosts": ["living_rock"],
     "main": [
       {"block": "gtoceum_core:dragonstone", "weight": 24},
       {"block": "gtoceum_core:elementium", "weight": 23},
-      {"block": "gtoceum_core:infused_gold", "weight": 23}
+      {"block": "gtoceum_core:infused_gold", "weight": 21}
     ],
     "band": [
       {"block": "gregtech_mineralogy:aquamarine", "weight": 6},
@@ -32,7 +33,10 @@
       {"block": "gregtech_mineralogy:beryl", "weight": 5},
       {"block": "gtceu:emerald", "weight": 5}
     ],
-    "trace": [{"block": "gregtech_mineralogy:alexandrite", "weight": 3}]
+    "trace": [
+      {"block": "gtoceum_core:mithril", "weight": 2},
+      {"block": "gregtech_mineralogy:alexandrite", "weight": 3}
+    ]
   },
   "indicators": [
     {

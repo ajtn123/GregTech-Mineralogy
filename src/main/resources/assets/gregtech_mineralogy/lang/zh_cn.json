@@ -231,6 +231,7 @@
   "mineralogy.kind.organic": "有机宝石",
   "mineralogy.kind.rocks": "岩石",
   "mineralogy.pocket": "稀有%1$s晶簇 · 每 %2$s 处矿床约一处 · %3$s–%4$s 块",
+  "mineralogy.district": "可形成大型矿床。微量矿物和收藏矿物仅见于普通矿脉。",
   "mineralogy.region.boost": "Y=%s 处为以下生物群系时，权重增加 %s",
   "mineralogy.region.only": "Y=%s 处须为以下生物群系之一",
   "mineralogy.refines": "精炼得到%s",

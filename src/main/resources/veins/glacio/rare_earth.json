@@ -18,16 +18,20 @@
   "discard_chance_on_air_exposure": 0,
   "generator": {
     "type": "gregtech_mineralogy:deposit",
+    "district": true,
     "shape": "pods",
     "hosts": ["glacio_stone"],
-    "main": [{"block": "gtceu:monazite", "weight": 35}, {"block": "gtceu:bastnasite", "weight": 35}],
+    "main": [{"block": "gtceu:monazite", "weight": 34}, {"block": "gtceu:bastnasite", "weight": 34}],
     "band": [
       {"block": "gtceu:neodymium", "weight": 7},
       {"block": "gregtech_mineralogy:xenotime_y", "weight": 7},
       {"block": "gtceu:garnet_sand", "weight": 7},
       {"block": "gtoceum_core:zircon", "weight": 6}
     ],
-    "trace": [{"block": "gregtech_mineralogy:allanite_ce", "weight": 3}]
+    "trace": [
+      {"block": "gtoceum_core:force", "weight": 2},
+      {"block": "gregtech_mineralogy:allanite_ce", "weight": 3}
+    ]
   },
   "indicators": [
     {

@@ -9,6 +9,7 @@ import com.gregtechceu.gtceu.api.registry.GTRegistries;
 import com.gregtechceu.gtceu.common.data.GTMaterialBlocks;
 import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
@@ -16,6 +17,7 @@ import net.minecraft.world.level.chunk.BulkSectionAccess;
 import net.minecraft.world.level.chunk.LevelChunkSection;
 import net.minecraft.world.level.levelgen.XoroshiroRandomSource;
 import net.minecraft.world.level.levelgen.feature.configurations.OreConfiguration.TargetBlockState;
+import net.neoforged.fml.ModList;
 
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -24,12 +26,19 @@ import java.util.stream.Stream;
 /** A weighted GT material or an ordered set of native replacement rules. */
 record DepositOre(Either<List<TargetBlockState>, Material> block, int weight, int minY, int maxY) {
     static final Codec<DepositOre> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-            Codec.either(TargetBlockState.CODEC.listOf(1, 64), GTRegistries.MATERIALS.byNameCodec())
-                    .fieldOf("block").forGetter(DepositOre::block),
+            target().forGetter(DepositOre::block),
             Codec.intRange(1, 10000).fieldOf("weight").forGetter(DepositOre::weight),
             Codec.INT.optionalFieldOf("min_y", Integer.MIN_VALUE).forGetter(DepositOre::minY),
             Codec.INT.optionalFieldOf("max_y", Integer.MAX_VALUE).forGetter(DepositOre::maxY))
             .apply(instance, DepositOre::new));
+
+    // A Core trace can split an existing band without changing the standalone deposit's weight or positions.
+    private static MapCodec<Either<List<TargetBlockState>, Material>> target() {
+        var target = Codec.either(TargetBlockState.CODEC.listOf(1, 64), GTRegistries.MATERIALS.byNameCodec());
+        var block = target.fieldOf("block");
+        if (ModList.get().isLoaded("gtoceum_core")) return block;
+        return Codec.mapEither(target.fieldOf("without_core"), block).xmap(Either::unwrap, value -> Either.right(value));
+    }
 
     Stream<VeinGenerator.VeinEntry> entries() {
         return VeinGenerator.mapTarget(block, weight).distinct();

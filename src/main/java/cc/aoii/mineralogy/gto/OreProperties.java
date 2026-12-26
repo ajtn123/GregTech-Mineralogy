@@ -3,8 +3,12 @@
 // Keep GT8's existing ore properties and apply the original byproducts through its holder API. See NOTICE.md.
 package cc.aoii.mineralogy.gto;
 
+import cc.aoii.mineralogy.Mineralogy;
 import com.gregtechceu.gtceu.api.data.chemical.material.properties.OreProperty;
+import com.gregtechceu.gtceu.api.registry.GTRegistries;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.MaterialRegistryEntry;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 
 import static com.gregtechceu.gtceu.api.data.chemical.material.properties.PropertyKey.ORE;
 import static com.gregtechceu.gtceu.common.data.GTMaterials.*;
@@ -18,6 +22,12 @@ public final class OreProperties {
         return material.getPropertyOrThrow(ORE);
     }
 
+    private static OreProperty specimen(String name) {
+        var id = Identifier.fromNamespaceAndPath(Mineralogy.ID, name);
+        return GTRegistries.MATERIALS.getValueOrThrow(ResourceKey.create(GTRegistries.Keys.MATERIAL, id))
+                .getPropertyOrThrow(ORE);
+    }
+
     public static void extend(MaterialRegistryEntry oxide, MaterialRegistryEntry palladiumMetal,
                               MaterialRegistryEntry platinumMetal) {
         ore(Tellurium, new OreProperty());
@@ -27,6 +37,10 @@ public final class OreProperties {
         ore(Indium, new OreProperty()).setOreByProducts(Aluminium, Zinc);
         ore(Borax, new OreProperty(2, 1, false)).setOreByProducts(Lithium, Boron);
         ore(NaquadahEnriched, new OreProperty()).setOreByProducts(Naquadah, Sulfur);
+        // Core supplies dust forms for both elements. Keep lepidolite's existing crushing byproducts.
+        Lepidolite.getPropertyOrThrow(ORE).setSeparatedInto(Rubidium);
+        specimen("sylvanite").setOreByProducts(Silver, Gold, Tellurium);
+        specimen("calaverite").setOreByProducts(Gold, Tellurium);
         Naquadah.getPropertyOrThrow(ORE).setOreByProducts(oxide);
         Palladium.getPropertyOrThrow(ORE).setOreByProducts(palladiumMetal);
         Cooperite.getPropertyOrThrow(ORE).setOreByProducts(Nickel, Nickel, Cobalt, palladiumMetal);

@@ -18,15 +18,19 @@
   "discard_chance_on_air_exposure": 0,
   "generator": {
     "type": "gregtech_mineralogy:deposit",
+    "district": true,
     "shape": "lens",
     "hosts": ["pluto_stone"],
-    "main": [{"block": "gtceu:naquadah", "weight": 72}],
+    "main": [{"block": "gtceu:naquadah", "weight": 69}],
     "band": [
       {"block": "gtceu:plutonium_239", "weight": 17},
       {"block": "gtceu:uraninite", "weight": 6},
       {"block": "gtoceum_core:zircon", "weight": 4}
     ],
-    "trace": [{"block": "gregtech_mineralogy:baddeleyite", "weight": 1}]
+    "trace": [
+      {"block": "gtoceum_core:trinium_compound", "weight": 3},
+      {"block": "gregtech_mineralogy:baddeleyite", "weight": 1}
+    ]
   },
   "indicators": [
     {

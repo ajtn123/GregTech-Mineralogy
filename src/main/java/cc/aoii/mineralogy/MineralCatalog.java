@@ -36,6 +36,7 @@ public final class MineralCatalog {
 
     private static final Catalog DATA = read();
     private static final Set<String> SPECIMENS = new HashSet<>();
+    private static final Set<Identifier> COLLECTIBLES = new HashSet<>();
 
     private MineralCatalog() {}
 
@@ -57,7 +58,11 @@ public final class MineralCatalog {
     }
 
     static void linkProcessing() {
+        DATA.pockets.forEach((id, places) -> {
+            if (places.stream().anyMatch(place -> enabled(place.profile()))) COLLECTIBLES.add(Identifier.parse(id));
+        });
         for (var id : SPECIMENS) {
+            COLLECTIBLES.add(Identifier.parse(id));
             var root = DATA.minerals.get(id).processing;
             if (id.equals(root)) continue;
             var material = Objects.requireNonNull(GTRegistries.MATERIALS.getValue(Identifier.parse(id)), id);
@@ -72,6 +77,11 @@ public final class MineralCatalog {
 
     public static boolean isSpecimen(Material material) {
         return SPECIMENS.contains(material.getResourceLocation().toString());
+    }
+
+    /** Hot path during world generation and live surveys. No per-block strings or pocket lists. */
+    public static boolean isCollectible(Material material) {
+        return COLLECTIBLES.contains(material.getResourceLocation());
     }
 
     /** Includes subgroups and their varieties. Empty groups have no placeholder material. */
