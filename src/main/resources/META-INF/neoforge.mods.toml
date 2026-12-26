@@ -34,7 +34,7 @@ versionRange = "[${gtceu_version},9)"
 ordering = "AFTER"
 side = "BOTH"
 
-# Far Orbits supplies planetary terrain for the optional stone prefixes.
+# The planetary pack requires Core, Stellaris and Far Orbits together. Core loads after Mineralogy.
 [[dependencies.gregtech_mineralogy]]
 modId = "stellaris_far_orbits"
 type = "optional"

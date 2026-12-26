@@ -30,6 +30,5 @@
   "item.gregtech_mineralogy.cheese": "奶酪",
   "block.gregtech_mineralogy.cheese_block": "奶酪块",
   "material.gregtech_mineralogy.cheese": "奶酪",
-  "gtceu.jei.ore_vein.moon/moon_cheese_vein": "月球奶酪矿脉",
-  "tag_prefix.gregtech_mineralogy.moon_stone": "月球%s矿石"
+  "gtceu.jei.ore_vein.moon/moon_cheese_vein": "月球奶酪矿脉"
 }

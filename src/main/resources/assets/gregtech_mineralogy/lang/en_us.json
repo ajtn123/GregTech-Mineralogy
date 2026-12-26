@@ -30,6 +30,5 @@
   "item.gregtech_mineralogy.cheese": "Cheese",
   "block.gregtech_mineralogy.cheese_block": "Cheese Block",
   "material.gregtech_mineralogy.cheese": "Cheese",
-  "gtceu.jei.ore_vein.moon/moon_cheese_vein": "Moon Cheese Vein",
-  "tag_prefix.gregtech_mineralogy.moon_stone": "Moon %s Ore"
+  "gtceu.jei.ore_vein.moon/moon_cheese_vein": "Moon Cheese Vein"
 }

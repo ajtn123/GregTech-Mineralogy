@@ -23,7 +23,6 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.levelgen.structure.templatesystem.BlockMatchTest;
 import net.minecraft.world.level.levelgen.structure.templatesystem.TagMatchTest;
 import net.minecraft.world.level.material.MapColor;
-import net.neoforged.fml.ModList;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.HashMap;
@@ -49,7 +48,7 @@ public final class OreLayers {
                 prefixes.put(dimension, stonePrefix(owner, dimension.identifier()));
             }
         }
-        if (ModList.get().isLoaded("masterfulbotany")) {
+        if (VeinPack.ALFHEIM.enabled()) {
             var alfheim = ResourceKey.create(Registries.DIMENSION, Identifier.parse("masterfulbotany:alfheim"));
             var host = Identifier.parse("botania:livingrock");
             stone(owner, alfheim, host);
@@ -70,7 +69,7 @@ public final class OreLayers {
                 () -> new BlockMatchTest(BuiltInRegistries.BLOCK.getValue(host)));
     }
 
-    public static TagPrefixEntry stonePrefix(GTRegistrate owner, Identifier dimension) {
+    private static TagPrefixEntry stonePrefix(GTRegistrate owner, Identifier dimension) {
         String name = dimension.getPath();
         var stone = dimension.withSuffix("_stone");
         String label = Character.toUpperCase(name.charAt(0)) + name.substring(1);

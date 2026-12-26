@@ -41,16 +41,17 @@ These rules cover named placements. Mixed terrain, structures and crystal growth
 ## GTOCEuM and Far Orbits
 
 [OreMaterial](src/main/java/cc/aoii/mineralogy/gto/OreMaterial.java) defines 36 pack materials.
-Core supplies the registration order, its namespace, elements and flags. The six [optional packs](src/main/resources/gtoceum)
-contain another 114 vein definitions. The full pack has 182 veins at default settings. It also enables
-Ancient World deposits, Solar Surface Tartarite and Saturn Ring meteorites as their dimensions become available.
+Core supplies the registration order, its namespace, elements and flags. The four [built-in packs](src/main/resources/gtoceum)
+contain another 114 vein definitions. The full pack has 182 veins at default settings.
 
-With [Far Orbits](https://github.com/ajtn123/Stellaris-Far-Orbits) installed, GT8 generates the Moon Cheese ore
-from the `moon_stone` prefix and the `gregtech_mineralogy:cheese` material. The edible item is its raw ore.
-Nine pieces form a storage block. Only the cheese dike accepts lunar sand in the pack's lunar pool.
+The [Stellaris pack](src/main/resources/gtoceum/stellaris) requires GTOCEuM Core, Stellaris and
+[Far Orbits](https://github.com/ajtn123/Stellaris-Far-Orbits) together. It contains 8 Moon veins, 12 Mars
+veins and 85 Far Orbits veins, plus Solar Surface Tartarite, Saturn Ring meteorites and Moon Cheese recipes.
+The four converted Stellaris deposits in the base catalog still work with Stellaris alone.
 
-The Moon Cheese dike and [storage recipes](src/main/resources/far_orbits) also work without Core.
-The [85 veins on Far Orbits worlds](src/main/resources/gtoceum/stellaris_far_orbits) require Core.
+GT8 builds Moon Cheese ore from Core's `moon_stone` prefix and the `gregtech_mineralogy:cheese` material.
+The edible item is its raw ore. Nine pieces form a storage block. Only the cheese dike accepts lunar sand
+in the pack's lunar pool.
 
 Run `.\dev.ps1 port-mineralogy --check` from the parent GTOCEuM checkout with the GTOCore-Main reference
 history available. Drop `--check` to regenerate the [listed files](scripts/gtoceum.txt). In this addon,

@@ -2,20 +2,14 @@
 // Cheese properties follow Terrarium's Ad Astra 1.15.21 and Stellaris-Far-Orbits at 6a476630. See NOTICE.md.
 package cc.aoii.mineralogy;
 
-import cc.aoii.mineralogy.gto.OreLayers;
-import cc.aoii.mineralogy.gto.VeinPack;
 import com.gregtechceu.gtceu.api.data.chemical.material.event.PostMaterialEvent;
 import com.gregtechceu.gtceu.api.data.chemical.material.info.MaterialFlags;
 import com.gregtechceu.gtceu.api.data.chemical.material.info.MaterialIconSet;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.api.registry.registrate.GTRegistrate;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.server.packs.PackType;
-import net.minecraft.server.packs.repository.Pack;
-import net.minecraft.server.packs.repository.PackSource;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.level.block.Block;
@@ -24,19 +18,16 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.levelgen.structure.templatesystem.TagMatchTest;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.ModList;
-import net.neoforged.neoforge.event.AddPackFindersEvent;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.List;
 
-/** Terrain is supplied by Far Orbits and Stellaris. Every ore block is built by GTMaterialBlocks. */
-final class FarOrbitsOres {
-    static final String ID = "stellaris_far_orbits";
+/** GT8 builds the lunar ore from Core's Moon stone prefix and the edible cheese material. */
+final class MoonCheese {
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(Mineralogy.ID);
 
-    private FarOrbitsOres() {}
+    private MoonCheese() {}
 
     static void register(IEventBus bus) {
         var owner = GTRegistrate.create(Mineralogy.ID);
@@ -55,13 +46,7 @@ final class FarOrbitsOres {
         var moon = ResourceKey.create(Registries.DIMENSION, Identifier.parse("stellaris:moon"));
         var ground = TagKey.create(Registries.BLOCK, owner.makeResourceLocation("moon_cheese_ore_replaceables"));
         VeinPools.registerLayer(owner, "moon_cheese", moon, () -> new TagMatchTest(ground));
-        if (ModList.get().isLoaded("gtoceum_core")) {
-            VeinPools.assign(owner.makeResourceLocation("moon_cheese"), Identifier.parse("gtoceum_core:moon"));
-        } else {
-            var lunar = OreLayers.stonePrefix(owner, moon.identifier());
-            bus.addListener((PostMaterialEvent event) ->
-                    OreHosts.restrict(lunar.value(), List.of(cheese.value())));
-        }
+        VeinPools.assign(owner.makeResourceLocation("moon_cheese"), Identifier.parse("gtoceum_core:moon"));
         bus.addListener((PostMaterialEvent event) -> {
             // GT's normal silk-touch and raw-ore loot paths now return the ore and edible cheese.
             TagPrefix.rawOre.setIgnored(cheese, List.of(food));
@@ -79,19 +64,12 @@ final class FarOrbitsOres {
                 }
             }
         });
-        bus.addListener(FarOrbitsOres::creative);
-        bus.addListener(FarOrbitsOres::packs);
+        bus.addListener(MoonCheese::creative);
     }
 
     private static void creative(BuildCreativeModeTabContentsEvent event) {
-        if (event.getTabKey().identifier().equals(Identifier.fromNamespaceAndPath(ID, ID))) {
+        if (event.getTabKey().identifier().equals(Identifier.parse("stellaris_far_orbits:stellaris_far_orbits"))) {
             ITEMS.getEntries().forEach(entry -> event.accept(entry.get()));
         }
-    }
-
-    private static void packs(AddPackFindersEvent event) {
-        event.addPackFinders(Identifier.fromNamespaceAndPath(Mineralogy.ID, "far_orbits"), PackType.SERVER_DATA,
-                Component.literal("GregTech Mineralogy (far_orbits)"), PackSource.BUILT_IN, true, Pack.Position.TOP);
-        VeinPack.MOON_CHEESE.add(event);
     }
 }

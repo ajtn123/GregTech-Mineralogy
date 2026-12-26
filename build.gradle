@@ -40,6 +40,8 @@ tasks.named('processResources', ProcessResources) {
 }
 
 tasks.named('jar', Jar) {
+    // Incremental resource processing can leave empty directories from retired data packs.
+    includeEmptyDirs = false
     from('NOTICE.md') { into 'META-INF' }
     into('META-INF/LICENSES') {
         from('LICENSES')

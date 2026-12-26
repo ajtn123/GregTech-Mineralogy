@@ -7,15 +7,27 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.repository.Pack;
 import net.minecraft.server.packs.repository.PackSource;
+import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.event.AddPackFindersEvent;
 
 import java.util.Locale;
 
-/** Enable each pack alongside its layer. Moon Cheese needs Far Orbits, the others also need Core. */
+/** Use the same mod requirements for the data pack and the content it references. */
 public enum VeinPack {
-    OVERWORLD, STELLARIS, STELLARIS_FAR_ORBITS, ALFHEIM, ANCIENT_WORLD, MOON_CHEESE;
+    OVERWORLD, STELLARIS, ALFHEIM, ANCIENT_WORLD;
+
+    public boolean enabled() {
+        var mods = ModList.get();
+        return mods.isLoaded("gtoceum_core") && switch (this) {
+            case OVERWORLD -> true;
+            case STELLARIS -> mods.isLoaded("stellaris") && mods.isLoaded("stellaris_far_orbits");
+            case ALFHEIM -> mods.isLoaded("masterfulbotany");
+            case ANCIENT_WORLD -> mods.isLoaded("ae2");
+        };
+    }
 
     public void add(AddPackFindersEvent event) {
+        if (!enabled()) return;
         String profile = name().toLowerCase(Locale.ROOT);
         event.addPackFinders(Identifier.fromNamespaceAndPath(Mineralogy.ID, "gtoceum/" + profile),
                 PackType.SERVER_DATA, Component.literal("GregTech Mineralogy (" + profile + ")"),

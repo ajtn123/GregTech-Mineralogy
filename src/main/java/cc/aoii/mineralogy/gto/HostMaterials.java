@@ -7,7 +7,6 @@ import com.gregtechceu.gtceu.api.data.chemical.material.Material;
 import com.gregtechceu.gtceu.api.registry.GTRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.neoforged.fml.ModList;
 
 import java.util.List;
 
@@ -150,7 +149,7 @@ public final class HostMaterials {
     /** Resolve the whitelist in PostMaterialEvent, once GT and the pack have supplied all the materials. */
     public static List<Material> resolve(String layer) {
         var names = ids(layer).stream();
-        if (layer.equals("moon") && ModList.get().isLoaded("stellaris_far_orbits")) {
+        if (layer.equals("moon") && VeinPack.STELLARIS.enabled()) {
             names = java.util.stream.Stream.concat(names, java.util.stream.Stream.of("gregtech_mineralogy:cheese"));
         }
         return names

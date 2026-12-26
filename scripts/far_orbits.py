@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1] / "src/main/resources"
 NS = "gregtech_mineralogy"
 ASSETS = ROOT / "assets" / NS
-DATA = ROOT / "far_orbits/data"
+DATA = ROOT / "gtoceum/stellaris/data"
 CHEESE = f"{NS}:cheese"
 BLOCK = f"{NS}:cheese_block"
 
@@ -43,14 +43,10 @@ def languages():
         entries[f"material.{NS}.cheese"] = cheese
         english = lang == "en_us"
         entries["gtceu.jei.ore_vein.moon/moon_cheese_vein"] = "Moon Cheese Vein" if english else "月球奶酪矿脉"
-        entries[f"tag_prefix.{NS}.moon_stone"] = "Moon %s Ore" if english else "月球%s矿石"
         write(path, entries)
 
 
 def storage():
-    write(DATA.parent / "pack.mcmeta", {"pack": {
-        "description": "GregTech Mineralogy (far_orbits)", "min_format": [101, 1], "max_format": [101, 1],
-    }})
     # GT8 resolves the edible raw ore and its packed form through the common tags.
     write(DATA / "c/tags/item/raw_materials/cheese.json", {"replace": False, "values": [CHEESE]})
     for kind in ("block", "item"):
