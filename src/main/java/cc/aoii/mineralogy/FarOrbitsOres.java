@@ -9,7 +9,6 @@ import com.gregtechceu.gtceu.api.data.chemical.material.info.MaterialFlags;
 import com.gregtechceu.gtceu.api.data.chemical.material.info.MaterialIconSet;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.api.registry.registrate.GTRegistrate;
-import com.gregtechceu.gtceu.common.data.GTMaterials;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -17,7 +16,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.repository.Pack;
 import net.minecraft.server.packs.repository.PackSource;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.level.block.Block;
@@ -36,7 +34,6 @@ import java.util.List;
 /** Terrain is supplied by Far Orbits and Stellaris. Every ore block is built by GTMaterialBlocks. */
 final class FarOrbitsOres {
     static final String ID = "stellaris_far_orbits";
-    private static final String CORE = "gtoceum_core";
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(Mineralogy.ID);
 
     private FarOrbitsOres() {}
@@ -58,13 +55,12 @@ final class FarOrbitsOres {
         var moon = ResourceKey.create(Registries.DIMENSION, Identifier.parse("stellaris:moon"));
         var ground = TagKey.create(Registries.BLOCK, owner.makeResourceLocation("moon_cheese_ore_replaceables"));
         VeinPools.registerLayer(owner, "moon_cheese", moon, () -> new TagMatchTest(ground));
-        if (ModList.get().isLoaded(CORE)) {
+        if (ModList.get().isLoaded("gtoceum_core")) {
             VeinPools.assign(owner.makeResourceLocation("moon_cheese"), Identifier.parse("gtoceum_core:moon"));
         } else {
             var lunar = OreLayers.stonePrefix(owner, moon.identifier());
             bus.addListener((PostMaterialEvent event) ->
                     OreHosts.restrict(lunar.value(), List.of(cheese.value())));
-            standalone(owner, bus);
         }
         bus.addListener((PostMaterialEvent event) -> {
             // GT's normal silk-touch and raw-ore loot paths now return the ore and edible cheese.
@@ -87,33 +83,6 @@ final class FarOrbitsOres {
         bus.addListener(FarOrbitsOres::packs);
     }
 
-    /** Core normally supplies its own planet list and the full set of materials for each stone. */
-    private static void standalone(GTRegistrate owner, IEventBus bus) {
-        for (String planet : List.of("glacio", "venus", "mercury")) {
-            var world = ResourceKey.create(Registries.DIMENSION, Identifier.fromNamespaceAndPath(ID, planet));
-            var prefix = OreLayers.stonePrefix(owner, world.identifier());
-            var ground = TagKey.create(Registries.BLOCK, owner.makeResourceLocation(planet + "_stone_replaceables"));
-            VeinPools.registerLayer(owner, planet, world, () -> new TagMatchTest(ground));
-            if (planet.equals("glacio")) {
-                VeinPools.registerLayer(owner, "glacio_deepslate", world,
-                        () -> new TagMatchTest(BlockTags.DEEPSLATE_ORE_REPLACEABLES));
-            }
-            bus.addListener((PostMaterialEvent event) -> {
-                var host = prefix.value();
-                switch (planet) {
-                    case "glacio" -> {
-                        OreHosts.restrict(host, List.of(GTMaterials.Coal.get(), GTMaterials.Copper.get(),
-                                GTMaterials.Iron.get(), GTMaterials.Lapis.get()));
-                        OreHosts.alias(Identifier.parse("stellaris_far_orbits:permafrost"), host);
-                    }
-                    case "venus" -> OreHosts.restrict(host, List.of(GTMaterials.Coal.get(),
-                            GTMaterials.Gold.get(), GTMaterials.Diamond.get()));
-                    case "mercury" -> OreHosts.restrict(host, List.of(GTMaterials.Iron.get()));
-                }
-            });
-        }
-    }
-
     private static void creative(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey().identifier().equals(Identifier.fromNamespaceAndPath(ID, ID))) {
             ITEMS.getEntries().forEach(entry -> event.accept(entry.get()));
@@ -121,13 +90,8 @@ final class FarOrbitsOres {
     }
 
     private static void packs(AddPackFindersEvent event) {
-        add(event, "far_orbits");
+        event.addPackFinders(Identifier.fromNamespaceAndPath(Mineralogy.ID, "far_orbits"), PackType.SERVER_DATA,
+                Component.literal("GregTech Mineralogy (far_orbits)"), PackSource.BUILT_IN, true, Pack.Position.TOP);
         VeinPack.MOON_CHEESE.add(event);
-        if (!ModList.get().isLoaded(CORE)) add(event, "far_orbits_standalone");
-    }
-
-    private static void add(AddPackFindersEvent event, String name) {
-        event.addPackFinders(Identifier.fromNamespaceAndPath(Mineralogy.ID, name), PackType.SERVER_DATA,
-                Component.literal("GregTech Mineralogy (" + name + ")"), PackSource.BUILT_IN, true, Pack.Position.TOP);
     }
 }

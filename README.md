@@ -49,15 +49,12 @@ With [Far Orbits](https://github.com/ajtn123/Stellaris-Far-Orbits) installed, GT
 from the `moon_stone` prefix and the `gregtech_mineralogy:cheese` material. The edible item is its raw ore.
 Nine pieces form a storage block. Only the cheese dike accepts lunar sand in the pack's lunar pool.
 
-Without Core, the [standalone profile](src/main/resources/far_orbits_standalone) adds 12 layered veins on
-Glacio, Venus and Mercury alongside the cheese dike. The eight planetary stone pairs and four deepslate pairs
-use GT8 materials. Far Orbits supplies the host rocks. With Core installed, the pack's planetary catalog
-replaces these 12 veins.
+The Moon Cheese dike and [storage recipes](src/main/resources/far_orbits) also work without Core.
+The [85 veins on Far Orbits worlds](src/main/resources/gtoceum/stellaris_far_orbits) require Core.
 
 Run `.\dev.ps1 port-mineralogy --check` from the parent GTOCEuM checkout with the GTOCore-Main reference
 history available. Drop `--check` to regenerate the [listed files](scripts/gtoceum.txt). In this addon,
-`python scripts/port_far_orbits.py <Ad-Astra-checkout>` converts the optional standalone veins from
-revision `5a98666`. Run `python scripts/far_orbits.py` for the food, recipes and labels and
+run `python scripts/far_orbits.py` for the cheese models, recipes, tags, loot and labels and
 `python scripts/make_cheese_textures.py` with Pillow for the two cheese textures.
 
 ## License

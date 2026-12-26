@@ -31,20 +31,5 @@
   "block.gregtech_mineralogy.cheese_block": "奶酪块",
   "material.gregtech_mineralogy.cheese": "奶酪",
   "gtceu.jei.ore_vein.moon/moon_cheese_vein": "月球奶酪矿脉",
-  "tag_prefix.gregtech_mineralogy.glacio_stone": "霜原星%s矿石",
-  "tag_prefix.gregtech_mineralogy.mercury_stone": "水星%s矿石",
-  "tag_prefix.gregtech_mineralogy.venus_stone": "金星%s矿石",
-  "tag_prefix.gregtech_mineralogy.moon_stone": "月球%s矿石",
-  "gtceu.jei.ore_vein.far_orbits/glacio_coal_ore": "霜原星煤矿脉",
-  "gtceu.jei.ore_vein.far_orbits/glacio_deepslate_coal_ore": "霜原星深层煤矿脉",
-  "gtceu.jei.ore_vein.far_orbits/glacio_copper_ore": "霜原星铜矿脉",
-  "gtceu.jei.ore_vein.far_orbits/glacio_deepslate_copper_ore": "霜原星深层铜矿脉",
-  "gtceu.jei.ore_vein.far_orbits/glacio_iron_ore": "霜原星铁矿脉",
-  "gtceu.jei.ore_vein.far_orbits/glacio_deepslate_iron_ore": "霜原星深层铁矿脉",
-  "gtceu.jei.ore_vein.far_orbits/glacio_lapis_ore": "霜原星青金石矿脉",
-  "gtceu.jei.ore_vein.far_orbits/glacio_deepslate_lapis_ore": "霜原星深层青金石矿脉",
-  "gtceu.jei.ore_vein.far_orbits/venus_coal_ore": "金星煤矿脉",
-  "gtceu.jei.ore_vein.far_orbits/venus_gold_ore": "金星金矿脉",
-  "gtceu.jei.ore_vein.far_orbits/venus_diamond_ore": "金星钻石矿脉",
-  "gtceu.jei.ore_vein.far_orbits/mercury_iron_ore": "水星铁矿脉"
+  "tag_prefix.gregtech_mineralogy.moon_stone": "月球%s矿石"
 }

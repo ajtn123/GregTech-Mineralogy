@@ -47,10 +47,9 @@ model using the installed lunar terrain by ID.
 ## Ad Astra
 
 [Ad Astra 1.15.21](https://github.com/terrarium-earth/Ad-Astra/tree/5a98666) by Terrarium supplies the source
-code and data for the cheese food and storage properties, the two storage recipes and the Glacio, Mercury and
-Venus placement parameters. These portions are under MIT as stated in the [Terrarium License v1](LICENSES/MIT-Ad-Astra.txt).
-`scripts/port_far_orbits.py` converts counts to selection weights and uses GT material targets in
-`far_orbits_standalone/`. The addon includes no Ad Astra art, models or translation files.
+code and data for the cheese food and storage properties and the two storage recipes. These portions are
+under MIT as stated in the [Terrarium License v1](LICENSES/MIT-Ad-Astra.txt). The addon includes no Ad Astra
+art, models or translation files.
 
 ## Build tools
 

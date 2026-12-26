@@ -5,8 +5,6 @@
 import json
 from pathlib import Path
 
-from port_far_orbits import PLANETS
-
 ROOT = Path(__file__).resolve().parents[1] / "src/main/resources"
 NS = "gregtech_mineralogy"
 ASSETS = ROOT / "assets" / NS
@@ -36,8 +34,6 @@ def assets():
 
 
 def languages():
-    planets = {"glacio": "霜原星", "mercury": "水星", "venus": "金星", "moon": "月球"}
-    names = {"coal": "煤", "copper": "铜", "iron": "铁", "lapis": "青金石", "gold": "金", "diamond": "钻石"}
     for lang, cheese, block in (("en_us", "Cheese", "Cheese Block"), ("zh_cn", "奶酪", "奶酪块")):
         path = ASSETS / f"lang/{lang}.json"
         # Preserve the names of the other 28 veins.
@@ -47,21 +43,14 @@ def languages():
         entries[f"material.{NS}.cheese"] = cheese
         english = lang == "en_us"
         entries["gtceu.jei.ore_vein.moon/moon_cheese_vein"] = "Moon Cheese Vein" if english else "月球奶酪矿脉"
-        for planet, label in planets.items():
-            entries[f"tag_prefix.{NS}.{planet}_stone"] = f"{planet.title()} %s Ore" if english else f"{label}%s矿石"
-        for planet, (_, minerals) in PLANETS.items():
-            for mineral in minerals:
-                for deep in ("", "_deepslate") if planet == "glacio" else ("",):
-                    key = f"gtceu.jei.ore_vein.far_orbits/{planet}{deep}_{mineral}_ore"
-                    if english:
-                        name = "Lapis Lazuli" if mineral == "lapis" else mineral.title()
-                        entries[key] = f"{planet.title()}{' Deepslate' if deep else ''} {name} Vein"
-                    else:
-                        entries[key] = f"{planets[planet]}{'深层' if deep else ''}{names[mineral]}矿脉"
+        entries[f"tag_prefix.{NS}.moon_stone"] = "Moon %s Ore" if english else "月球%s矿石"
         write(path, entries)
 
 
 def storage():
+    write(DATA.parent / "pack.mcmeta", {"pack": {
+        "description": "GregTech Mineralogy (far_orbits)", "min_format": [101, 1], "max_format": [101, 1],
+    }})
     # GT8 resolves the edible raw ore and its packed form through the common tags.
     write(DATA / "c/tags/item/raw_materials/cheese.json", {"replace": False, "values": [CHEESE]})
     for kind in ("block", "item"):
