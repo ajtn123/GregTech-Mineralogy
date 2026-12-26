@@ -9,14 +9,16 @@ retains its MIT terms.
 
 The [GTOCEuM fork](https://github.com/ajtn123/GregTech-Modern/tree/26.1.2-gto) of GregTech CEu by the GregTech
 CEu team and contributors supplies the ore factories, unification, weighted selection and dike algorithm under
-LGPL-3.0-only. The 40 [default definitions](src/main/resources/data/gtceu/gtceu/ore_vein) come from
+LGPL-3.0-only. The 40 [default definitions](src/main/resources/veins) in the Overworld stone and deepslate
+pools, Nether netherrack pool and End come from
 [GregTech Modern at 8036b845](https://github.com/ajtn123/GregTech-Modern/tree/8036b845c50a2b87a0247eb0dd012d9b70cfbc6e/src/generated/resources/data/gtceu/gtceu/ore_vein).
 Mineralogy maintains these under their original registry IDs.
 
-The 28 additional definitions, biome modifiers and matching translations in `data/gregtech_mineralogy`,
-`gtoceum/stellaris/data/gregtech_mineralogy` and `assets/gregtech_mineralogy` are by Mineralogy contributors.
-They refer to Minecraft, Terralith,
-Masterful Botany, Stellaris and World of Silence by ID. The source mods supply their blocks, models and loot.
+Mineralogy contributors wrote the 28 [veins](src/main/resources/veins) in the Nether ancient debris,
+Alfheim botany, Otherside, Overworld titanium and Moon Stellaris pools. They also wrote the
+[replacement rules](src/main/resources/replacements) and matching translations in `assets/gregtech_mineralogy`.
+They refer to Minecraft, Terralith, Masterful Botany, Stellaris and World of Silence by ID.
+The source mods supply their blocks, models and loot.
 
 ## GregTech Odyssey
 
@@ -31,15 +33,16 @@ sources from Git history. The [manifest](scripts/gtoceum.txt) records its output
 | --- | --- | --- |
 | `gto/OreMaterial.java` | `common/data/material/MagicMaterial.java` and `MaterialA.java` | 36 deferred GT8 definitions with elements, flags and holders supplied by the pack. |
 | `gto/OreProperties.java` | `common/data/material/GTMaterialExtend.java` and `MaterialIgnored.java` | Ore extensions, washing and byproducts for GT8. |
-| `gto/HostMaterials.java`, `gto/OreLayers.java` and the pack host tags | `api/data/tag/GTOTagPrefix.java` and `common/data/GTOOres.java` | Per-dimension stone types, allowed materials and GT8 tag paths. |
-| `gtoceum/*/data/gtoceum_core/gtceu/ore_vein/` except Moon Cheese | `common/data/GTOOres.java` | Expanded 50 definitions into 113 GT8 entries, including layered Pluto quartz and centered Overworld dikes. |
-| Saturn Ring meteorites and Solar Surface deposits | `common/worldgen/feature/MeteoriteFeature.java` and `SolarSurfaceBlobFeature.java` | GT8 placement, lazy palette and material suppliers, with placement data authored for this addon. |
+| `gto/HostMaterials.java`, `gto/OreLayers.java` and [hosts](src/main/resources/hosts) except Moon Cheese | `api/data/tag/GTOTagPrefix.java` and `common/data/GTOOres.java` | Per-dimension stone types, allowed materials and GT8 tag paths. |
+| [Veins in the manifest](scripts/gtoceum.txt) except `veins/moon/minerals/cheese.json` | `common/data/GTOOres.java` | Expanded 50 definitions into 113 GT8 entries, including layered Pluto quartz and centered Overworld dikes. |
+| [Saturn Ring meteorites and Solar Surface deposits](src/main/resources/deposits) | `common/worldgen/feature/MeteoriteFeature.java` and `SolarSurfaceBlobFeature.java` | GT8 placement, lazy palette and material suppliers, with placement data authored for this addon. |
 
 ## GTOCEuM and Far Orbits
 
 Copyright (c) 2026 aoi
 
-The author supplies the Ancient World deposits adapted from GTOCEuM's `AncientWorld.java`, their placement data,
+The author supplies the Ancient World deposits adapted from GTOCEuM's `AncientWorld.java`, their placement data
+in `deposits/ancient_certus` and `deposits/ancient_sky_stone`,
 the cheese drawing routines and both original cheese textures under LGPL-3.0-only. The cheese art and resource
 generators come from [Stellaris Far Orbits](https://github.com/ajtn123/Stellaris-Far-Orbits/tree/6a47663004a4d37c3e199c4e1a9532f8d7a82d87/scripts).
 The Moon Cheese dike and its ground tag implement GTOCEuM's mining and storage behavior. GT8 builds its ore
@@ -48,7 +51,7 @@ model using the installed lunar terrain by ID.
 ## Ad Astra
 
 [Ad Astra 1.15.21](https://github.com/terrarium-earth/Ad-Astra/tree/5a98666) by Terrarium supplies the source
-code and data for the cheese food and storage properties and the two storage recipes. These portions are
+code and data for the cheese food and storage properties and the two [storage recipes](src/main/resources/cheese/recipe). These portions are
 under MIT as stated in the [Terrarium License v1](LICENSES/MIT-Ad-Astra.txt). The addon includes no Ad Astra
 art, models or translation files.
 

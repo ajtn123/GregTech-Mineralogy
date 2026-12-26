@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1] / "src/main/resources"
 NS = "gregtech_mineralogy"
 ASSETS = ROOT / "assets" / NS
-DATA = ROOT / "gtoceum/stellaris/data"
+DATA = ROOT / "cheese"
 CHEESE = f"{NS}:cheese"
 BLOCK = f"{NS}:cheese_block"
 
@@ -48,11 +48,11 @@ def languages():
 
 def storage():
     # GT8 resolves the edible raw ore and its packed form through the common tags.
-    write(DATA / "c/tags/item/raw_materials/cheese.json", {"replace": False, "values": [CHEESE]})
+    write(DATA / "tags/c/item/raw_materials/cheese.json", {"replace": False, "values": [CHEESE]})
     for kind in ("block", "item"):
-        write(DATA / f"c/tags/{kind}/storage_blocks/raw_cheese.json", {"replace": False, "values": [BLOCK]})
-    write(DATA / "minecraft/tags/block/mineable/axe.json", {"replace": False, "values": [BLOCK]})
-    write(DATA / NS / "loot_table/blocks/cheese_block.json", {
+        write(DATA / f"tags/c/{kind}/storage_blocks/raw_cheese.json", {"replace": False, "values": [BLOCK]})
+    write(DATA / "tags/minecraft/block/mineable/axe.json", {"replace": False, "values": [BLOCK]})
+    write(DATA / "loot_table/blocks/cheese_block.json", {
         "type": "minecraft:block", "random_sequence": f"{NS}:blocks/cheese_block",
         "pools": [{
             "rolls": 1.0, "bonus_rolls": 0.0,
@@ -60,11 +60,11 @@ def storage():
             "conditions": [{"condition": "minecraft:survives_explosion"}],
         }],
     })
-    write(DATA / NS / "recipe/cheese_block.json", {
+    write(DATA / "recipe/cheese_block.json", {
         "type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["###"] * 3,
         "key": {"#": CHEESE}, "result": {"id": BLOCK},
     })
-    write(DATA / NS / "recipe/cheese_from_block.json", {
+    write(DATA / "recipe/cheese_from_block.json", {
         "type": "minecraft:crafting_shapeless", "category": "misc",
         "ingredients": [BLOCK], "result": {"id": CHEESE, "count": 9},
     })

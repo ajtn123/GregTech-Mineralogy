@@ -32,7 +32,35 @@ neoForge {
     }
 }
 
+// The source tree groups veins by dimension and draw pool. Only the packaged paths define registry IDs.
+def pathsFile = file('gradle/resource-paths.json')
+def resourcePaths = new groovy.json.JsonSlurperClassic().parse(pathsFile)
+def packs = resourcePaths.values().findAll { it.startsWith('gtoceum/') }
+        .collect { it.split('/')[1] }.toSorted().unique()
+sourceSets.main.resources.exclude('pack.mcmeta.template')
+
 tasks.named('processResources', ProcessResources) {
+    inputs.file(pathsFile).withPathSensitivity(PathSensitivity.RELATIVE)
+    duplicatesStrategy = DuplicatesStrategy.FAIL
+    includeEmptyDirs = false
+
+    // An exact name overrides its folder's * rule. The JSON itself passes through unchanged.
+    filesMatching('**/*.json') { entry ->
+        if (entry.path.startsWith('assets/')) return
+        def key = entry.path - ~/\.json$/
+        def folder = key.substring(0, key.lastIndexOf('/') + 1)
+        def target = resourcePaths[key] ?: resourcePaths[folder + '*']
+        if (!target) throw new GradleException("No resource path for ${entry.path} in gradle/resource-paths.json")
+        entry.path = target.replace('*', key.substring(folder.length())) + '.json'
+    }
+    packs.each { profile ->
+        from('src/main/resources/pack.mcmeta.template') {
+            into "gtoceum/${profile}"
+            rename { 'pack.mcmeta' }
+            expand(profile: profile)
+        }
+    }
+
     def metadata = ['minecraft_version', 'neo_version', 'mod_version', 'gtceu_version']
             .collectEntries { [it, project.property(it)] }
     inputs.properties metadata

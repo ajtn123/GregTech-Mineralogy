@@ -19,12 +19,47 @@ The default Maven directory is `../../local/maven`. The mod JAR goes to `build/l
 - Use `VeinPools.registerLayer` to register a single-dimension layer in the caller's namespace. Each applicable layer gets one draw from eligible positive-weight entries in the existing `gtceu:ore_vein` registry. `VeinPools.assign` can group layers into one draw without changing their individual host tests.
 - The `gregtech_mineralogy:dike` generator accepts GregTech's dike fields and uses the horizontal center recorded for prospecting and indicators. The original `gtceu:dike` remains available.
 
+## Editing resources
+
+Start in [src/main/resources](src/main/resources). The [veins](src/main/resources/veins) folder has one
+directory per dimension. A dimension with multiple independent draws has one subdirectory per pool.
+For example, [Mars iron](src/main/resources/veins/mars/iron.json) competes with all the other Mars veins.
+[Moon Cheese](src/main/resources/veins/moon/minerals/cheese.json) shares the Moon minerals draw and has
+its own host test.
+
+| Folder | Contents |
+| --- | --- |
+| [veins](src/main/resources/veins) | GT8 vein definitions, grouped into 26 pools across 18 dimensions. |
+| [hosts](src/main/resources/hosts) | Block tags for rocks that a layer can replace. |
+| [replacements](src/main/resources/replacements) | Biome modifiers that remove the original ore placements. |
+| [deposits](src/main/resources/deposits) | Configured and placed features for the Ancient World, Saturn Ring and Solar Surface. |
+| [cheese](src/main/resources/cheese) | Storage recipes, loot and common tags. |
+| [assets](src/main/resources/assets/gregtech_mineralogy) | Client models, textures and translations. |
+
+Gradle's `processResources` copies server JSON using [resource-paths.json](gradle/resource-paths.json).
+Both sides omit `.json`. An exact entry takes precedence over the folder's `*`, which stands for the
+filename stem. For example, `veins/mars/iron.json` becomes `gtoceum_core:mars/iron_vein` in the Stellaris
+pack. A file's `layer` and `dimension_filter` still control where it generates. When adding a folder or
+renaming a file, check the path map for the intended pack and ID. Gradle builds each pack's metadata from
+[one template](src/main/resources/pack.mcmeta.template). Unknown paths and duplicate destinations fail the build.
+
+### Biome filters
+
+Set `"biomes": ["masterfulbotany:golden_fields"]` to restrict eligibility to one biome, as in
+[extra gold](src/main/resources/veins/alfheim/botany/extra_gold.json). A list accepts multiple IDs.
+A biome tag such as `"biomes": "#minecraft:is_overworld"` also works. Omit the field to allow every
+biome in the selected dimensions. GregTech treats an empty biome set as unrestricted.
+
+GT8 samples the biome at Y=0 at the grid's initial position, then picks a center and height per layer.
+The dimension and biome determine a cached list of candidates. The filter applies to selection, so a vein
+can cross a biome boundary. An empty pool skips its draw.
+
 ## Vein catalogs
 
-Mineralogy supplies [40 default definitions](src/main/resources/data/gtceu/gtceu/ore_vein) with their original `gtceu` IDs. The fork only mounts its standalone defaults when the provider does not supply a catalog. Edit the addon's copies to change the managed defaults.
+Mineralogy supplies the 40 default definitions with their original `gtceu` IDs. The fork only mounts its standalone defaults when the provider does not supply a catalog. Edit the addon's copies to change the managed defaults.
 
-The [24 base conversions](src/main/resources/data/gregtech_mineralogy/gtceu/ore_vein) and
-[four Stellaris conversions](src/main/resources/gtoceum/stellaris/data/gregtech_mineralogy/gtceu/ore_vein/stellaris)
+The 24 base conversions, [Overworld titanium](src/main/resources/veins/overworld/titanium/titanium.json)
+and [three lunar conversions](src/main/resources/veins/moon/stellaris)
 use GregTech's layered generator. They place the original blocks directly to preserve their drops.
 Each vein's ID is `gregtech_mineralogy:<source namespace>/<placed feature path>`. Each catalog includes
 the biome modifiers that remove its original placements after biome additions.
@@ -45,10 +80,10 @@ These rules cover named placements. Mixed terrain, structures and crystal growth
 ## GTOCEuM and Far Orbits
 
 [OreMaterial](src/main/java/cc/aoii/mineralogy/gto/OreMaterial.java) defines 36 pack materials.
-Core supplies the registration order, its namespace, elements and flags. The four [built-in packs](src/main/resources/gtoceum)
+Core supplies the registration order, its namespace, elements and flags. The four [built-in packs](src/main/java/cc/aoii/mineralogy/gto/VeinPack.java)
 contain 114 generated veins and the four Stellaris conversions. The full pack has 182 veins at default settings.
 
-The [Stellaris pack](src/main/resources/gtoceum/stellaris) requires GTOCEuM Core, Stellaris and
+The Stellaris pack requires GTOCEuM Core, Stellaris and
 [Far Orbits](https://github.com/ajtn123/Stellaris-Far-Orbits) together. Its 109 veins cover the Overworld
 (1 titanium vein), the Moon (11), Mars (12) and Far Orbits worlds (85). The pack also includes Solar Surface
 Tartarite, Saturn Ring meteorites and Moon Cheese recipes. When the pack is disabled, Stellaris keeps its
