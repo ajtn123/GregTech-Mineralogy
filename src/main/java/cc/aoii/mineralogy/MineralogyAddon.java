@@ -12,6 +12,7 @@ import com.gregtechceu.gtceu.api.data.worldgen.ores.OreGenerationProvider;
 import com.gregtechceu.gtceu.api.registry.registrate.GTRegistrate;
 import com.gregtechceu.gtceu.common.block.SurfaceRockBlock;
 import net.minecraft.core.Holder;
+import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.CreativeModeTab;
@@ -31,6 +32,11 @@ public final class MineralogyAddon extends OreGenerationProvider implements IGTA
     @Override
     public GTRegistrate getRegistrate() {
         return GTRegistrate.create(Mineralogy.ID).defaultCreativeTab((ResourceKey<CreativeModeTab>) null);
+    }
+
+    @Override
+    public void addRecipes(RecipeOutput provider) {
+        Minerals.recipes(provider);
     }
 
     @Override

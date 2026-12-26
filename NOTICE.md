@@ -14,12 +14,22 @@ pools, Nether netherrack pool and End come from
 [GregTech Modern at 8036b845](https://github.com/ajtn123/GregTech-Modern/tree/8036b845c50a2b87a0247eb0dd012d9b70cfbc6e/src/generated/resources/data/gtceu/gtceu/ore_vein).
 Mineralogy assigns its own dimension-based IDs and adapts the English and Chinese mineral names for GT8's
 map, recipe viewer and discovery labels in [lang](src/main/resources/assets/gregtech_mineralogy/lang).
+The Scheelite and Apatite definitions use Wolframite and Phosphorite. The same substitutions apply to
+the GregTech Odyssey conversions. Cooperite and Niter use the mineral names in their vein IDs.
 
 Mineralogy contributors wrote the 28 [veins](src/main/resources/veins) in the Nether ancient debris,
 Alfheim botany, Otherside, Overworld titanium and Moon Stellaris pools. They also wrote the
 [replacement rules](src/main/resources/replacements) and matching translations in `assets/gregtech_mineralogy`.
 They refer to Minecraft, Terralith, Masterful Botany, Stellaris and World of Silence by ID.
 The source mods supply their blocks, models and loot.
+
+## Mineral references
+
+The [Chinese mineral list](https://zh.wikipedia.org/w/index.php?title=%E7%9F%BF%E7%89%A9%E5%88%97%E8%A1%A8&oldid=86775061)
+was a starting point for name research. Mineralogy uses a curated selection of mineral names, with original
+material definitions, colors and gameplay rules. The processing ratios are game design choices.
+[Perkins on tungsten minerals](https://geo.libretexts.org/Bookshelves/Geology/Mineralogy_%28Perkins_et_al.%29/14%3A_Mineral_Descriptions/14.10%3A_Tungstates_Molybdates_and_Chromates)
+and [USGS on phosphate rock](https://pubs.usgs.gov/publication/70186702) describe the natural deposits.
 
 ## GregTech Odyssey
 

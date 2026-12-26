@@ -1,6 +1,6 @@
 # GregTech Mineralogy
 
-Mineralogy is a GregTech CEu addon for Minecraft 26.1.2 and NeoForge. It requires the [ore catalog API](https://github.com/ajtn123/GregTech-Modern/commit/72959b89094c1aa7af7193e7959fc0dec17bf8b0) on the `26.1.2-gto` branch of GregTech Modern 8.0.0. GTOCEuM Core is optional.
+Mineralogy is a GregTech CEu addon for Minecraft 26.1.2 and NeoForge. Use the [ore and vein naming API](https://github.com/ajtn123/GregTech-Modern/commit/7131338597945afff9e7882560150904dce20380) on the `26.1.2-gto` branch of GregTech Modern 8.0.0. GTOCEuM Core is optional.
 
 ## Building
 
@@ -18,6 +18,24 @@ The default Maven directory is `../../local/maven`. The mod JAR goes to `build/l
 - During `PostMaterialEvent`, a pack can call `OreHosts.restrict` to declare the materials a host supports and `OreHosts.alias` to map an extra block state or a deferred block ID. A layer's target still limits placement.
 - Use `VeinPools.registerLayer` to register a single-dimension layer in the caller's namespace. Each applicable layer gets one draw from eligible positive-weight entries in the existing `gtceu:ore_vein` registry. `VeinPools.assign` can group layers into one draw without changing their individual host tests.
 - The `gregtech_mineralogy:dike` generator accepts GregTech's dike fields and uses the horizontal center recorded for prospecting and indicators. The original `gtceu:dike` remains available.
+
+## Minerals and specimens
+
+Start with [Specimens](src/main/java/cc/aoii/mineralogy/Specimens.java) for the 205 unassigned specimens.
+Entries are grouped by mineral family, followed by varieties and rocks. Each one declares a GT material,
+color and icon set. Use `gem` for a distinct gem form or `dust` for a powdered product. Both provide GT ore
+blocks in stone and deepslate. These entries have no veins, surface rocks or custom processing recipes.
+Planetary ores use the separate [host lists](src/main/java/cc/aoii/mineralogy/gto/HostMaterials.java).
+
+[Minerals](src/main/java/cc/aoii/mineralogy/Minerals.java) defines the two deposits used in existing veins.
+Wolframite occupies the former lithium tungstate slots in Scheelite veins. Its chemical bath takes the same
+acid and power per tungsten unit as Scheelite. The byproducts are iron(II) chloride and manganese(II) chloride.
+Phosphorite replaces the tricalcium phosphate slots in Apatite veins. Four dust separate into three tricalcium
+phosphate and one calcite. Both industrial compounds retain their GT dusts and recipes.
+
+Use `material.<namespace>.<name>.ore` for a mineral name that differs from its refined product, as with
+Halite, Sylvite, Niter and Limonite. The exact gem item label gives Cordierite its gem name, Iolite.
+English and Simplified Chinese labels live in [lang](src/main/resources/assets/gregtech_mineralogy/lang).
 
 ## Editing resources
 
@@ -51,8 +69,8 @@ Each vein ID is `gregtech_mineralogy:` followed by the path below `veins/` witho
 
 Gradle's [resource rules](gradle/resource-paths.json) select the optional pack by source file or folder.
 Unlisted sources load with the base addon. The eight path rules handle the registry directories for every pack.
-Adding a vein to an existing pool only requires a vein JSON and its labels. Use `gtceu.jei.ore_vein.<path>`
-for the recipe viewer and map, and `ore_vein.gregtech_mineralogy.<path>` for discoveries.
+Adding a vein to an existing pool requires a vein JSON and its labels. The recipe viewer, map and discoveries
+share one `ore_vein.gregtech_mineralogy.<path>` key per language.
 The JSON's `layer` and `dimension_filter` control where it generates. Each built-in pack uses the same
 [metadata template](src/main/resources/pack.mcmeta.template).
 
@@ -69,7 +87,7 @@ can cross a biome boundary. An empty pool skips its draw.
 
 ## Vein catalogs
 
-Mineralogy supplies 40 default definitions on GregTech's existing layers. The fork only mounts its standalone
+Mineralogy supplies 40 adapted defaults on GregTech's existing layers. The fork only mounts its standalone
 defaults when the provider does not supply a catalog.
 
 The 24 base conversions, [Overworld titanium](src/main/resources/veins/overworld/titanium.json)

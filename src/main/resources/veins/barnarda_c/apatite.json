@@ -37,7 +37,7 @@
         {
           "weight": 2,
           "targets": [
-            "gtceu:tricalcium_phosphate"
+            "gregtech_mineralogy:phosphorite"
           ],
           "min_size": 1,
           "max_size": 1

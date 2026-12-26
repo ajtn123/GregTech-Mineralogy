@@ -20,7 +20,7 @@
         "weight": 3
       },
       {
-        "block": "gtceu:tungstate",
+        "block": "gregtech_mineralogy:wolframite",
         "max_y": 55,
         "min_y": 35,
         "weight": 2

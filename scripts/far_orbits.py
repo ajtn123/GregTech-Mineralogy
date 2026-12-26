@@ -36,13 +36,11 @@ def assets():
 def languages():
     for lang, cheese, block in (("en_us", "Cheese", "Cheese Block"), ("zh_cn", "奶酪", "奶酪块")):
         path = ASSETS / f"lang/{lang}.json"
-        # Preserve the other veins' labels in both GT8 translations.
         entries = json.loads(path.read_bytes()) if path.exists() else {}
         entries[f"item.{NS}.cheese"] = cheese
         entries[f"block.{NS}.cheese_block"] = block
         entries[f"material.{NS}.cheese"] = cheese
-        for prefix in ("gtceu.jei.ore_vein", f"ore_vein.{NS}"):
-            entries[f"{prefix}.moon/minerals/cheese"] = "Moon Cheese Vein" if lang == "en_us" else "月球奶酪矿脉"
+        entries[f"ore_vein.{NS}.moon/minerals/cheese"] = "Moon Cheese Vein" if lang == "en_us" else "月球奶酪矿脉"
         write(path, entries)
 
 

@@ -19,6 +19,7 @@ public final class Mineralogy {
     public static final String ID = "gregtech_mineralogy";
 
     public Mineralogy(IEventBus bus) {
+        Minerals.register(bus);
         NativeLayer.register(bus);
         if (VeinPack.STELLARIS.enabled()) MoonCheese.register(bus);
 
