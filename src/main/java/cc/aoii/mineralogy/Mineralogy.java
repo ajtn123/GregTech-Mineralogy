@@ -6,6 +6,7 @@ import com.gregtechceu.gtceu.api.data.worldgen.ores.OreGenerationProvider;
 import com.gregtechceu.gtceu.api.registry.GTRegistries;
 import com.mojang.serialization.MapCodec;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.common.conditions.ICondition;
@@ -19,6 +20,7 @@ public final class Mineralogy {
 
     public Mineralogy(IEventBus bus) {
         NativeLayer.register(bus);
+        if (ModList.get().isLoaded(FarOrbitsOres.ID)) FarOrbitsOres.register(bus);
 
         var generators = DeferredRegister.<VeinGeneratorType<?>>create(GTRegistries.Keys.VEIN_GENERATOR, ID);
         generators.register("dike", () -> CenteredDike.TYPE);

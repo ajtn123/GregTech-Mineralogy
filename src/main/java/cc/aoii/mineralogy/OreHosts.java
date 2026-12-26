@@ -6,7 +6,10 @@ import com.gregtechceu.gtceu.api.data.chemical.material.properties.PropertyKey;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.api.data.worldgen.ores.OreGenerationProvider.OreFactories;
 import com.gregtechceu.gtceu.api.registry.GTRegistries;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.state.BlockState;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.Collection;
 import java.util.HashMap;
@@ -18,6 +21,8 @@ import java.util.Set;
 public final class OreHosts {
     private static final Set<TagPrefix> restricted = new HashSet<>();
     private static final Map<BlockState, TagPrefix> aliases = new HashMap<>();
+    private static final Map<Identifier, TagPrefix> deferred = new HashMap<>();
+    private static volatile Map<BlockState, TagPrefix> resolved = Map.of();
     private static boolean frozen;
 
     private OreHosts() {}
@@ -36,6 +41,18 @@ public final class OreHosts {
     /** Map one extra state. Layer targets still decide where the resulting ore can be placed. */
     public static void alias(BlockState state, TagPrefix host) {
         checkHost(host);
+        putAlias(state, host);
+    }
+
+    /** Resolve a mod block's default state after block registration. */
+    public static void alias(Identifier block, TagPrefix host) {
+        checkHost(host);
+        if (deferred.putIfAbsent(block, host) != null) {
+            throw new IllegalArgumentException("Duplicate ore host for " + block);
+        }
+    }
+
+    private static void putAlias(BlockState state, TagPrefix host) {
         if (state.isAir()) throw new IllegalArgumentException("Air cannot host ores");
         var previous = aliases.putIfAbsent(state, host);
         if (previous != null) {
@@ -51,6 +68,7 @@ public final class OreHosts {
 
     /** Canonical host suppliers can be read once all block registry events have completed. */
     static void checkAliases() {
+        deferred.forEach((id, host) -> putAlias(BuiltInRegistries.BLOCK.getValue(id).defaultBlockState(), host));
         if (aliases.isEmpty()) return;
         TagPrefix.ORES.forEach((prefix, type) -> {
             var state = type.stoneType().get();
@@ -58,11 +76,16 @@ public final class OreHosts {
                 throw new IllegalStateException("Ore host alias for " + state + " overlaps " + prefix.name);
             }
         });
+        resolved = Map.copyOf(aliases);
+    }
+
+    static @Nullable TagPrefix extraHost(BlockState state) {
+        return resolved.get(state);
     }
 
     record Host(Set<Material> materials, OreFactories factories) {}
 
-    record Catalog(Map<TagPrefix, Host> hosts, Set<Material> indicators, Map<BlockState, TagPrefix> extraStates) {}
+    record Catalog(Map<TagPrefix, Host> hosts, Set<Material> indicators) {}
 
     static Catalog freeze() {
         frozen = true;
@@ -77,6 +100,7 @@ public final class OreHosts {
             var factories = new OreFactories(prefix.blockConstructor(), prefix.blockItemConstructor());
             hosts.put(prefix, new Host(Set.copyOf(allowed), factories));
         }
-        return new Catalog(Map.copyOf(hosts), Set.copyOf(materials), Map.copyOf(aliases));
+        materials.removeIf(TagPrefix.surfaceRock::isIgnored);
+        return new Catalog(Map.copyOf(hosts), Set.copyOf(materials));
     }
 }

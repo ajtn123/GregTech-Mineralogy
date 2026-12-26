@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "gregtech_mineralogy:blocks/cheese_block",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "gregtech_mineralogy:cheese_block"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ]
+    }
+  ]
+}

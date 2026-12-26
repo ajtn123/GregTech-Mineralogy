@@ -14,8 +14,8 @@ The default Maven directory is `../../local/maven`. The mod JAR goes to `build/l
 
 ## Ore blocks and veins
 
-- Mineralogy takes a snapshot of ore materials and host prefixes after GregTech's material events. GregTech registers the chosen factories and indicators under the original IDs. This preserves its block items, models, loot, unification and machine lookups.
-- During `PostMaterialEvent`, a pack can call `OreHosts.restrict` to declare the materials a host supports and `OreHosts.alias` to map one additional block state. A layer's target still limits placement.
+- Mineralogy takes a snapshot of ore materials and host prefixes after GregTech's material events. GT8 registers the chosen ore blocks and indicators and supplies their block items, models, loot and unification.
+- During `PostMaterialEvent`, a pack can call `OreHosts.restrict` to declare the materials a host supports and `OreHosts.alias` to map an extra block state or a deferred block ID. A layer's target still limits placement.
 - Use `VeinPools.registerLayer` to register a single-dimension layer in the caller's namespace. Each applicable layer gets one draw from eligible positive-weight entries in the existing `gtceu:ore_vein` registry. `VeinPools.assign` can group layers into one draw without changing their individual host tests.
 - The `gregtech_mineralogy:dike` generator accepts GregTech's dike fields and uses the horizontal center recorded for prospecting and indicators. The original `gtceu:dike` remains available.
 
@@ -38,6 +38,29 @@ GregTech's `removeVanillaOreGen` setting controls the two Nether veins and the r
 
 These rules cover named placements. Mixed terrain, structures and crystal growth have separate generation paths. Existing chunks and player-placed blocks are left alone.
 
+## GTOCEuM and Far Orbits
+
+[OreMaterial](src/main/java/cc/aoii/mineralogy/gto/OreMaterial.java) defines 36 pack materials.
+Core supplies the registration order, its namespace, elements and flags. The six [optional packs](src/main/resources/gtoceum)
+contain another 114 vein definitions. The full pack has 182 veins at default settings. It also enables
+Ancient World deposits, Solar Surface Tartarite and Saturn Ring meteorites as their dimensions become available.
+
+With [Far Orbits](https://github.com/ajtn123/Stellaris-Far-Orbits) installed, GT8 generates the Moon Cheese ore
+from the `moon_stone` prefix and the `gregtech_mineralogy:cheese` material. The edible item is its raw ore.
+Nine pieces form a storage block. Only the cheese dike accepts lunar sand in the pack's lunar pool.
+
+Without Core, the [standalone profile](src/main/resources/far_orbits_standalone) adds 12 layered veins on
+Glacio, Venus and Mercury alongside the cheese dike. The eight planetary stone pairs and four deepslate pairs
+use GT8 materials. Far Orbits supplies the host rocks. With Core installed, the pack's planetary catalog
+replaces these 12 veins.
+
+Run `.\dev.ps1 port-mineralogy --check` from the parent GTOCEuM checkout with the GTOCore-Main reference
+history available. Drop `--check` to regenerate the [listed files](scripts/gtoceum.txt). In this addon,
+`python scripts/port_far_orbits.py <Ad-Astra-checkout>` converts the optional standalone veins from
+revision `5a98666`. Run `python scripts/far_orbits.py` for the food, recipes and labels and
+`python scripts/make_cheese_textures.py` with Pillow for the two cheese textures.
+
 ## License
 
-[LGPL-3.0-only](LICENSE), the same license as the GregTech fork. See [notices](NOTICE.md).
+[LGPL-3.0-only](LICENSE), the same license as the GregTech fork. Ad Astra's code and data retain their MIT
+notice. See [notices](NOTICE.md).

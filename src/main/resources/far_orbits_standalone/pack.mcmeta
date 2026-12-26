@@ -1,0 +1,13 @@
+{
+  "pack": {
+    "description": "GregTech Mineralogy (far_orbits_standalone)",
+    "min_format": [
+      101,
+      1
+    ],
+    "max_format": [
+      101,
+      1
+    ]
+  }
+}

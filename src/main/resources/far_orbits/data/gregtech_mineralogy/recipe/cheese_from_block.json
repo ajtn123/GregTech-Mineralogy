@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "gregtech_mineralogy:cheese_block"
+  ],
+  "result": {
+    "id": "gregtech_mineralogy:cheese",
+    "count": 9
+  }
+}

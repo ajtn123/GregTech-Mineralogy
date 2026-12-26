@@ -52,7 +52,7 @@ public final class MineralogyAddon extends OreGenerationProvider implements IGTA
 
     @Override
     public Optional<TagPrefix> extraHost(BlockState state) {
-        return Optional.ofNullable(catalog.extraStates().get(state));
+        return Optional.ofNullable(OreHosts.extraHost(state));
     }
 
     @Override
