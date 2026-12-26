@@ -12,7 +12,8 @@ CEu team and contributors supplies the ore factories, unification, weighted sele
 LGPL-3.0-only. The 40 [default definitions](src/main/resources/veins) in the Overworld stone and deepslate
 pools, Nether netherrack pool and End come from
 [GregTech Modern at 8036b845](https://github.com/ajtn123/GregTech-Modern/tree/8036b845c50a2b87a0247eb0dd012d9b70cfbc6e/src/generated/resources/data/gtceu/gtceu/ore_vein).
-Mineralogy maintains these under their original registry IDs.
+Mineralogy assigns its own dimension-based IDs and adapts the English and Chinese mineral names for GT8's
+map, recipe viewer and discovery labels in [lang](src/main/resources/assets/gregtech_mineralogy/lang).
 
 Mineralogy contributors wrote the 28 [veins](src/main/resources/veins) in the Nether ancient debris,
 Alfheim botany, Otherside, Overworld titanium and Moon Stellaris pools. They also wrote the

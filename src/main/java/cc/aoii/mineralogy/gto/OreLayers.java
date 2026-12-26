@@ -3,6 +3,7 @@
 // Uses GregTech Modern's ore tag builder conventions and resolves optional terrain by block ID. See NOTICE.md.
 package cc.aoii.mineralogy.gto;
 
+import cc.aoii.mineralogy.Mineralogy;
 import cc.aoii.mineralogy.OreHosts;
 import cc.aoii.mineralogy.VeinPools;
 import com.gregtechceu.gtceu.api.block.OreBlock;
@@ -41,7 +42,7 @@ public final class OreLayers {
             } else if (!HostMaterials.ids(name).isEmpty()) {
                 var stone = dimension.identifier().withSuffix("_stone");
                 if (name.equals("glacio") || name.equals("moon")) {
-                    tagged(owner, name, dimension, name);
+                    tagged(owner, name, dimension);
                 } else {
                     stone(owner, dimension, stone);
                 }
@@ -55,12 +56,12 @@ public final class OreLayers {
             prefixes.put(alfheim, prefix(owner, host, "living_rock", "Livingrock"));
         }
         tagged(owner, "ancient_world", ResourceKey.create(Registries.DIMENSION,
-                owner.makeResourceLocation("ancient_world")), "ancient");
-        tagged(owner, "overworld", Level.OVERWORLD, "overworld");
+                owner.makeResourceLocation("ancient_world")));
+        tagged(owner, "overworld", Level.OVERWORLD);
     }
 
-    private static void tagged(GTRegistrate owner, String layer, ResourceKey<Level> world, String name) {
-        var tag = TagKey.create(Registries.BLOCK, owner.makeResourceLocation(name + "_ore_replaceables"));
+    private static void tagged(GTRegistrate owner, String layer, ResourceKey<Level> world) {
+        var tag = TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Mineralogy.ID, "hosts/" + layer));
         VeinPools.registerLayer(owner, layer, world, () -> new TagMatchTest(tag));
     }
 

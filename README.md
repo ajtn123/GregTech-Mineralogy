@@ -22,7 +22,8 @@ The default Maven directory is `../../local/maven`. The mod JAR goes to `build/l
 ## Editing resources
 
 Start in [src/main/resources](src/main/resources). The [veins](src/main/resources/veins) folder has one
-directory per dimension. A dimension with multiple independent draws has one subdirectory per pool.
+directory per dimension. Subdirectories group competing veins in dimensions with multiple draws.
+Overworld titanium has its own draw and uses a single file.
 For example, [Mars iron](src/main/resources/veins/mars/iron.json) competes with all the other Mars veins.
 [Moon Cheese](src/main/resources/veins/moon/minerals/cheese.json) shares the Moon minerals draw and has
 its own host test.
@@ -36,12 +37,24 @@ its own host test.
 | [cheese](src/main/resources/cheese) | Storage recipes, loot and common tags. |
 | [assets](src/main/resources/assets/gregtech_mineralogy) | Client models, textures and translations. |
 
-Gradle's `processResources` copies server JSON using [resource-paths.json](gradle/resource-paths.json).
-Both sides omit `.json`. An exact entry takes precedence over the folder's `*`, which stands for the
-filename stem. For example, `veins/mars/iron.json` becomes `gtoceum_core:mars/iron_vein` in the Stellaris
-pack. A file's `layer` and `dimension_filter` still control where it generates. When adding a folder or
-renaming a file, check the path map for the intended pack and ID. Gradle builds each pack's metadata from
-[one template](src/main/resources/pack.mcmeta.template). Unknown paths and duplicate destinations fail the build.
+### Registry IDs
+
+Each vein ID is `gregtech_mineralogy:` followed by the path below `veins/` without `.json`.
+
+| Source file | Registry ID |
+| --- | --- |
+| `veins/mars/iron.json` | `gregtech_mineralogy:mars/iron` |
+| `veins/overworld/titanium.json` | `gregtech_mineralogy:overworld/titanium` |
+| `veins/moon/minerals/cheese.json` | `gregtech_mineralogy:moon/minerals/cheese` |
+| `hosts/moon.json` | `gregtech_mineralogy:hosts/moon` |
+| `deposits/meteorite/placed.json` | `gregtech_mineralogy:meteorite` |
+
+Gradle's [resource rules](gradle/resource-paths.json) select the optional pack by source file or folder.
+Unlisted sources load with the base addon. The eight path rules handle the registry directories for every pack.
+Adding a vein to an existing pool only requires a vein JSON and its labels. Use `gtceu.jei.ore_vein.<path>`
+for the recipe viewer and map, and `ore_vein.gregtech_mineralogy.<path>` for discoveries.
+The JSON's `layer` and `dimension_filter` control where it generates. Each built-in pack uses the same
+[metadata template](src/main/resources/pack.mcmeta.template).
 
 ### Biome filters
 
@@ -56,13 +69,13 @@ can cross a biome boundary. An empty pool skips its draw.
 
 ## Vein catalogs
 
-Mineralogy supplies the 40 default definitions with their original `gtceu` IDs. The fork only mounts its standalone defaults when the provider does not supply a catalog. Edit the addon's copies to change the managed defaults.
+Mineralogy supplies 40 default definitions on GregTech's existing layers. The fork only mounts its standalone
+defaults when the provider does not supply a catalog.
 
-The 24 base conversions, [Overworld titanium](src/main/resources/veins/overworld/titanium/titanium.json)
+The 24 base conversions, [Overworld titanium](src/main/resources/veins/overworld/titanium.json)
 and [three lunar conversions](src/main/resources/veins/moon/stellaris)
 use GregTech's layered generator. They place the original blocks directly to preserve their drops.
-Each vein's ID is `gregtech_mineralogy:<source namespace>/<placed feature path>`. Each catalog includes
-the biome modifiers that remove its original placements after biome additions.
+Each catalog includes the biome modifiers that remove its original placements after biome additions.
 
 | Source | Weighted draws per eligible grid cell |
 | --- | --- |

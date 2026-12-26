@@ -1,5 +1,5 @@
 {
-  "feature": "gtoceum_core:ancient_sky_stone",
+  "feature": "gregtech_mineralogy:ancient_sky_stone",
   "placement": [
     {
       "type": "minecraft:rarity_filter",

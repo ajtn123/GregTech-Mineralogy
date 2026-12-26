@@ -1,5 +1,5 @@
 {
-  "feature": "gtoceum_core:solar_surface_tartarite_blob",
+  "feature": "gregtech_mineralogy:solar_surface_tartarite",
   "placement": [
     {
       "type": "minecraft:count",

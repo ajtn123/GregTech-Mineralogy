@@ -44,7 +44,7 @@ final class MoonCheese {
 
         // Cheese competes in the lunar draw. Only its layer also accepts Moon sand.
         var moon = ResourceKey.create(Registries.DIMENSION, Identifier.parse("stellaris:moon"));
-        var ground = TagKey.create(Registries.BLOCK, owner.makeResourceLocation("moon_cheese_ore_replaceables"));
+        var ground = TagKey.create(Registries.BLOCK, owner.makeResourceLocation("hosts/moon_cheese"));
         VeinPools.registerLayer(owner, "moon_cheese", moon, () -> new TagMatchTest(ground));
         VeinPools.assign(owner.makeResourceLocation("moon_cheese"), Identifier.parse("gtoceum_core:moon"));
         bus.addListener((PostMaterialEvent event) -> {

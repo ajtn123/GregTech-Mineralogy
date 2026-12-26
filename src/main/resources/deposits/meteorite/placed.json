@@ -1,5 +1,5 @@
 {
-  "feature": "gtoceum_core:meteorite",
+  "feature": "gregtech_mineralogy:meteorite",
   "placement": [
     { "type": "minecraft:rarity_filter", "chance": 4 },
     { "type": "minecraft:in_square" },

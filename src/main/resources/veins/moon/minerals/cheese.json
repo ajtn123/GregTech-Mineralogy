@@ -41,7 +41,7 @@
             },
             "target": {
               "predicate_type": "minecraft:tag_match",
-              "tag": "gregtech_mineralogy:moon_cheese_ore_replaceables"
+              "tag": "gregtech_mineralogy:hosts/moon_cheese"
             }
           }
         ]

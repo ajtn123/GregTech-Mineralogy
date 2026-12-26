@@ -32,11 +32,9 @@ neoForge {
     }
 }
 
-// The source tree groups veins by dimension and draw pool. Only the packaged paths define registry IDs.
+// The path below veins/ is the ID. Select the optional pack separately from the registry.
 def pathsFile = file('gradle/resource-paths.json')
 def resourcePaths = new groovy.json.JsonSlurperClassic().parse(pathsFile)
-def packs = resourcePaths.values().findAll { it.startsWith('gtoceum/') }
-        .collect { it.split('/')[1] }.toSorted().unique()
 sourceSets.main.resources.exclude('pack.mcmeta.template')
 
 tasks.named('processResources', ProcessResources) {
@@ -44,16 +42,18 @@ tasks.named('processResources', ProcessResources) {
     duplicatesStrategy = DuplicatesStrategy.FAIL
     includeEmptyDirs = false
 
-    // An exact name overrides its folder's * rule. The JSON itself passes through unchanged.
     filesMatching('**/*.json') { entry ->
         if (entry.path.startsWith('assets/')) return
         def key = entry.path - ~/\.json$/
-        def folder = key.substring(0, key.lastIndexOf('/') + 1)
-        def target = resourcePaths[key] ?: resourcePaths[folder + '*']
-        if (!target) throw new GradleException("No resource path for ${entry.path} in gradle/resource-paths.json")
-        entry.path = target.replace('*', key.substring(folder.length())) + '.json'
+        def route = resourcePaths.paths.find { pattern, target -> key ==~ pattern }
+        if (!route) throw new GradleException("Unknown Mineralogy resource: ${entry.path}")
+        def pack = resourcePaths.packs.find { profile, roots ->
+            roots.any { key == it || key.startsWith(it + '/') }
+        }
+        def root = pack ? "gtoceum/${pack.key}/data/" : 'data/'
+        entry.path = root + key.replaceFirst(route.key, route.value) + '.json'
     }
-    packs.each { profile ->
+    resourcePaths.packs.keySet().each { profile ->
         from('src/main/resources/pack.mcmeta.template') {
             into "gtoceum/${profile}"
             rename { 'pack.mcmeta' }

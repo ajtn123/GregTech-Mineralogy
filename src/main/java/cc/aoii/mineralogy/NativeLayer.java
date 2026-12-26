@@ -17,7 +17,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import java.util.Set;
 
 /** These veins use explicit block states. Each target carries its own host test, including alternatives. */
-final class NativeLayer extends SimpleWorldGenLayer {
+public final class NativeLayer extends SimpleWorldGenLayer {
     private NativeLayer(Identifier id, ResourceKey<Level> dimension) {
         super(id, () -> AlwaysTrueTest.INSTANCE, Set.of(dimension));
     }

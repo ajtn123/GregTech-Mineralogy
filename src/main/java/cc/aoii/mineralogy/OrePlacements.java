@@ -16,7 +16,7 @@ import net.neoforged.neoforge.common.world.ModifiableBiomeInfo;
 import java.util.Optional;
 
 /** Remove named ore slots after all additions. Veins are placed independently by GregTech. */
-record OrePlacements(Optional<HolderSet<Biome>> biomes, HolderSet<PlacedFeature> remove) implements BiomeModifier {
+public record OrePlacements(Optional<HolderSet<Biome>> biomes, HolderSet<PlacedFeature> remove) implements BiomeModifier {
     static final MapCodec<OrePlacements> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             Biome.LIST_CODEC.optionalFieldOf("biomes").forGetter(OrePlacements::biomes),
             PlacedFeature.LIST_CODEC.fieldOf("remove").forGetter(OrePlacements::remove)
