@@ -58,7 +58,7 @@ final class SpecimenTagTest {
             }
         }
         for (var name : Set.of("ancient_debris", "resonant_quarz", "sculk_ore",
-                "silence_ore", "novite", "astrum_vitreus")) {
+                "silence_ore", "novite", "astrum_vitreus", "sky_stone")) {
             for (var item : items("native_finds/" + name)) {
                 assertFalse(minerals.has(item), item);
                 assertNull(owners.put(item, name), item);
@@ -74,6 +74,28 @@ final class SpecimenTagTest {
                 }
             }
         }
+    }
+
+    @Test
+    void specialQuartzHasIndependentProcessingAndOneSamplePerIdentity() throws IOException {
+        var catalog = resource("META-INF/mineralogy/catalog");
+        var minerals = catalog.getAsJsonObject("minerals");
+        var quartz = catalog.getAsJsonObject("families").getAsJsonArray("gregtech_mineralogy:quartz");
+        for (var id : Set.of("gtceu:nether_quartz", "gtceu:certus_quartz")) {
+            var entry = minerals.getAsJsonObject(id);
+            assertEquals("silica_quartz", entry.get("section").getAsString());
+            assertEquals("special", entry.get("kind").getAsString());
+            assertEquals(id, entry.get("processing").getAsString());
+            for (var member : quartz) assertNotEquals(id, member.getAsString());
+        }
+        var certus = samples("certus_quartz");
+        assertTrue(certus.containsAll(Set.of("ae2:certus_quartz_crystal", "ae2:charged_certus_quartz_crystal",
+                "ae2:certus_quartz_dust", "ae2:quartz_block", "ae2:quartz_cluster",
+                "ae2:small_quartz_bud", "ae2:medium_quartz_bud", "ae2:large_quartz_bud",
+                "ae2:damaged_budding_quartz", "ae2:chipped_budding_quartz",
+                "ae2:flawed_budding_quartz", "ae2:flawless_budding_quartz")));
+        assertFalse(certus.contains("ae2:fluix_crystal"));
+        assertEquals(Set.of("ae2:sky_stone_block"), items("native_finds/sky_stone"));
     }
 
     @Test

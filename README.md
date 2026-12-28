@@ -21,6 +21,8 @@ The default Maven directory is `../../local/maven`. The mod JAR goes to `build/l
 catalog can describe existing GT8 and Core materials without registering them again. A species or
 rock has its own ID. A variety points to its immediate parent. Members of a group can include other
 groups using `#` before the group name. Selecting a parent also selects its descendants.
+Certus Quartz and Nether Quartz are special entries in `silica_quartz`. Each keeps its own GT
+processing and sample tag. Ordinary Quartz and its varieties form a separate recipe family.
 
 [Specimens](src/main/java/cc/aoii/mineralogy/Specimens.java) supplies the colors, icons and item forms of
 213 additional materials. These include 173 species, 38 varieties, Amber as an organic specimen and
@@ -84,7 +86,7 @@ limit placement.
 | --- | --- |
 | [veins](src/main/resources/veins) | One directory per dimension. The path without the extension becomes the ID under `gregtech_mineralogy`. |
 | [hosts](src/main/resources/hosts) | Block tags that define replaceable rocks for each layer. |
-| [native_finds](src/main/resources/native_finds) | Six optional item tags for existing Minecraft, World of Silence and Stellaris finds, independent of the mineral catalog. |
+| [native_finds](src/main/resources/native_finds) | Seven optional item tags for Minecraft, World of Silence, Stellaris and AE2 finds outside the mineral catalog. |
 | [deposits](src/main/resources/deposits) | Frequency, placement, ore bands and weighted fringes of the four feature deposits. |
 | [replacements](src/main/resources/replacements) | Biome modifiers that remove named placements after biome additions. |
 | [cheese](src/main/resources/cheese) | Storage recipes, loot and common tags. |
@@ -125,6 +127,21 @@ definitions can leave a predicted site empty.
 a server-side chunk attachment. It records successful GT placements at formation and omits collectibles.
 The host pack uses these counts for estimates and scans live blocks for surveys and mining. The two
 estimates can differ after a player works a vein.
+
+### Growing crystals
+
+The [Pluto violet vein](src/main/resources/veins/pluto/violet.json) and
+[Ancient World Certus deposit](src/main/resources/deposits/ancient_certus/configured.json) each have
+a `growth` rule. `one_in` applies once per deposit. On a hit, `variants` selects a native block by
+weight. Missing blocks are skipped, so the addon can run without AE2. Crystal growth uses a separate
+random stream and leaves mineral weights and drops unchanged.
+
+- A vug opens only if the entire pocket and its solid wall fit inside the chunk. The Pluto vein
+  can place one budding block against the wall, leaving the centre open.
+- [AncientDeposit](src/main/java/cc/aoii/mineralogy/gto/AncientDeposit.java) registers both Ancient
+  World features when Core supplies the dimension and AE2 blocks. It checks the exposed faces of
+  Certus ore for two open cells. The first cell holds the budding block and the second allows growth.
+  The deposit keeps its ore layers and brushable blocks.
 
 ### Collectible pockets
 

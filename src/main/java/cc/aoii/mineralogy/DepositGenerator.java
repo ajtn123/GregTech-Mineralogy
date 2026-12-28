@@ -10,11 +10,13 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.valueproviders.IntProvider;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.chunk.BulkSectionAccess;
+import net.minecraft.world.level.levelgen.XoroshiroRandomSource;
 
 import java.util.List;
 import java.util.Locale;
@@ -37,18 +39,20 @@ final class DepositGenerator extends VeinGenerator {
             DepositOre.CODEC.listOf(0, 64).optionalFieldOf("trace", List.of()).forGetter(g -> g.trace),
             Region.CODEC.optionalFieldOf("region").forGetter(DepositGenerator::region),
             GemPocket.CODEC.optionalFieldOf("pocket").forGetter(DepositGenerator::pocket),
+            CrystalGrowth.CODEC.optionalFieldOf("growth").forGetter(g -> g.growth),
             Codec.STRING.optionalFieldOf("hint").forGetter(DepositGenerator::hint),
             Codec.BOOL.optionalFieldOf("district", false).forGetter(g -> g.district))
             .apply(instance, DepositGenerator::new));
     static final VeinGeneratorType<DepositGenerator> TYPE = new VeinGeneratorType<>(CODEC,
             () -> new DepositGenerator(OreBody.Shape.LENS, List.of(), List.of(), List.of(), List.of(),
-                    Optional.empty(), Optional.empty(), Optional.empty(), false));
+                    Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(), false));
 
     private final OreBody.Shape shape;
     private final List<String> hosts;
     private final List<DepositOre> main, band, trace, palette;
     private final Optional<Region> region;
     private final Optional<GemPocket> pocket;
+    private final Optional<CrystalGrowth> growth;
     private final Optional<String> hint;
     private final int total, traceStart;
     private final boolean district;
@@ -57,7 +61,7 @@ final class DepositGenerator extends VeinGenerator {
 
     private DepositGenerator(OreBody.Shape shape, List<String> hosts, List<DepositOre> main, List<DepositOre> band,
                              List<DepositOre> trace, Optional<Region> region, Optional<GemPocket> pocket,
-                             Optional<String> hint, boolean district) {
+                             Optional<CrystalGrowth> growth, Optional<String> hint, boolean district) {
         this.shape = shape;
         this.hosts = hosts;
         this.main = main;
@@ -65,6 +69,7 @@ final class DepositGenerator extends VeinGenerator {
         this.trace = trace;
         this.region = region;
         this.pocket = pocket;
+        this.growth = growth;
         this.hint = hint;
         this.district = district;
         // Regional tonnage comes from the same industrial bands. No collectible, trace or native rule is multiplied.
@@ -141,14 +146,14 @@ final class DepositGenerator extends VeinGenerator {
         }
         if (shape == OreBody.Shape.VUG && !blocks.isEmpty()) {
             int radius = body.cavityRadius();
-            blocks.put(origin, (access, section) -> openPocket(access, origin, radius));
+            blocks.put(origin, (access, section) -> openPocket(access, origin, radius, seed));
         }
         return blocks;
     }
 
     // Inspect the pocket and its entire one-block wall before removing a single block. The wall
     // can contain earlier ore placements. The interior must be plain host rock in this same chunk.
-    private void openPocket(BulkSectionAccess access, BlockPos center, int radius) {
+    private void openPocket(BulkSectionAccess access, BlockPos center, int radius, long seed) {
         int shell = radius + 1;
         int cx = center.getX() & 15, cz = center.getZ() & 15;
         if (cx < shell || cx + shell > 15 || cz < shell || cz + shell > 15) return;
@@ -168,6 +173,18 @@ final class DepositGenerator extends VeinGenerator {
                 }
             }
         }
+        // Use one wall-adjacent cell of the verified hollow. The centre stays free even at radius one.
+        var air = Blocks.CAVE_AIR.defaultBlockState();
+        var lining = air;
+        var site = center;
+        if (growth.isPresent()) {
+            var random = new XoroshiroRandomSource(seed ^ 0x5469F631C957BE21L);
+            var crystal = growth.get().roll(random);
+            if (crystal != null) {
+                site = center.relative(Direction.getRandom(random), radius);
+                lining = crystal;
+            }
+        }
         for (int x = -radius; x <= radius; x++) {
             for (int z = -radius; z <= radius; z++) {
                 for (int y = -radius; y <= radius; y++) {
@@ -175,7 +192,7 @@ final class DepositGenerator extends VeinGenerator {
                     pos.setWithOffset(center, x, y, z);
                     var section = access.getSection(pos);
                     if (section != null) section.setBlockState(pos.getX() & 15, pos.getY() & 15, pos.getZ() & 15,
-                            Blocks.CAVE_AIR.defaultBlockState(), false);
+                            pos.equals(site) ? lining : air, false);
                 }
             }
         }

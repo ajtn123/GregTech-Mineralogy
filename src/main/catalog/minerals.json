@@ -84,6 +84,7 @@
       "gregtech_mineralogy:sardonyx": "gregtech_mineralogy:onyx",
       "gregtech_mineralogy:tigers_eye": "gregtech_mineralogy:quartz"
     },
+    "special": ["gtceu:nether_quartz", "gtceu:certus_quartz"],
     "mineraloid": ["gtceu:opal"],
     "rocks": ["gregtech_mineralogy:chert"]
   },
@@ -346,9 +347,6 @@
   "volcanic_glass": {
     "rocks": ["gtceu:obsidian", "gtceu:perlite"]
   },
-  "ae_crystals": {
-    "special": ["gtceu:certus_quartz"]
-  },
   "ancient_world_fiction": {
     "special": [
       "gtoceum_core:origin_core_crystal", "gtoceum_core:remnant_spirit_stone",
@@ -388,7 +386,7 @@
     ]
   },
   "minecraft_fiction": {
-    "special": ["gtceu:nether_quartz", "gtceu:redstone"]
+    "special": ["gtceu:redstone"]
   },
   "space_fiction": {
     "special": ["gtoceum_core:calorite", "gtoceum_core:desh", "gtoceum_core:ostrum"]

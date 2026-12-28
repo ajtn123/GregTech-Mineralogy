@@ -1,11 +1,19 @@
 {
-  "type": "gtoceum_core:ancient_certus",
+  "type": "gregtech_mineralogy:ancient_certus",
   "config": {
     "core": [
       "gtceu:quartzite",
       "gtceu:certus_quartz",
       "gtceu:barite"
     ],
+    "growth": {
+      "one_in": 4,
+      "variants": [
+        { "block": "ae2:damaged_budding_quartz", "weight": 70 },
+        { "block": "ae2:chipped_budding_quartz", "weight": 25 },
+        { "block": "ae2:flawed_budding_quartz", "weight": 5 }
+      ]
+    },
     "size": {
       "type": "minecraft:uniform",
       "min_inclusive": 10,

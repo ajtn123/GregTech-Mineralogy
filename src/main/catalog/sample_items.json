@@ -19,8 +19,17 @@
   ],
   "gtceu:certus_quartz": [
     "ae2:certus_quartz_crystal",
+    "ae2:charged_certus_quartz_crystal",
     "ae2:certus_quartz_dust",
-    "ae2:quartz_block"
+    "ae2:quartz_block",
+    "ae2:damaged_budding_quartz",
+    "ae2:chipped_budding_quartz",
+    "ae2:flawed_budding_quartz",
+    "ae2:flawless_budding_quartz",
+    "ae2:small_quartz_bud",
+    "ae2:medium_quartz_bud",
+    "ae2:large_quartz_bud",
+    "ae2:quartz_cluster"
   ],
   "gtceu:clay": [
     "minecraft:clay_ball",

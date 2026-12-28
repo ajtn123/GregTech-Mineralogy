@@ -1,5 +1,5 @@
 {
-  "type": "gtoceum_core:ancient_sky_stone",
+  "type": "gregtech_mineralogy:ancient_sky_stone",
   "config": {
     "size": {
       "type": "minecraft:uniform",

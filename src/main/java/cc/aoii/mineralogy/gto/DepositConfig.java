@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: LGPL-3.0-only
 package cc.aoii.mineralogy.gto;
 
+import cc.aoii.mineralogy.CrystalGrowth;
 import com.gregtechceu.gtceu.api.data.chemical.material.Material;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.api.registry.GTRegistries;
@@ -18,9 +19,11 @@ import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfigur
 
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 
 /** GT ore bands and edge minerals. The same configured feature data selects blocks at build time. */
-public record DepositConfig(List<Material> core, IntProvider size, List<Inclusion> fringe)
+public record DepositConfig(List<Material> core, IntProvider size, List<Inclusion> fringe,
+                            Optional<CrystalGrowth> growth)
         implements FeatureConfiguration {
     public record Inclusion(Material block, int weight) implements WeightedEntry {
         static final Codec<Inclusion> CODEC = RecordCodecBuilder.create(instance -> instance.group(
@@ -36,7 +39,8 @@ public record DepositConfig(List<Material> core, IntProvider size, List<Inclusio
                         GTRegistries.MATERIALS.byNameCodec().listOf(bands, bands).fieldOf("core"))
                         .forGetter(DepositConfig::core),
                 IntProviders.codec(1, 64).fieldOf("size").forGetter(DepositConfig::size),
-                Inclusion.CODEC.listOf(1, 32).fieldOf("fringe").forGetter(DepositConfig::fringe))
+                Inclusion.CODEC.listOf(1, 32).fieldOf("fringe").forGetter(DepositConfig::fringe),
+                CrystalGrowth.CODEC.optionalFieldOf("growth").forGetter(DepositConfig::growth))
                 .apply(instance, DepositConfig::new));
     }
 

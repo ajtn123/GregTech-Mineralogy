@@ -20,6 +20,15 @@
     "type": "gregtech_mineralogy:deposit",
     "shape": "vug",
     "hosts": ["pluto_stone"],
+    "growth": {
+      "one_in": 3,
+      "variants": [
+        { "block": "ae2:damaged_budding_quartz", "weight": 20 },
+        { "block": "ae2:chipped_budding_quartz", "weight": 59 },
+        { "block": "ae2:flawed_budding_quartz", "weight": 20 },
+        { "block": "ae2:flawless_budding_quartz", "weight": 1 }
+      ]
+    },
     "main": [{"block": "gtceu:certus_quartz", "weight": 35}, {"block": "gtceu:quartzite", "weight": 35}],
     "band": [
       {"block": "gregtech_mineralogy:ametrine", "weight": 7},
