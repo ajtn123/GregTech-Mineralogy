@@ -10,7 +10,7 @@ displayName = "GregTech Mineralogy"
 displayURL = "https://github.com/ajtn123/GregTech-Mineralogy"
 authors = "ajtn123"
 description = '''
-Ore materials, host rocks, deposits and vein generation for the GTOCEuM fork of GregTech CEu.
+Minerals, ores, reservoirs, lakes and atmospheric resources for the GTOCEuM fork of GregTech CEu.
 '''
 
 [[dependencies.gregtech_mineralogy]]
@@ -41,3 +41,7 @@ type = "optional"
 versionRange = "[0.2.0-dev,)"
 ordering = "AFTER"
 side = "BOTH"
+
+[[mixins]]
+config = "gregtech_mineralogy.stellaris.mixins.json"
+requiredMods = ["stellaris", "gregtech_chemistry"]

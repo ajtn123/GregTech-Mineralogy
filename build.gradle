@@ -55,11 +55,12 @@ tasks.named('processResources', ProcessResources) {
     includeEmptyDirs = false
 
     filesMatching('**/*.json') { entry ->
-        if (entry.path.startsWith('assets/') || entry.path.startsWith('META-INF/mineralogy/') ||
+        if (entry.path.endsWith('.mixins.json') || entry.path.startsWith('assets/') || entry.path.startsWith('META-INF/mineralogy/') ||
                 entry.path.startsWith('data/gregtech_mineralogy/tags/item/')) return
         def key = entry.path - ~/\.json$/
-        def route = resourcePaths.paths.find { pattern, target -> key ==~ pattern }
-        if (!route) throw new GradleException("Unknown Mineralogy resource: ${entry.path}")
+        def matches = resourcePaths.paths.findAll { pattern, target -> key ==~ pattern }
+        if (matches.size() != 1) throw new GradleException("Expected one path for ${key}, found ${matches.keySet()}")
+        def route = matches.entrySet().first()
         def pack = resourcePaths.packs.find { profile, roots ->
             roots.any { key == it || key.startsWith(it + '/') }
         }

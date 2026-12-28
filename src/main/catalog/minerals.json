@@ -169,7 +169,7 @@
       "gregtech_mineralogy:dumortierite", "gregtech_mineralogy:fayalite", "gregtech_mineralogy:forsterite",
       "gregtech_mineralogy:grandidierite", "gtceu:grossular", "gtceu:kyanite", "gtceu:pyrope",
       "gregtech_mineralogy:sillimanite",
-      "gtceu:spessartine", "gregtech_mineralogy:staurolite", "gtoceum_core:thorite",
+      "gtceu:spessartine", "gregtech_mineralogy:staurolite", "gregtech_chemistry:thorite",
       "gregtech_mineralogy:titanite", "gtceu:topaz", "gtceu:uvarovite", "gregtech_mineralogy:willemite",
       "gtoceum_core:zircon"
     ],
@@ -185,7 +185,7 @@
       "gtceu:blue_topaz": "gtceu:topaz",
       "gregtech_mineralogy:demantoid": "gtceu:andradite",
       "gregtech_mineralogy:peridot": "gtceu:olivine",
-      "gtoceum_core:red_zircon": "gtoceum_core:zircon",
+      "gregtech_chemistry:red_zircon": "gtoceum_core:zircon",
       "gregtech_mineralogy:tsavorite": "gtceu:grossular"
     }
   },

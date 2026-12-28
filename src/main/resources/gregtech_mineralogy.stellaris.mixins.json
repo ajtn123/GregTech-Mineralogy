@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8.7",
+  "package": "cc.aoii.mineralogy.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "StellarisOilMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -7,6 +7,9 @@
     ],
     "ancient_world": ["veins/ancient_world", "hosts/ancient_world", "deposits/ancient_certus", "deposits/ancient_sky_stone"],
     "stellaris": [
+      "lakes", "reservoirs/moon", "reservoirs/mars", "reservoirs/mercury", "reservoirs/venus", "reservoirs/ceres",
+      "reservoirs/io", "reservoirs/ganymede", "reservoirs/titan", "reservoirs/enceladus", "reservoirs/pluto",
+      "reservoirs/barnarda_c", "reservoirs/solar_surface",
       "veins/overworld/titanium", "veins/moon", "veins/mars", "veins/mercury", "veins/venus",
       "veins/ceres", "veins/io", "veins/ganymede", "veins/enceladus", "veins/titan",
       "veins/pluto", "veins/glacio", "veins/barnarda_c",
@@ -15,6 +18,12 @@
     ]
   },
   "paths": {
+    "lakes/([^/]+)/configured": "stellaris/worldgen/configured_feature/lake_$1",
+    "lakes/([^/]+)/(surface|underground)": "stellaris/worldgen/placed_feature/lake_$1_$2",
+    "reservoirs/overworld/(.+)": "gtceu/gtceu/bedrock_fluid/$1_deposit",
+    "reservoirs/nether/lava": "gtceu/gtceu/bedrock_fluid/lava_deposit",
+    "reservoirs/nether/natural_gas": "gtceu/gtceu/bedrock_fluid/nether_natural_gas_deposit",
+    "reservoirs/((?!overworld/|nether/)[^/]+/[^/]+)": "gregtech_mineralogy/gtceu/bedrock_fluid/$1",
     "veins/(.+)": "gregtech_mineralogy/gtceu/ore_vein/$1",
     "hosts/(.+)": "gregtech_mineralogy/tags/block/hosts/$1",
     "native_finds/(.+)": "gregtech_mineralogy/tags/item/native_finds/$1",

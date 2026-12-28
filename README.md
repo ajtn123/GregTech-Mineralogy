@@ -1,8 +1,8 @@
 # GregTech Mineralogy
 
-Mineralogy supplies GregTech's ore catalog for Minecraft 26.1.2 and NeoForge. It requires GregTech Modern
+Mineralogy supplies GregTech's ore and natural fluid catalogs for Minecraft 26.1.2 and NeoForge. It requires GregTech Modern
 8.0.0 from the [26.1.2-gto branch](https://github.com/ajtn123/GregTech-Modern/tree/26.1.2-gto),
-including the [processing and world generation hooks](https://github.com/ajtn123/GregTech-Modern/commit/e4b18e437702e0169d8e2ad73d1a5d1a28042a4d).
+including the [deposit and atmospheric collection hooks](https://github.com/ajtn123/GregTech-Modern/commit/f013911b33680b6b3c1fe3462c74bfc2d659634d).
 GTOCEuM Core is optional. The full pack includes 157 grid veins and four feature deposits across 20 worlds.
 
 ## Building
@@ -55,6 +55,24 @@ The 12 existing varieties such as Emerald and Ruby retain their own processing a
   Halite, Sylvite, Niter and Limonite. The [translations](src/main/resources/assets/gregtech_mineralogy/lang)
   include English and Simplified Chinese.
 
+## Natural fluids
+
+The [reservoirs](src/main/resources/reservoirs) directory holds eight base fields and twenty
+planetary fields. The base data uses the same IDs as GT8's standalone pack, which stays disabled
+while Mineralogy supplies the catalog. GT8 persists each field and applies depletion during drilling.
+[Reservoirs](src/main/java/cc/aoii/mineralogy/Reservoirs.java) exposes the local yield and a
+dimension survey for scanners, drilling and remote machinery. A plain dimension record cannot select
+a biome-only field such as an ocean saltwater deposit.
+
+[Atmospheres](src/main/java/cc/aoii/mineralogy/Atmospheres.java) defines collector sites, phases,
+amounts and circuit settings. Core binds the additional sites to its own controllers and space travel
+rules. The three basic GT8 collector recipes work without Core.
+
+The planetary pack also supplies [oil and lunar lakes](src/main/resources/lakes). They replace
+the original Stellaris features under the same IDs. With Stellaris and GregTech Chemistry installed,
+Mineralogy disables the independent pumpjack reserve roll. Chemistry provides the fluids and
+processing. Mineralogy has no required dependency on Chemistry.
+
 ## Resource packs
 
 [The artwork guide](RESOURCE_PACKS.md) covers mineral, family, group and host overrides. For example,
@@ -89,6 +107,8 @@ limit placement.
 | [native_finds](src/main/resources/native_finds) | Seven optional item tags for Minecraft, World of Silence, Stellaris and AE2 finds outside the mineral catalog. |
 | [deposits](src/main/resources/deposits) | Frequency, placement, ore bands and weighted fringes of the four feature deposits. |
 | [replacements](src/main/resources/replacements) | Biome modifiers that remove named placements after biome additions. |
+| [reservoirs](src/main/resources/reservoirs) | Bedrock fluids by dimension with weights, yields and depletion rates. |
+| [lakes](src/main/resources/lakes) | Stellaris configured and placed features for oil and Blue Liquid. |
 | [cheese](src/main/resources/cheese) | Storage recipes, loot and common tags. |
 | [assets](src/main/resources/assets/gregtech_mineralogy) | Client models, textures and translations. |
 

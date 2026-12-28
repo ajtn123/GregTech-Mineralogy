@@ -2,8 +2,17 @@
 
 [GregTech Mineralogy](https://github.com/ajtn123/GregTech-Mineralogy) is by ajtn123 and contributors.
 Our code, artwork and data use [LGPL-3.0-only](LICENSE), which adds permissions to [GPL-3.0](LICENSES/GPL-3.0.txt).
-The source for each build is the corresponding commit in this repository. The Ad Astra material described below
-retains its MIT terms.
+The source for each build is the corresponding commit in this repository. The Ad Astra and Stellaris materials described below
+retain their MIT terms.
+
+## Natural fluids
+
+The eight terrestrial and Nether reservoirs and base air collection rules adapt the
+[GregTech CEu defaults](https://github.com/ajtn123/GregTech-Modern/tree/c90771bf7476e7117e3cbad3127c3bf5d561be75)
+under LGPL-3.0-only. The planetary reservoirs and additional collection rules in `Atmospheres.java`
+adapt GregTech Odyssey's GTOBedrockFluids, GasCollector, LargeGasCollector and PlanetaryGasCollector from
+[the LGPL revision](https://github.com/GregTech-Odyssey/GTOCore-Main/tree/4c4e354d2287be04f1f9ebe92234f104ac60ba3c/src/main/java/com/gtocore).
+They use the normal yields, the pack's planet IDs and a shared table for machine bindings.
 
 ## GregTech CEu
 
@@ -68,3 +77,10 @@ art, models or translation files.
 
 The Gradle wrapper scripts and JAR are by the Gradle authors and distributed under the
 [Apache License 2.0](gradle/wrapper/LICENSE). They stay out of the mod JAR.
+
+## Planetary lakes
+
+The five definitions in `src/main/resources/lakes/` adapt the oil and lunar lake features of
+[Stellaris 2.0.12](https://github.com/st0x0ef/stellaris-2.0), copyright (c) 2026 st0x0ef,
+under the [MIT License](LICENSES/MIT-Stellaris.txt). They retain the native placement IDs
+and frequencies. Oil is the GregTech fluid block.

@@ -46,6 +46,7 @@ public final class MineralogyAddon extends OreGenerationProvider implements IGTA
     @Override
     public void addRecipes(RecipeOutput provider) {
         Minerals.recipes(provider);
+        Atmospheres.baseRecipes(provider);
     }
 
     @Override
