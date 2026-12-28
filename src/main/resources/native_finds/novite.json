@@ -1,0 +1,9 @@
+{
+  "values": [
+    { "id": "stellaris:novite_ore", "required": false },
+    { "id": "stellaris:raw_novite", "required": false },
+    { "id": "stellaris:raw_novite_block", "required": false },
+    { "id": "stellaris:novite_ingot", "required": false },
+    { "id": "stellaris:novite_block", "required": false }
+  ]
+}

@@ -17,6 +17,7 @@
   "paths": {
     "veins/(.+)": "gregtech_mineralogy/gtceu/ore_vein/$1",
     "hosts/(.+)": "gregtech_mineralogy/tags/block/hosts/$1",
+    "native_finds/(.+)": "gregtech_mineralogy/tags/item/native_finds/$1",
     "replacements/(.+)": "gregtech_mineralogy/neoforge/biome_modifier/$1",
     "deposits/([^/]+)/configured": "gregtech_mineralogy/worldgen/configured_feature/$1",
     "deposits/([^/]+)/placed": "gregtech_mineralogy/worldgen/placed_feature/$1",

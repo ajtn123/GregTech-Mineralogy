@@ -159,9 +159,52 @@ def compileCatalog = tasks.register('compileMineralCatalog') {
                 writeJson("data/gregtech_mineralogy/tags/item/$category/$name/$grade", [values: values])
             }
         }
-        // Retire stale tags on an incremental build after deleting a family.
+        // Use exact item IDs for collecting. Broad recipe tags can conflate varieties or e.g. Quartz
+        // and Nether Quartz. GT form availability depends on the material, installed mods and hosts.
+        def samples = json.parse(new File(source, 'sample_items.json'))
+        def unknown = samples.keySet() - minerals.keySet()
+        if (unknown) throw new GradleException("Unknown sample materials: $unknown")
+        def ores = [:].withDefault { new TreeSet() }
+        hosts.values().each { byHost ->
+            byHost.each { host, members ->
+                members.each { id -> ores[id].add(host) }
+            }
+        }
+        def exact = [:]
+        def writeSample = { id, entry ->
+            def (namespace, name) = id.split(':')
+            def values = new LinkedHashSet<String>()
+            values.addAll(samples.getOrDefault(id, []))
+            if (id != 'gregtech_mineralogy:cheese') {
+                // An optional reference is ignored when GT substitutes a native item or omits a form.
+                def forms = ["raw_${name}", "raw_${name}_block", "crushed_${name}_ore",
+                             "purified_${name}_ore", "refined_${name}_ore", "impure_${name}_dust",
+                             "pure_${name}_dust", "${name}_block", "${name}_ingot", "${name}_nugget"]
+                if (entry.processing == id) {
+                    forms.addAll(["${name}_dust", "small_${name}_dust", "tiny_${name}_dust"])
+                }
+                ['', 'chipped_', 'flawed_', 'flawless_', 'exquisite_'].each { grade ->
+                    forms.add("${grade}${name}_gem")
+                }
+                forms.each { form -> values.add(namespace + ':' + form) }
+                // OreHosts retains a stone form for established processing routes.
+                if (namespace != 'gregtech_mineralogy' || name in ['fluorite', 'phosphorite', 'wolframite']) {
+                    ores[id].add('stone')
+                }
+            }
+            ores[id].each { host ->
+                values.add(namespace + ':' + (host == 'stone' ? '' : host + '_') + name + '_ore')
+            }
+            values.each { item ->
+                if (exact.put(item, id) != null) throw new GradleException("Ambiguous specimen item $item")
+            }
+            writeJson("data/gregtech_mineralogy/tags/item/specimens/$name",
+                    [values: values.collect { [id: it, required: false] }])
+        }
+        // Retire stale tags on an incremental build after deleting a material or a family.
         def tags = new File(dir, 'data/gregtech_mineralogy/tags/item')
         if (tags.isDirectory()) tags.deleteDir()
+        minerals.each { id, entry -> writeSample(id, entry) }
         families.each { id, members -> writeTags('families', paths[id], members) }
         expanded.each { name, members -> writeTags('groups', name, members) }
         writeJson('META-INF/mineralogy/catalog', [minerals: minerals, groups: expanded, families: families,

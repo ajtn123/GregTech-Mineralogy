@@ -1,0 +1,9 @@
+{
+  "values": [
+    { "id": "world_of_silence:sculk_ore", "required": false },
+    { "id": "world_of_silence:echo_slade_sculk_ore", "required": false },
+    { "id": "world_of_silence:sculk_scraps", "required": false },
+    { "id": "world_of_silence:sculk_ingot", "required": false },
+    { "id": "world_of_silence:sculk_block", "required": false }
+  ]
+}

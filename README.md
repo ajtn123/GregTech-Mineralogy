@@ -37,6 +37,12 @@ The 12 existing varieties such as Emerald and Ruby retain their own processing a
   Morganite, Red Beryl and Emerald. `#gregtech_mineralogy:groups/feldspar/gems` accepts regular gems of that group.
   Chipped, flawed, flawless and exquisite gems have separate tags. Exact tags such as `#c:gems/beryl`
   still identify the original material.
+- Use `#gregtech_mineralogy:specimens/aquamarine` to accept one identifiable sample across hosts,
+  gem grades and processing stages. Clean Beryl dust belongs only to Beryl. These item tags cover
+  all 407 catalog entries, including existing GT and Core materials. They are independent of the
+  narrower set of 213 additional materials selected by `MineralCatalog.isSpecimen`.
+  [Additional items](src/main/catalog/sample_items.json) cover vanilla and mod substitutions.
+  The first entry can supply a display icon in the pack. Missing forms and optional mods are skipped.
 - [Minerals](src/main/java/cc/aoii/mineralogy/Minerals.java) defines Wolframite and Phosphorite.
   They supply the industrial tungsten and phosphate routes. Lithium tungstate and tricalcium phosphate
   keep their GT dust forms. The same class registers Fluorite for the base Overworld and Core's
@@ -58,7 +64,7 @@ usual GT model. The selector and model tests run with `./gradlew test` without s
 ## Ore blocks
 
 [compileMineralCatalog](gradle/catalog.gradle) runs during resource processing. It expands the hierarchy,
-writes the gem tags and computes the rock and mineral pairs needed by each built-in pack. It reads the
+writes the gem and specimen tags and computes the rock and mineral pairs needed by each built-in pack. It reads the
 [vein definitions](src/main/resources/veins), [feature configurations](src/main/resources/deposits) and
 [managed hosts](src/main/catalog/hosts.json). Meteorite recipes select from those existing forms.
 
@@ -78,6 +84,7 @@ limit placement.
 | --- | --- |
 | [veins](src/main/resources/veins) | One directory per dimension. The path without the extension becomes the ID under `gregtech_mineralogy`. |
 | [hosts](src/main/resources/hosts) | Block tags that define replaceable rocks for each layer. |
+| [native_finds](src/main/resources/native_finds) | Six optional item tags for existing Minecraft, World of Silence and Stellaris finds, independent of the mineral catalog. |
 | [deposits](src/main/resources/deposits) | Frequency, placement, ore bands and weighted fringes of the four feature deposits. |
 | [replacements](src/main/resources/replacements) | Biome modifiers that remove named placements after biome additions. |
 | [cheese](src/main/resources/cheese) | Storage recipes, loot and common tags. |

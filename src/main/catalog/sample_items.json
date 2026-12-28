@@ -1,0 +1,177 @@
+{
+  "gregtech_mineralogy:cheese": [
+    "gregtech_mineralogy:cheese",
+    "gregtech_mineralogy:cheese_block"
+  ],
+  "gtceu:amethyst": [
+    "minecraft:amethyst_shard",
+    "minecraft:amethyst_block",
+    "minecraft:amethyst_cluster"
+  ],
+  "gtceu:andesite": [
+    "minecraft:andesite"
+  ],
+  "gtceu:basalt": [
+    "minecraft:basalt"
+  ],
+  "gtceu:calcite": [
+    "minecraft:calcite"
+  ],
+  "gtceu:certus_quartz": [
+    "ae2:certus_quartz_crystal",
+    "ae2:certus_quartz_dust",
+    "ae2:quartz_block"
+  ],
+  "gtceu:clay": [
+    "minecraft:clay_ball",
+    "minecraft:clay"
+  ],
+  "gtceu:coal": [
+    "minecraft:coal",
+    "minecraft:coal_block",
+    "minecraft:coal_ore",
+    "minecraft:deepslate_coal_ore"
+  ],
+  "gtceu:copper": [
+    "minecraft:raw_copper",
+    "minecraft:raw_copper_block",
+    "minecraft:copper_ingot",
+    "minecraft:copper_nugget",
+    "minecraft:copper_block",
+    "minecraft:copper_ore",
+    "minecraft:deepslate_copper_ore"
+  ],
+  "gtceu:diamond": [
+    "minecraft:diamond",
+    "minecraft:diamond_block",
+    "minecraft:deepslate_diamond_ore",
+    "minecraft:diamond_ore",
+    "world_of_silence:echo_slade_diamond_ore",
+    "world_of_silence:sculk_diamond_ore"
+  ],
+  "gtceu:diorite": [
+    "minecraft:diorite"
+  ],
+  "gtceu:emerald": [
+    "minecraft:emerald",
+    "minecraft:emerald_block",
+    "minecraft:deepslate_emerald_ore",
+    "minecraft:emerald_ore"
+  ],
+  "gtceu:flint": [
+    "minecraft:flint"
+  ],
+  "gtceu:gold": [
+    "minecraft:raw_gold",
+    "minecraft:raw_gold_block",
+    "minecraft:gold_ingot",
+    "minecraft:gold_nugget",
+    "minecraft:gold_block",
+    "masterfulbotany:gold_ore",
+    "minecraft:deepslate_gold_ore",
+    "minecraft:gold_ore",
+    "minecraft:nether_gold_ore"
+  ],
+  "gtceu:granite": [
+    "minecraft:granite"
+  ],
+  "gtceu:ice": [
+    "minecraft:ice",
+    "minecraft:packed_ice",
+    "minecraft:blue_ice"
+  ],
+  "gtceu:iron": [
+    "minecraft:raw_iron",
+    "minecraft:raw_iron_block",
+    "minecraft:iron_ingot",
+    "minecraft:iron_nugget",
+    "minecraft:iron_block",
+    "minecraft:deepslate_iron_ore",
+    "minecraft:iron_ore",
+    "stellaris:mars_stone_iron_ore",
+    "stellaris:moon_stone_iron_ore"
+  ],
+  "gtceu:lapis": [
+    "minecraft:lapis_lazuli",
+    "minecraft:lapis_block",
+    "minecraft:deepslate_lapis_ore",
+    "minecraft:lapis_ore",
+    "world_of_silence:echo_slade_lapis_ore",
+    "world_of_silence:sculk_lapis_ore"
+  ],
+  "gtceu:magnesite": [
+    "world_of_silence:echo_slade_magnesite_ore",
+    "world_of_silence:magnesite_ore",
+    "world_of_silence:magnesite_ingot",
+    "world_of_silence:magnesite_block"
+  ],
+  "gtceu:marble": [
+    "gtceu:marble"
+  ],
+  "gtceu:mercury": [
+    "gtceu:mercury_bucket"
+  ],
+  "gtceu:nether_quartz": [
+    "minecraft:quartz",
+    "minecraft:quartz_block",
+    "minecraft:nether_quartz_ore"
+  ],
+  "gtceu:obsidian": [
+    "minecraft:obsidian"
+  ],
+  "gtceu:red_granite": [
+    "gtceu:red_granite"
+  ],
+  "gtceu:redstone": [
+    "minecraft:redstone",
+    "minecraft:redstone_block",
+    "minecraft:deepslate_redstone_ore",
+    "minecraft:redstone_ore"
+  ],
+  "gtceu:titanium": [
+    "stellaris:deepslate_titanium_ore",
+    "stellaris:moon_titanium_ore",
+    "stellaris:titanium_ore",
+    "stellaris:raw_titanium",
+    "stellaris:raw_titanium_block",
+    "stellaris:titanium_ingot",
+    "stellaris:titanium_nugget",
+    "stellaris:titanium_block"
+  ],
+  "gtceu:tuff": [
+    "minecraft:tuff"
+  ],
+  "gtoceum_core:desh": [
+    "stellaris:raw_desh",
+    "stellaris:raw_desh_block",
+    "stellaris:desh_ingot",
+    "stellaris:desh_block",
+    "stellaris:moon_desh_ore"
+  ],
+  "gtoceum_core:dragonstone": [
+    "botania:dragonstone",
+    "botania:dragonstone_block",
+    "masterfulbotany:dragonstone_ore"
+  ],
+  "gtoceum_core:elementium": [
+    "botania:elementium_ingot",
+    "botania:elementium_nugget",
+    "botania:elementium_block",
+    "masterfulbotany:elementium_ore",
+    "masterfulbotany:raw_elementium",
+    "masterfulbotany:raw_elementium_block"
+  ],
+  "gtoceum_core:mana_diamond": [
+    "botania:mana_diamond",
+    "botania:mana_diamond_block"
+  ],
+  "gtoceum_core:manasteel": [
+    "botania:manasteel_ingot",
+    "botania:manasteel_nugget",
+    "botania:manasteel_block"
+  ],
+  "gtoceum_core:sourcegem": [
+    "ars_nouveau:source_gem",
+    "ars_nouveau:source_gem_block"
+  ]
+}

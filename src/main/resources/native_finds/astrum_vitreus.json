@@ -1,0 +1,6 @@
+{
+  "values": [
+    { "id": "stellaris:astrum_vitreus_block", "required": false },
+    { "id": "stellaris:astrum_vitreus_cluster", "required": false }
+  ]
+}

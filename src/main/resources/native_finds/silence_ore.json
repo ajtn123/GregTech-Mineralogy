@@ -1,0 +1,9 @@
+{
+  "values": [
+    { "id": "world_of_silence:silence_ore", "required": false },
+    { "id": "world_of_silence:echo_slade_silence_ore", "required": false },
+    { "id": "world_of_silence:silence_scraps", "required": false },
+    { "id": "world_of_silence:silence_ingot", "required": false },
+    { "id": "world_of_silence:silence_block", "required": false }
+  ]
+}

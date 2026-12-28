@@ -1,0 +1,8 @@
+{
+  "values": [
+    { "id": "world_of_silence:resonant_quarz", "required": false },
+    { "id": "world_of_silence:resonant_quarz_ore", "required": false },
+    { "id": "world_of_silence:echo_slade_resonant_quarz_ore", "required": false },
+    { "id": "world_of_silence:block_of_resonant_quarz", "required": false }
+  ]
+}

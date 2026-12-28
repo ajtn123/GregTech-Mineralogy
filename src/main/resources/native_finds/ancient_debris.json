@@ -1,0 +1,6 @@
+{
+  "values": [
+    { "id": "minecraft:ancient_debris", "required": false },
+    { "id": "minecraft:netherite_scrap", "required": false }
+  ]
+}
