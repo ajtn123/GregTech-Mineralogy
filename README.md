@@ -52,8 +52,9 @@ The 12 existing varieties such as Emerald and Ruby retain their own processing a
 - Use GregTech's [Blacklight](src/main/java/cc/aoii/mineralogy/Blacklight.java) on exposed ore to test
   for fluorescence. Willemite gives a green flash, Calcite orange-red and Fluorite violet.
 - Use `material.<namespace>.<name>.ore` for deposits named differently from their products, such as
-  Halite, Sylvite, Niter and Limonite. The [translations](src/main/resources/assets/gregtech_mineralogy/lang)
-  include English and Simplified Chinese.
+  Halite, Sylvite, Niter and Limonite. The build merges the [translations](src/localization/gregtech_mineralogy)
+  in English and Simplified Chinese into the language files. They come from
+  [GTOCEuM](https://github.com/ajtn123/GTOCEuM/tree/26.1.2/localization/mit), so edit them there and run its `port-lang`.
 
 ## Natural fluids
 
@@ -110,7 +111,7 @@ limit placement.
 | [reservoirs](src/main/resources/reservoirs) | Bedrock fluids by dimension with weights, yields and depletion rates. |
 | [lakes](src/main/resources/lakes) | Stellaris configured and placed features for oil and Blue Liquid. |
 | [cheese](src/main/resources/cheese) | Storage recipes, loot and common tags. |
-| [assets](src/main/resources/assets/gregtech_mineralogy) | Client models, textures and translations. |
+| [assets](src/main/resources/assets/gregtech_mineralogy) | Client models, textures and four names adapted from other projects. |
 
 For example, [Mars iron](src/main/resources/veins/mars/iron.json) becomes `gregtech_mineralogy:mars/iron`.
 The map, discovery message and recipe viewer use `ore_vein.gregtech_mineralogy.mars/iron`. The

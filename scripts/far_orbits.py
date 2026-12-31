@@ -33,16 +33,6 @@ def assets():
     write(ASSETS / "blockstates/cheese_block.json", {"variants": {"": {"model": cube}}})
 
 
-def languages():
-    for lang, cheese, block in (("en_us", "Cheese", "Cheese Block"), ("zh_cn", "奶酪", "奶酪块")):
-        path = ASSETS / f"lang/{lang}.json"
-        entries = json.loads(path.read_bytes()) if path.exists() else {}
-        entries[f"item.{NS}.cheese"] = cheese
-        entries[f"block.{NS}.cheese_block"] = block
-        entries[f"material.{NS}.cheese"] = cheese
-        write(path, entries)
-
-
 def storage():
     # GT8 resolves the edible raw ore and its packed form through the common tags.
     write(DATA / "tags/c/item/raw_materials/cheese.json", {"replace": False, "values": [CHEESE]})
@@ -69,5 +59,4 @@ def storage():
 
 if __name__ == "__main__":
     assets()
-    languages()
     storage()
