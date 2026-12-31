@@ -34,6 +34,8 @@ import java.util.Optional;
 import java.util.function.Function;
 import java.util.stream.Stream;
 
+import static com.gregtechceu.gtceu.utils.FormattingUtil.formatNumbers;
+
 @GTAddon(Mineralogy.ID)
 public final class MineralogyAddon extends OreGenerationProvider implements IGTAddon {
     private OreHosts.Catalog catalog;
@@ -110,10 +112,11 @@ public final class MineralogyAddon extends OreGenerationProvider implements IGTA
             }
             deposit.hint().ifPresent(key -> hints.add(Component.translatable(key)));
             deposit.pocket().ifPresent(p -> hints.add(Component.translatable("mineralogy.pocket",
-                    p.block().getLocalizedOreName(), p.oneIn(), p.minBlocks(), p.maxBlocks())));
+                    p.block().getLocalizedOreName(), formatNumbers(p.oneIn()), formatNumbers(p.minBlocks()),
+                            formatNumbers(p.maxBlocks()))));
             deposit.region().ifPresent(rule -> {
                 hints.add(Component.translatable(rule.only() ? "mineralogy.region.only" : "mineralogy.region.boost",
-                        rule.y(), rule.amount()));
+                        rule.y(), formatNumbers(rule.amount())));
                 for (var id : rule.biomes()) hints.add(biome(id));
             });
         } else if (VeinPools.restricted(vein)) {

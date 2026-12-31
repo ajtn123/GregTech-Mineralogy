@@ -30,7 +30,7 @@ public enum VeinPack {
         if (!enabled()) return;
         String profile = name().toLowerCase(Locale.ROOT);
         event.addPackFinders(Identifier.fromNamespaceAndPath(Mineralogy.ID, "gtoceum/" + profile),
-                PackType.SERVER_DATA, Component.literal("GregTech Mineralogy (" + profile + ")"),
+                PackType.SERVER_DATA, Component.translatable("pack.gregtech_mineralogy." + profile),
                 PackSource.BUILT_IN, true, Pack.Position.TOP);
     }
 }

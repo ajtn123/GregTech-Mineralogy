@@ -13,6 +13,8 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 
+import static com.gregtechceu.gtceu.utils.FormattingUtil.formatNumbers;
+
 @EventBusSubscriber(modid = Mineralogy.ID, value = Dist.CLIENT)
 public final class MineralTooltips {
     private MineralTooltips() {}
@@ -31,7 +33,7 @@ public final class MineralTooltips {
         var lines = event.getToolTip();
         for (var place : MineralCatalog.pockets(material)) {
             var vein = Component.translatable("ore_vein." + Mineralogy.ID + "." + place.vein());
-            lines.add(Component.translatable("mineralogy.collectible", vein, place.oneIn())
+            lines.add(Component.translatable("mineralogy.collectible", vein, formatNumbers(place.oneIn()))
                     .withStyle(ChatFormatting.LIGHT_PURPLE));
         }
         if (info.parent() != null) {
