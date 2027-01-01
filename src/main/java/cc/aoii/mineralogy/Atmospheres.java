@@ -14,7 +14,7 @@ import java.util.List;
 public final class Atmospheres {
     private Atmospheres() {}
 
-    public enum Site { EARTH, NETHER, END, VOID, FLAT, BARNARDA_C, IO, GANYMEDE, GLACIO }
+    public enum Site { EARTH, NETHER, END, BARNARDA_C, IO, GANYMEDE, GLACIO }
     public enum Sample { AIR, NETHER_AIR, ENDER_AIR, BARNARDA, JUPITER, GLACIO }
 
     public record Collection(String name, Site site, Sample sample, int circuit, boolean liquid,
@@ -35,8 +35,6 @@ public final class Atmospheres {
     }
 
     public static final List<Collection> SURFACE = List.of(
-            surface("void", Site.VOID, Sample.AIR, 4, 10_000, 16),
-            surface("flat", Site.FLAT, Sample.AIR, 5, 10_000, 16),
             surface("barnarda_c", Site.BARNARDA_C, Sample.BARNARDA, 6, 10_000, 1024),
             surface("jupiter_air", Site.IO, Sample.JUPITER, 7, 1000, 16),
             surface("jupiter_air2", Site.GANYMEDE, Sample.JUPITER, 8, 1000, 16),
