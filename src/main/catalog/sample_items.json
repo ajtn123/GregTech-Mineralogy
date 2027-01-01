@@ -140,12 +140,7 @@
   "gtceu:titanium": [
     "stellaris:deepslate_titanium_ore",
     "stellaris:moon_titanium_ore",
-    "stellaris:titanium_ore",
-    "stellaris:raw_titanium",
-    "stellaris:raw_titanium_block",
-    "stellaris:titanium_ingot",
-    "stellaris:titanium_nugget",
-    "stellaris:titanium_block"
+    "stellaris:titanium_ore"
   ],
   "gtceu:tuff": [
     "minecraft:tuff"

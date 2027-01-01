@@ -112,8 +112,19 @@ final class SpecimenTagTest {
         assertTrue(samples("certus_quartz").contains("ae2:certus_quartz_crystal"));
         assertTrue(samples("sourcegem").contains("ars_nouveau:source_gem"));
         assertTrue(samples("desh").contains("stellaris:raw_desh"));
-        assertTrue(samples("titanium").contains("stellaris:raw_titanium"));
-        assertTrue(samples("elementium").contains("masterfulbotany:raw_elementium"));
+        var titanium = samples("titanium");
+        for (var form : Set.of("raw_titanium", "raw_titanium_block", "titanium_ingot", "titanium_nugget", "titanium_block")) {
+            assertTrue(titanium.contains("gtceu:" + form));
+            assertFalse(titanium.contains("stellaris:" + form));
+        }
+        assertTrue(titanium.contains("stellaris:moon_titanium_ore"));
+        var elementium = samples("elementium");
+        for (var form : Set.of("raw_elementium", "raw_elementium_block")) {
+            assertTrue(elementium.contains("masterfulbotany:" + form));
+            assertFalse(elementium.contains("gtoceum_core:" + form));
+        }
+        assertTrue(samples("copper").contains("minecraft:copper_nugget"));
+        assertFalse(samples("copper").contains("gtceu:copper_nugget"));
         assertTrue(items("native_finds/resonant_quarz").contains("world_of_silence:resonant_quarz"));
         assertTrue(items("native_finds/sculk_ore").contains("world_of_silence:sculk_scraps"));
         assertTrue(items("native_finds/silence_ore").contains("world_of_silence:silence_scraps"));

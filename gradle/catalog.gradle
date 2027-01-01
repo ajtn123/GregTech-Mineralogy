@@ -186,7 +186,13 @@ def compileCatalog = tasks.register('compileMineralCatalog') {
                 ['', 'chipped_', 'flawed_', 'flawless_', 'exquisite_'].each { grade ->
                     forms.add("${grade}${name}_gem")
                 }
-                forms.each { form -> values.add(namespace + ':' + form) }
+                // Vanilla and Masterful Botany own these forms even when GT supplies the ore.
+                // Keep the explicit sample, without guessing a second ID from the material's namespace.
+                forms.each { form ->
+                    if (!values.contains('minecraft:' + form) && !values.contains('masterfulbotany:' + form)) {
+                        values.add(namespace + ':' + form)
+                    }
+                }
                 // OreHosts retains a stone form for established processing routes.
                 if (namespace != 'gregtech_mineralogy' || name in ['fluorite', 'phosphorite', 'wolframite']) {
                     ores[id].add('stone')
