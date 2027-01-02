@@ -19,7 +19,8 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.levelgen.structure.templatesystem.BlockMatchTest;
 import net.minecraft.world.level.levelgen.structure.templatesystem.TagMatchTest;
 import net.minecraft.world.level.material.MapColor;
@@ -90,8 +91,8 @@ public final class OreLayers {
                 .generationCondition(TagPrefix.Conditions.hasOreProperty)
                 .lang(label + " %s Ore")
                 .registerOre(() -> BuiltInRegistries.BLOCK.getValue(host).defaultBlockState(), null,
-                        BlockBehaviour.Properties.of().mapColor(MapColor.STONE).requiresCorrectToolForDrops()
-                                .strength(3.0F, 3.0F), texture)
+                        p -> p.mapColor(MapColor.STONE).instrument(NoteBlockInstrument.HARP).sound(SoundType.STONE)
+                                .requiresCorrectToolForDrops().strength(3.0F, 3.0F), texture)
                 .register();
     }
 
