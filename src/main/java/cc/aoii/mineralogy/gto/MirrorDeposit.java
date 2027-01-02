@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: LGPL-3.0-only
 // Copyright (c) 2026 aoi
-// Adapted from GTOCEuM's AncientWorld.java. The pack supplies the dimension and Sky Stone blocks.
+// Adapted from GTOCEuM's PelaraMirror.java. The pack supplies the dimension and Sky Stone blocks.
 package cc.aoii.mineralogy.gto;
 
 import cc.aoii.mineralogy.CrystalGrowth;
@@ -24,28 +24,28 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Supplier;
 
-/** Ancient World deposits. The placed features specify frequency and height. */
-public final class AncientDeposit extends Feature<DepositConfig> {
+/** Pelara Mirror deposits. The placed features specify frequency and height. */
+public final class MirrorDeposit extends Feature<DepositConfig> {
     private static final Direction[] FACES = Direction.values();
     private final ResourceKey<Level> dimension;
     private final boolean certus;
     private final Supplier<? extends Block> skyStone;
 
-    private AncientDeposit(ResourceKey<Level> dimension, boolean certus, Supplier<? extends Block> skyStone) {
+    private MirrorDeposit(ResourceKey<Level> dimension, boolean certus, Supplier<? extends Block> skyStone) {
         super(DepositConfig.codec(certus ? 3 : 0));
         this.dimension = dimension;
         this.certus = certus;
         this.skyStone = skyStone;
     }
 
-    /** Core supplies the Ancient World and the two native blocks only when its AE2 fork is present. */
+    /** Core supplies the Pelara Mirror and the two native blocks only when its AE2 fork is present. */
     public static void register(IEventBus bus, ResourceKey<Level> dimension, Supplier<? extends Block> skyStone,
                                 Supplier<? extends Block> suspiciousSkyStone) {
         var features = DeferredRegister.<Feature<?>>create(Registries.FEATURE, Mineralogy.ID);
-        features.register("ancient_certus", () -> new AncientDeposit(dimension, true, suspiciousSkyStone));
-        features.register("ancient_sky_stone", () -> new AncientDeposit(dimension, false, skyStone));
+        features.register("mirror_certus", () -> new MirrorDeposit(dimension, true, suspiciousSkyStone));
+        features.register("mirror_sky_stone", () -> new MirrorDeposit(dimension, false, skyStone));
         features.register(bus);
-        bus.addListener(VeinPack.ANCIENT_WORLD::add);
+        bus.addListener(VeinPack.PELARA_MIRROR::add);
     }
 
     @Override

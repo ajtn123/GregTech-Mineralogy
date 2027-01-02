@@ -14,8 +14,8 @@ import java.util.List;
 public final class Atmospheres {
     private Atmospheres() {}
 
-    public enum Site { EARTH, NETHER, END, BARNARDA_C, IO, GANYMEDE, GLACIO }
-    public enum Sample { AIR, NETHER_AIR, ENDER_AIR, BARNARDA, JUPITER, GLACIO }
+    public enum Site { EARTH, NETHER, END, VIRIDIA, IO, GANYMEDE, GLACIO }
+    public enum Sample { AIR, NETHER_AIR, ENDER_AIR, VIRIDIA, JUPITER, GLACIO }
 
     public record Collection(String name, Site site, Sample sample, int circuit, boolean liquid,
                              int amount, int power, int ticks) {}
@@ -35,7 +35,7 @@ public final class Atmospheres {
     }
 
     public static final List<Collection> SURFACE = List.of(
-            surface("barnarda_c", Site.BARNARDA_C, Sample.BARNARDA, 6, 10_000, 1024),
+            surface("viridia", Site.VIRIDIA, Sample.VIRIDIA, 6, 10_000, 1024),
             surface("jupiter_air", Site.IO, Sample.JUPITER, 7, 1000, 16),
             surface("jupiter_air2", Site.GANYMEDE, Sample.JUPITER, 8, 1000, 16),
             surface("glacial_air", Site.GLACIO, Sample.GLACIO, 9, 1000, 16));
@@ -55,7 +55,7 @@ public final class Atmospheres {
             orbit(4, Site.EARTH, Sample.NETHER_AIR, true, 7680),
             orbit(5, Site.EARTH, Sample.AIR, true, 1920),
             orbit(6, Site.EARTH, Sample.ENDER_AIR, true, 30720),
-            orbit(7, Site.BARNARDA_C, Sample.BARNARDA, false, 122880),
+            orbit(7, Site.VIRIDIA, Sample.VIRIDIA, false, 122880),
             orbit(8, Site.IO, Sample.JUPITER, true, 30720),
             orbit(9, Site.IO, Sample.JUPITER, false, 7680),
             orbit(10, Site.GANYMEDE, Sample.JUPITER, true, 30720),

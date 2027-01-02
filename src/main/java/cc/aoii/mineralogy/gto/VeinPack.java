@@ -14,7 +14,7 @@ import java.util.Locale;
 
 /** Use the same mod requirements for the data pack and the content it references. */
 public enum VeinPack {
-    OVERWORLD, STELLARIS, ALFHEIM, ANCIENT_WORLD;
+    OVERWORLD, STELLARIS, ALFHEIM, PELARA_MIRROR;
 
     public boolean enabled() {
         var mods = ModList.get();
@@ -22,7 +22,7 @@ public enum VeinPack {
             case OVERWORLD -> true;
             case STELLARIS -> mods.isLoaded("stellaris") && mods.isLoaded("stellaris_far_orbits");
             case ALFHEIM -> mods.isLoaded("masterfulbotany");
-            case ANCIENT_WORLD -> mods.isLoaded("ae2");
+            case PELARA_MIRROR -> mods.isLoaded("ae2");
         };
     }
 

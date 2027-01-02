@@ -18,10 +18,10 @@ import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 
 import java.util.ArrayList;
 
-public final class SolarSurfaceBlobFeature extends Feature<DepositConfig> {
+public final class LumenBlobFeature extends Feature<DepositConfig> {
     private final ResourceKey<Level> dimension;
 
-    public SolarSurfaceBlobFeature(ResourceKey<Level> dimension) {
+    public LumenBlobFeature(ResourceKey<Level> dimension) {
         super(DepositConfig.codec(1));
         this.dimension = dimension;
     }

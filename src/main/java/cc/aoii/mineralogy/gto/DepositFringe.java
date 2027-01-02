@@ -26,7 +26,7 @@ enum DepositFringe {
 
     private static final Direction[] FACES = Direction.values();
     private static final ResourceKey<Biome> TARTARITE_SEA = ResourceKey.create(Registries.BIOME,
-            Identifier.parse("stellaris_far_orbits:solar_surface_tartarite_biome"));
+            Identifier.parse("stellaris_far_orbits:lumen_tartarite_biome"));
 
     void place(WorldGenLevel level, BlockPos origin, List<BlockPos> contacts, DepositConfig config) {
         if (contacts.isEmpty()) return;

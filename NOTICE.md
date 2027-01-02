@@ -53,14 +53,14 @@ sources from Git history. The [manifest](scripts/gtoceum.txt) records the materi
 | `gto/OreProperties.java` | `common/data/material/GTMaterialExtend.java` and `MaterialIgnored.java` | Ore extensions, washing and byproducts for GT8. |
 | `gto/HostMaterials.java`, `gto/OreLayers.java` and [hosts](src/main/resources/hosts) except Moon Cheese | `api/data/tag/GTOTagPrefix.java` and `common/data/GTOOres.java` | Per-dimension stone types, allowed materials and GT8 tag paths. |
 | [Planetary, magical and Overworld deposits](src/main/resources/veins) | `common/data/GTOOres.java` | The earlier port expanded 50 definitions to 113 GT8 entries. The current distribution recombines their materials and adapts their layers and dikes. |
-| [Saturn Ring meteorites and Solar Surface deposits](src/main/resources/deposits) | `common/worldgen/feature/MeteoriteFeature.java` and `SolarSurfaceBlobFeature.java` | GT8 placement, a lazy meteorite palette and mineral fringes, with placement data authored for this addon. |
+| [Saturn Ring meteorites and Lumen deposits](src/main/resources/deposits) | `common/worldgen/feature/MeteoriteFeature.java` and `SolarSurfaceBlobFeature.java` | GT8 placement, a lazy meteorite palette and mineral fringes, with placement data authored for this addon. |
 
 ## GTOCEuM and Far Orbits
 
 Copyright (c) 2026 aoi
 
-The author supplies the Ancient World deposits adapted from GTOCEuM's `AncientWorld.java`, their placement data
-in `deposits/ancient_certus` and `deposits/ancient_sky_stone`,
+The author supplies the Pelara Mirror deposits adapted from GTOCEuM's `PelaraMirror.java`, their placement data
+in `deposits/mirror_certus` and `deposits/mirror_sky_stone`,
 the cheese drawing routines and both original cheese textures under LGPL-3.0-only. The cheese art and resource
 generators come from [Stellaris Far Orbits](https://github.com/ajtn123/Stellaris-Far-Orbits/tree/6a47663004a4d37c3e199c4e1a9532f8d7a82d87/scripts).
 The Moon Cheese dike and its ground tag implement GTOCEuM's mining and storage behavior. GT8 builds its ore

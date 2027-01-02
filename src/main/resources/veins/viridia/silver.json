@@ -1,6 +1,6 @@
 {
-  "layer": "gtoceum_core:barnarda_c",
-  "dimension_filter": ["stellaris_far_orbits:barnarda_c"],
+  "layer": "gtoceum_core:viridia",
+  "dimension_filter": ["stellaris_far_orbits:viridia"],
   "weight": 10,
   "cluster_size": {
     "type": "minecraft:uniform",

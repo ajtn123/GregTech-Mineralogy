@@ -1,6 +1,6 @@
 {
   "dimension_filter": [
-    "stellaris_far_orbits:solar_surface"
+    "stellaris_far_orbits:lumen"
   ],
   "fluid": "gtoceum_core:primordial_paleozoic_iron_plasma",
   "weight": 1,

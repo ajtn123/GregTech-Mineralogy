@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "step": "top_layer_modification",
+  "biomes": "stellaris_far_orbits:lumen_tartarite_biome",
+  "features": "gregtech_mineralogy:lumen_tartarite"
+}

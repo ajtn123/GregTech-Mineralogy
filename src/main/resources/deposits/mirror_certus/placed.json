@@ -1,9 +1,9 @@
 {
-  "feature": "gregtech_mineralogy:ancient_sky_stone",
+  "feature": "gregtech_mineralogy:mirror_certus",
   "placement": [
     {
       "type": "minecraft:rarity_filter",
-      "chance": 4
+      "chance": 2
     },
     {
       "type": "minecraft:in_square"

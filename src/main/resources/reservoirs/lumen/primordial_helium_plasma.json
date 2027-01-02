@@ -1,6 +1,6 @@
 {
   "dimension_filter": [
-    "stellaris_far_orbits:solar_surface"
+    "stellaris_far_orbits:lumen"
   ],
   "fluid": "gtoceum_core:primordial_helium_plasma",
   "weight": 10,

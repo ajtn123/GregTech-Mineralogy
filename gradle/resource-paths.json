@@ -5,16 +5,16 @@
       "veins/alfheim/heart", "veins/alfheim/beryl", "veins/alfheim/mana", "veins/alfheim/agate",
       "veins/alfheim/sky", "veins/alfheim/flame", "veins/alfheim/ley"
     ],
-    "ancient_world": ["veins/ancient_world", "hosts/ancient_world", "deposits/ancient_certus", "deposits/ancient_sky_stone"],
+    "pelara_mirror": ["veins/pelara_mirror", "hosts/pelara_mirror", "deposits/mirror_certus", "deposits/mirror_sky_stone"],
     "stellaris": [
       "lakes", "reservoirs/moon", "reservoirs/mars", "reservoirs/mercury", "reservoirs/venus", "reservoirs/ceres",
       "reservoirs/io", "reservoirs/ganymede", "reservoirs/titan", "reservoirs/enceladus", "reservoirs/pluto",
-      "reservoirs/barnarda_c", "reservoirs/solar_surface",
+      "reservoirs/viridia", "reservoirs/lumen",
       "veins/overworld/titanium", "veins/moon", "veins/mars", "veins/mercury", "veins/venus",
       "veins/ceres", "veins/io", "veins/ganymede", "veins/enceladus", "veins/titan",
-      "veins/pluto", "veins/glacio", "veins/barnarda_c",
+      "veins/pluto", "veins/glacio", "veins/viridia",
       "hosts/moon", "hosts/moon_cheese", "hosts/glacio", "replacements/stellaris",
-      "deposits/meteorite", "deposits/solar_surface_tartarite", "cheese"
+      "deposits/meteorite", "deposits/lumen_tartarite", "cheese"
     ]
   },
   "paths": {

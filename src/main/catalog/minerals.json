@@ -347,7 +347,7 @@
   "volcanic_glass": {
     "rocks": ["gtceu:obsidian", "gtceu:perlite"]
   },
-  "ancient_world_fiction": {
+  "pelara_mirror_fiction": {
     "special": [
       "gtoceum_core:origin_core_crystal", "gtoceum_core:remnant_spirit_stone",
       "gtoceum_core:soul_jade_crystal", "gtoceum_core:star_blood_crystal"

@@ -9,11 +9,11 @@ import net.minecraft.resources.ResourceKey;
 
 import java.util.List;
 
-/** Only these planets and Alfheim have their own ore prefixes. Barnarda C uses GT's ordinary stone prefix. */
+/** Only these planets and Alfheim have their own ore prefixes. Viridia uses GT's ordinary stone prefix. */
 public final class HostMaterials {
     private HostMaterials() {}
 
-    /** Planetary prefix IDs come from the configured hosts. Barnarda C uses ordinary stone. */
+    /** Planetary prefix IDs come from the configured hosts. Viridia uses ordinary stone. */
     public static boolean hasPrefix(String layer) {
         return MineralCatalog.manages(layer + "_stone");
     }

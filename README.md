@@ -124,7 +124,7 @@ Unlisted files go into the base addon.
   The longest span can range from 16 to 64 blocks. Actual yield depends on the surrounding terrain.
   Use an optional `generator.hint` translation key for a field clue in the recipe viewer, as in
   [Dreamwood Agates](src/main/resources/veins/alfheim/agate.json).
-- A [centered dike](src/main/resources/veins/ancient_world/ley.json) has vertical bands with individual
+- A [centered dike](src/main/resources/veins/pelara_mirror/ley.json) has vertical bands with individual
   height bounds. A secondary edge or fold can add minerals around those bands.
 - A [composite seam](src/main/resources/veins/moon/native.json) chooses a complete native profile,
   including its height distribution, size, density and target blocks. The lunar draw weights iron,
@@ -152,15 +152,15 @@ estimates can differ after a player works a vein.
 ### Growing crystals
 
 The [Pluto violet vein](src/main/resources/veins/pluto/violet.json) and
-[Ancient World Certus deposit](src/main/resources/deposits/ancient_certus/configured.json) each have
+[Pelara Mirror Certus deposit](src/main/resources/deposits/mirror_certus/configured.json) each have
 a `growth` rule. `one_in` applies once per deposit. On a hit, `variants` selects a native block by
 weight. Missing blocks are skipped, so the addon can run without AE2. Crystal growth uses a separate
 random stream and leaves mineral weights and drops unchanged.
 
 - A vug opens only if the entire pocket and its solid wall fit inside the chunk. The Pluto vein
   can place one budding block against the wall, leaving the centre open.
-- [AncientDeposit](src/main/java/cc/aoii/mineralogy/gto/AncientDeposit.java) registers both Ancient
-  World features when Core supplies the dimension and AE2 blocks. It checks the exposed faces of
+- [MirrorDeposit](src/main/java/cc/aoii/mineralogy/gto/MirrorDeposit.java) registers both Pelara
+  Mirror features when Core supplies the dimension and AE2 blocks. It checks the exposed faces of
   Certus ore for two open cells. The first cell holds the budding block and the second allows growth.
   The deposit keeps its ore layers and brushable blocks.
 
@@ -220,8 +220,8 @@ add the following resources to the 66 base definitions, which include entries co
 | --- | --- | ---: | --- |
 | Overworld | None | 2 | |
 | Alfheim | Masterful Botany | 7 | |
-| Ancient World | AE2 | 1 | Certus and Sky Stone |
-| Stellaris | Stellaris and [Far Orbits](https://github.com/ajtn123/Stellaris-Far-Orbits) | 80 | Saturn Ring meteorites and Solar Surface Tartarite |
+| Pelara Mirror | AE2 | 1 | Certus and Sky Stone |
+| Stellaris | Stellaris and [Far Orbits](https://github.com/ajtn123/Stellaris-Far-Orbits) | 80 | Saturn Ring meteorites and Lumen Tartarite |
 
 Stellaris contributes one Overworld titanium vein, eight lunar veins, seven Martian veins and 64 veins in
 Far Orbits worlds. When this pack is disabled, Stellaris retains its original four placements. GT8 builds

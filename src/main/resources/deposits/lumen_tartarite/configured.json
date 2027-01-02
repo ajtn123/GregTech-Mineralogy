@@ -1,5 +1,5 @@
 {
-  "type": "gtoceum_core:solar_surface_blob",
+  "type": "gtoceum_core:lumen_blob",
   "config": {
     "core": [
       "gtoceum_core:tartarite"

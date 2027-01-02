@@ -36,7 +36,7 @@ public final class OreLayers {
     public void register(GTRegistrate owner, List<ResourceKey<Level>> destinations) {
         for (var dimension : destinations) {
             String name = dimension.identifier().getPath();
-            if (name.equals("barnarda_c")) {
+            if (name.equals("viridia")) {
                 VeinPools.registerLayer(owner, name, dimension, () -> new BlockMatchTest(Blocks.STONE));
             } else if (HostMaterials.hasPrefix(name)) {
                 var stone = dimension.identifier().withSuffix("_stone");
@@ -54,8 +54,8 @@ public final class OreLayers {
             stone(owner, alfheim, host);
             prefixes.put(alfheim, prefix(owner, host, "living_rock", "Livingrock"));
         }
-        tagged(owner, "ancient_world", ResourceKey.create(Registries.DIMENSION,
-                owner.makeResourceLocation("ancient_world")));
+        tagged(owner, "pelara_mirror", ResourceKey.create(Registries.DIMENSION,
+                owner.makeResourceLocation("pelara_mirror")));
         tagged(owner, "overworld", Level.OVERWORLD);
     }
 
